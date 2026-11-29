@@ -8,3 +8,4 @@ release/
 .claude/settings.local.json
 .DS_Store
 *.log
+*:Zone.Identifier
