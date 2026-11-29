@@ -15,7 +15,7 @@ context: |
 
   Gameplay:
   - 720x1280 portrait, Scale.FIT. The player's olive gunship moves left/right along the bottom and fires up (shot cap per volley).
-  - Enemies (Drone, Wasp, Beetle with 2 HP) fly spline entry paths from assets/data/waves.json, dock in a 10x5 swaying
+  - Enemies (Drone, Wasp, Beetle with 2 HP) fly spline entry paths from public/assets/data/waves.json, dock in a 10x5 swaying
     formation, then dive (per-type dive splines, aimed shots). Ramming kills both. Formation vs diving point values.
   - 5 waves, then the Hive Queen boss (only the furnace mouth takes damage; phase 2 at 50% HP). Killing her starts the next
     loop at wave 1, harder (dive rate, divers, carrier chance scale per loop). Stage counts up forever.
@@ -25,18 +25,18 @@ context: |
   - Not in the MVP: new enemy types, new bosses, difficulty settings, menus (those are Greenlight tickets).
 
   Tech stack: Phaser 4.2.1 (exact pin) + Vite, plain modern JavaScript (ES modules), Arcade physics. Static build only (no
-  backend). Until IS-35 lands, Phaser 4.0.0-rc.6 still loads from a CDN as a global and the game is served as static files.
+  backend). Phaser is imported from npm (import Phaser from "phaser"), never a CDN; static files live in public/ (served as /).
   Scenes (hand-written, not Scene Editor): Boot, Preload, Title, Game, HUD (overlay on Game), GameOver.
   Systems in src/systems/: Controls, Player, Starfield, Placeholders, Enemy, Formation, WaveManager, DiveController, Boss,
   Explosions, PowerUps, Audio, UiText. Systems talk through scene events; state shared with the HUD goes through the registry.
   Input: all keyboard, touch and gamepad input goes through Controls (one per scene). Scenes and systems never read keys,
   pointers or pads directly. New actions are added to Controls for all three devices.
-  Tunables live in src/config.js, not inline. Wave and path data live in assets/data/waves.json.
+  Tunables live in src/config.js, not inline. Wave and path data live in public/assets/data/waves.json.
 
   Versioning: SemVer 0.x, package.json is the only source (from IS-35). Each Dev ticket bumps the patch; the last ticket of a
   milestone bumps the minor. Every bump has a dated CHANGELOG.md section naming its IS ticket and an annotated tag after merge.
 
-  Art pipeline (placeholder-first): every texture is referenced by key through assets/asset-pack.json; Placeholders.js draws a
+  Art pipeline (placeholder-first): every texture is referenced by key through public/assets/asset-pack.json; Placeholders.js draws a
   stand-in of the right size only when the key isn't loaded, so final art drops in under the same key with no code change.
   Ships, enemies and boss are smooth hi-res Adobe spritesheets (player 96 px, enemies 80 px, boss 256 px). Bullets, FX, icons,
   HUD and background are Aseprite pixel art exported at x2/x3, listed in pixelKeys (Preload) for NEAREST filtering, scaled by

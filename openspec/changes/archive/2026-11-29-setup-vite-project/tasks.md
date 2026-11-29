@@ -33,7 +33,7 @@
 ## 7. Production build and manual check
 
 - [x] 7.1 `npm run build`, then `npm run preview` (port 5182). Verify: the game loads from `dist/` with no 404s or console errors, the version label reads `V0.1.0`, and `dist/assets/asset-pack.json` and `dist/assets/data/waves.json` exist.
-- [ ] 7.2 Manual browser check on the dev server (for Gilbert): play waves 1–5, the Hive Queen and into loop 2 with the console open. Check the bitmap UI text, enemy and FX animations, parallax background, hit flashes, hit-stop on a Beetle crack, the boss health bar crop, a power-up drop and pickup, mute, and Game Over → Title. Verify: no console errors, and everything looks the same as on rc.6.
+- [x] 7.2 Manual browser check on the dev server (for Gilbert): play waves 1–5, the Hive Queen and into loop 2 with the console open. Check the bitmap UI text, enemy and FX animations, parallax background, hit flashes, hit-stop on a Beetle crack, the boss health bar crop, a power-up drop and pickup, mute, and Game Over → Title. Verify: no console errors, and everything looks the same as on rc.6. Result 2026-11-29: Gilbert played it in the browser; everything looks the same as before.
 
 ## 8. Version and changelog
 
