@@ -21,9 +21,9 @@
 ## 4. Production check
 
 - [x] 4.1 `npm run build`, then `npm run preview` (port 5182). Verify: `grep -rl "__GAME__" dist/` is empty; with `?wave=6` the game starts at wave 1; K does nothing during play; `"__GAME__" in window` is `false`; no console errors.
-- [ ] 4.2 Manual browser check on the dev server (for Gilbert): `?wave=6` goes to the Queen, K kills the ship, mute and the high score survive a reload, and a normal game from wave 1 plays as before. Verify: no console errors and nothing else changed.
+- [x] 4.2 Manual browser check on the dev server (for Gilbert): `?wave=6` goes to the Queen, K kills the ship, mute and the high score survive a reload, and a normal game from wave 1 plays as before. Verify: no console errors and nothing else changed. Result 2026-11-29: Gilbert played it on the dev server; all good.
 
 ## 5. Version and changelog
 
 - [x] 5.1 Bump `package.json` to `0.1.1` (`npm version 0.1.1 --no-git-tag-version`, so `package-lock.json` follows) and add a dated `[0.1.1]` section to `CHANGELOG.md` naming IS-36: debug shortcuts dev-only (`?wave=N`, K now through Controls), `window.__GAME__` in dev, storage failures no longer crash the game, invalid `?wave` values ignored. Verify: the Title label reads `V0.1.1-DEV`, and the newest dated CHANGELOG section is `0.1.1`.
-- [ ] 5.2 Run `openspec validate gate-debug-flags --strict`, commit as `IS-36: ...`, push the branch, and comment on IS-36 with the change name, branch and results. Verify: validation passes and the branch is on GitHub.
+- [x] 5.2 Run `openspec validate gate-debug-flags --strict`, commit as `IS-36: ...`, push the branch, and comment on IS-36 with the change name, branch and results. Verify: validation passes and the branch is on GitHub.
