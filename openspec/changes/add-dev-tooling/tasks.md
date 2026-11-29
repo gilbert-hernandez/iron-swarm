@@ -36,7 +36,7 @@
 ## 6. CI and docs
 
 - [ ] 6.1 Add `.github/workflows/ci.yml` from SS without the Playwright/e2e/upload steps, plus a comment that IS-38 adds them (design §7); verify the YAML parses (`npx --yes yaml-lint` or equivalent) and, after pushing the branch, the GitHub Actions run goes green
-- [ ] 6.2 README: add a "Code checks" section (the scripts, what `check` runs, `git config blame.ignoreRevsFile .git-blame-ignore-revs`, merge by fast-forward). CLAUDE.md: replace "There are no automated tests yet" with the check/test scripts and the input lint rule. Verify both render and `npm run format:check` still passes
+- [x] 6.2 README: add a "Code checks" section (the scripts, what `check` runs, `git config blame.ignoreRevsFile .git-blame-ignore-revs`, merge by fast-forward). CLAUDE.md: replace "There are no automated tests yet" with the check/test scripts and the input lint rule. Verify both render and `npm run format:check` still passes
 
 ## 7. Integration check and release
 

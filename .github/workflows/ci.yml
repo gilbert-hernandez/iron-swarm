@@ -1,0 +1,26 @@
+# Runs the same commands you run locally: npm ci, check and build.
+# The Playwright browser tests (npm run e2e) and their report upload are added in IS-38.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # Format check, lint, typecheck, unit tests (stops at the first failure).
+      - run: npm run check
+
+      - run: npm run build
