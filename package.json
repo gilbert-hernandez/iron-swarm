@@ -15,13 +15,15 @@
     "lint": "eslint .",
     "typecheck": "tsc -p jsconfig.json",
     "coverage": "vitest run --coverage",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm test"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "phaser": "4.2.1"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
     "@types/node": "24.19.2",
     "@vitest/coverage-v8": "5.1.0",
     "eslint": "10.15.0",

@@ -2,11 +2,11 @@
 
 ## 1. Runner setup
 
-- [ ] 1.1 Install `@playwright/test` 1.65.1 with `npm install -D -E` and add the `e2e` script (`playwright test`). Run `npx playwright install chromium`. Verify `package.json` has no `^`/`~` and `npx playwright --version` prints 1.65.1
-- [ ] 1.2 Add `playwright.config.js` per design §1 (projects `dev` on 5181 and `production` on 5182, both `reuseExistingServer: false`; viewport 540×960; swiftshader, autoplay and mute args; video on; 90 s test timeout; `forbidOnly` and 1 retry on CI). Verify `npx playwright test --list` loads the config with no errors
-- [ ] 1.3 Add `e2e/support.js` with `openGame`, `expectNoProblems`, `waitForScene`, `waitFrames`, `waitFor`, `startGame`, `godMode`, `killPlayer`, `toCanvas`, `drag`, `tap`, the fake gamepad (`padConnect`, `padButton`, `padAxis`), `ignoreWindowBlur` and `clearWave` (design §2). Add `e2e/smoke.spec.js`, which opens the game, starts it, clears wave 1 and expects no problems. Verify `npm run e2e -- --project=dev` passes it and leaves a video in `test-results/`
-- [ ] 1.4 Leave `tools/` in the ESLint and Prettier ignore lists until 5.4 deletes it. Verify `npm run check` passes with `e2e/` and `playwright.config.js` linted and formatted
-- [ ] 1.5 Commit as `IS-38: Playwright config and e2e helpers`
+- [x] 1.1 Install `@playwright/test` 1.65.1 with `npm install -D -E` and add the `e2e` script (`playwright test`). Run `npx playwright install chromium`. Verify `package.json` has no `^`/`~` and `npx playwright --version` prints 1.65.1
+- [x] 1.2 Add `playwright.config.js` per design §1 (projects `dev` on 5181 and `production` on 5182, both `reuseExistingServer: false`; viewport 540×960; swiftshader, autoplay and mute args; video on; 90 s test timeout; `forbidOnly` and 1 retry on CI). Verify `npx playwright test --list` loads the config with no errors
+- [x] 1.3 Add `e2e/support.js` with `openGame`, `expectNoProblems`, `waitForScene`, `waitFrames`, `waitFor`, `startGame`, `godMode`, `killPlayer`, `toCanvas`, `drag`, `tap`, the fake gamepad (`padConnect`, `padButton`, `padAxis`), `ignoreWindowBlur` and `clearWave` (design §2). Add `e2e/smoke.spec.js`, which opens the game, starts it, clears wave 1 and expects no problems. Verify `npm run e2e -- --project=dev` passes it and leaves a video in `test-results/`
+- [x] 1.4 Leave `tools/` in the ESLint and Prettier ignore lists until 5.4 deletes it. Verify `npm run check` passes with `e2e/` and `playwright.config.js` linted and formatted
+- [x] 1.5 Commit as `IS-38: Playwright config and e2e helpers`
 
 ## 2. Port the gameplay suites
 
