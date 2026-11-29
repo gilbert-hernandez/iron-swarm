@@ -65,8 +65,8 @@ export default class Player {
     return this.alive && !this.invulnerable;
   }
 
-  /** @param {number} time @param {number} delta */
-  update(time, delta) {
+  /** @param {number} time @param {number} _delta */
+  update(time, _delta) {
     this.recycleBullets();
 
     if (!this.alive) {

@@ -29,6 +29,22 @@ export default [
   },
   // Game code runs in the browser.
   { files: ['src/**/*.js'], languageOptions: { globals: globals.browser } },
+  // All input goes through Controls (CLAUDE.md, Input): no other file reads keys, pointers or pads from
+  // a scene's input plugin. Listeners on a game object made interactive (a button's pointerdown) are fine.
+  {
+    files: ['src/**/*.js'],
+    ignores: ['src/systems/Controls.js'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            'MemberExpression[property.name=/^(keyboard|gamepad|mouse|activePointer|mousePointer|pointer[1-9]|addPointer|on|once)$/]:matches([object.property.name="input"], [object.name="input"])',
+          message: 'Read input through Controls (src/systems/Controls.js), not the scene input plugin.',
+        },
+      ],
+    },
+  },
   // Unit tests run in Node (Vitest).
   { files: ['tests/**/*.js'], languageOptions: { globals: globals.node } },
   // Playwright specs run in Node but pass callbacks into the page.

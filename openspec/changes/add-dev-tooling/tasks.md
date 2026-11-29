@@ -18,8 +18,8 @@
 
 ## 3. Lint clean, plus the input rule
 
-- [ ] 3.1 Fix every `npm run lint` finding in `src/`, `tests/` and the root config files by changing the code (unused vars removed or `_`-prefixed, and so on), with no `eslint-disable`; verify `npm run lint` exits 0
-- [ ] 3.2 Add the input-only-through-Controls rule for `src/**/*.js` except `src/systems/Controls.js` (design §3); verify that a temporary `this.input.keyboard.addKey('P')` in `src/scenes/Title.js` fails lint with the Controls message, that a temporary `this.input.on('pointerdown', …)` fails too, that `Audio.js`'s button listener and `main.js`'s `input: { gamepad: true }` pass, then remove the temporary lines and confirm `npm run lint` exits 0
+- [x] 3.1 Fix every `npm run lint` finding in `src/`, `tests/` and the root config files by changing the code (unused vars removed or `_`-prefixed, and so on), with no `eslint-disable`; verify `npm run lint` exits 0
+- [x] 3.2 Add the input-only-through-Controls rule for `src/**/*.js` except `src/systems/Controls.js` (design §3); verify that a temporary `this.input.keyboard.addKey('P')` in `src/scenes/Title.js` fails lint with the Controls message, that a temporary `this.input.on('pointerdown', …)` fails too, that `Audio.js`'s button listener and `main.js`'s `input: { gamepad: true }` pass, then remove the temporary lines and confirm `npm run lint` exits 0
 
 ## 4. Type-check clean
 
