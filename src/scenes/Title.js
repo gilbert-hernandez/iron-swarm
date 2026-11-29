@@ -4,6 +4,7 @@ import Starfield from "../systems/Starfield.js";
 import Controls from "../systems/Controls.js";
 import GameAudio, { addMuteButton } from "../systems/Audio.js";
 import { uiText, setUiText } from "../systems/UiText.js";
+import { versionLabel } from "../util/version.js";
 
 // Attract loop: the logo and START prompt stay put, and the middle panel
 // alternates every ATTRACT_MS between the high score + controls and the score table.
@@ -40,6 +41,10 @@ export default class Title extends Phaser.Scene {
 		// The prompt follows the last device used (keyboard, touch or gamepad).
 		this.prompt = uiText(this, cx, GAME_HEIGHT - 230,this.controls.confirmLabel("START"), { color: UI.plasma }).setOrigin(0.5);
 		this.tweens.add({ targets: this.prompt, alpha: 0.2, duration: 600, yoyo: true, repeat: -1 });
+
+		// Build version, bottom-right. The font has no parentheses, so the dev commit shows after two spaces.
+		const version = versionLabel(__APP_VERSION__, __APP_COMMIT__, import.meta.env.DEV).replace(/[()]/g, " ").trim();
+		uiText(this, GAME_WIDTH - 16, GAME_HEIGHT - 16, version, { color: UI.pearl }).setOrigin(1, 1).setAlpha(0.5);
 
 		this.audio = new GameAudio(this);
 		this.audio.music("title");

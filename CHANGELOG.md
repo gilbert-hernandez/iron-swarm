@@ -1,0 +1,49 @@
+# Changelog
+
+All notable changes to Iron Swarm are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/). The version's only source is `package.json`.
+
+## [0.1.0] - 2026-11-29
+
+First versioned build: the MVP, moved onto npm + Vite.
+
+### Added
+
+- MVP (IS-1 to IS-18):
+  - IS-1: Game design one-pager
+  - IS-2: Project scaffold: portrait, Arcade physics, scenes
+  - IS-3: Concept board: player fighter & bug armada (Adobe / Firefly)
+  - IS-4: FX palette, bullets, muzzle flash, engine flame (Aseprite)
+  - IS-5: Player movement and shooting (placeholder art)
+  - IS-6: Player gunship final + 2-frame thrust (Adobe)
+  - IS-7: Enemies: Drone, Wasp, Beetle, 2–4 frames each (Adobe)
+  - IS-8: Formation, entry paths, WaveManager + waves.json
+  - IS-9: Dive attacks and enemy fire
+  - IS-10: Explosions S/M/L and hit spark (Aseprite)
+  - IS-11: Starfield / nebula parallax background (Aseprite)
+  - IS-12: Hive Queen boss sprite + damage states (Adobe)
+  - IS-13: Boss fight: Hive Queen, 2 phases
+  - IS-14: HUD: life icons, score font, wave badge, title logo (Aseprite)
+  - IS-15: HUD, Title, GameOver polish + high score
+  - IS-16: SFX hookup, juice and balance pass
+  - IS-17: Power-ups + more lives (twin/spread kept; rapid fire and shield cut after the 2026-11-29 playtest)
+  - IS-18: Power-up capsules (spread, 1UP) + carrier marker (Aseprite)
+- Build version on the Title screen, bottom-right: `V0.1.0` in production, `V0.1.0-DEV  <commit>` on the dev server (IS-35).
+- `package.json` (version 0.1.0) with `dev`, `build` and `preview` scripts; Vite dev server on port 5180, preview on 5182 (IS-35).
+
+### Changed
+
+- Housekeeping: git repo and private GitHub remote (IS-31), old `HB-n` ticket references renamed to `IS-n` (IS-32), OpenSpec set up (IS-34).
+- Phaser comes from npm at exactly 4.2.1 (was `v4.0.0-rc.6` from a CDN) and is imported in each file that uses it (IS-35).
+- Static assets moved from `assets/` to `public/assets/`; the game still loads them as `assets/…` (IS-35).
+- `README.md` and `CLAUDE.md` describe the npm / Vite workflow (IS-35).
+
+### Fixed
+
+- Hit flashes on Beetles and the Hive Queen: `setTintFill()` is only a stub in Phaser 4.2.1, so it's now `setTint(0xffffff).setTintMode(FILL)` (IS-35).
+
+### Removed
+
+- Phaser Editor leftovers (`phasereditor2d.config.json`, `phaserjs_editor_scripts_base/`, `src/components/`, `events.txt`), `types/matter.d.ts`, the empty `_source/` folder, the empty preload asset pack and Boot's load of it, and the empty asset folders and `.gitkeep` files (IS-35).
+- `*:Zone.Identifier` files are now ignored by git (IS-35).

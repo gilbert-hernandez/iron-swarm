@@ -4,11 +4,13 @@ Guidance for Claude Code in this project.
 
 ## Overview
 
-Iron Swarm is an original vertical arcade space shooter (Galaga-style mechanics, original clockwork insect-armada theme). It is plain JavaScript ES modules: no `package.json`, bundler or tests. Phaser 4 (`phaser@v4.0.0-rc.6`) loads from a CDN in `index.html`. It started as a copy of `../Basic Template`, with Box2D and the demo Level scene removed.
+Iron Swarm is an original vertical arcade space shooter (Galaga-style mechanics, original clockwork insect-armada theme). It is plain JavaScript ES modules built with Vite (npm). Phaser 4.2.1 is an exact npm dependency, imported with `import Phaser from "phaser"` in each file that uses it. There are no automated tests yet. Static files live in `public/` (so `public/assets/` is served as `assets/`, which is the path code and packs use). It started as a copy of `../Basic Template`, with Box2D and the demo Level scene removed.
 
 ## Running
 
-Serve the folder over HTTP (`npx http-server . -c-1`) and open `index.html`. The canvas is 720×1280 portrait with `Scale.FIT`.
+`npm install`, then `npm run dev` (http://localhost:5180). `npm run build` writes `dist/`, and `npm run preview` serves it on 5182. Ports 5181/5182 are reserved for the browser tests, and both servers use `strictPort`. The canvas is 720×1280 portrait with `Scale.FIT`.
+
+The Title screen shows the version from `package.json` (`src/util/version.js`), with `-DEV` and the git commit on the dev server.
 
 ## Architecture
 
@@ -39,7 +41,7 @@ Serve the folder over HTTP (`npx http-server . -c-1`) and open `index.html`. The
   - `music("title"|"waves"|"boss")` cross-fades the looping track. Music lives in the global sound manager and survives scene changes.
   - Mute is global, saved in `localStorage` (`ironswarm.muted`) and mirrored to the registry key `muted`.
   - Game wires sounds to scene events: `player-fired`, `enemy-fired`, `enemy-dive`, `wave-start`, `boss-*` and so on.
-  - Files are in `assets/audio/` (ogg + m4a fallback), all from the user's 8-bit pack; `assets/audio/README.md` lists each file's source and trim.
+  - Files are in `public/assets/audio/` (ogg + m4a fallback), all from the user's 8-bit pack; `public/assets/audio/README.md` lists each file's source and trim.
 - **Juice** (`JUICE` in config): `Game.hitStop(ms)` freezes physics, tweens and the scene clock (particles and sound keep going) on a beetle crack, player death, boss phase 2 and boss death. It adds camera shake and flash, plus score pop-ups for kills worth ≥100.
 - **Extra ships (IS-17):** you start with 4. You get one at `PLAYER.extraLifeFirst`, then every `extraLifeEvery` (both 10k), capped at `maxLives` (6). Everything goes through `Game.gainLife(cappedBonus)`, which emits `extra-life` (or a `bonus` at the cap).
 - **Power-ups (**`src/systems/PowerUps.js`**, IS-17; rapid fire and shield removed after the 2026-11-29 playtest):**
@@ -48,27 +50,27 @@ Serve the folder over HTTP (`npx http-server . -c-1`) and open `index.html`. The
   - After the last wave, a guaranteed `life` capsule fades in (`preBossLife`). On `boss-phase2`, a rolled capsule drops 90 px below the Queen (`bossBreakDrop`). `drop(kind, x, y)` can also be called from tests.
   - `Player.spread` (0–4) indexes `POWERUPS.spread` volley patterns ([x offset, angle°] per shot). `fire()` caps shots at `PLAYER.maxShots` volleys. `addSpread()` returns false at max, which gives the +1000 MAX POWER bonus. `die()` resets the spread to 0.
   - The level is mirrored to the registry as `pwrSpread` for the HUD icon. Events: `powerup` (kind, label) and `powerup-dropped`.
-  - **Art (IS-18, 2026-11-29):** `powerup-spread`, `powerup-life` (20 px, ×2 = 40 px) and `fx-carrier` (48 px, ×2 = 96 px) are 4-frame Aseprite sheets in `assets/atlases/`. They're in `pixelKeys` and go through `createFromAseprite`, with each tag named after its key. `PowerUps.firstFrame()` starts sprites on frame `"0"`; without it, the sheet's base frame would squash `setDisplaySize`. `Placeholders.js` still draws stand-ins if the art is missing. Sources: `../IronSwarm Art/HB-18/_source/powerups.mjs` → `build-aseprite.lua` → re-export.
+  - **Art (IS-18, 2026-11-29):** `powerup-spread`, `powerup-life` (20 px, ×2 = 40 px) and `fx-carrier` (48 px, ×2 = 96 px) are 4-frame Aseprite sheets in `public/assets/atlases/`. They're in `pixelKeys` and go through `createFromAseprite`, with each tag named after its key. `PowerUps.firstFrame()` starts sprites on frame `"0"`; without it, the sheet's base frame would squash `setDisplaySize`. `Placeholders.js` still draws stand-ins if the art is missing. Sources: `../IronSwarm Art/HB-18/_source/powerups.mjs` → `build-aseprite.lua` → re-export.
 - State shared with the HUD goes through the game registry (`score`, `lives`, `highScore`, `newHigh`, `stage`, `loop`, `bossHp`, `bossMax`, `muted`, `inputDevice`). The high score is in `localStorage` under `ironswarm.highScore`.
-- Wave data: `assets/data/waves.json` (pack key `waves`).
+- Wave data: `public/assets/data/waves.json` (pack key `waves`).
 
 ## Art
 
-- **Placeholders:** `Placeholders.js` creates a texture only if its key isn't already loaded. To swap in final art, add it to `assets/asset-pack.json` under the **same key** (`player-ship`, `player-bullet`, `enemy-drone`, …). No code changes are needed.
-- **Adobe (ships, enemies, boss):** smooth hi-res sprites (player 96 px, enemies 80 px, boss 256 px cells), packed as atlases in `assets/atlases/`.
-- **Aseprite (bullets, FX, icons, HUD, background):** sources in `_source/*.aseprite` or `../IronSwarm Art/HB-NN/_source/`. Export with `aseprite_export_sheet` into `assets/atlases/` with `packFile: assets/asset-pack.json`. Add each pixel-art key to `pixelKeys` in `src/scenes/Preload.js` so it gets NEAREST filtering, and scale pixel FX by whole numbers only (×2 or ×3).
+- **Placeholders:** `Placeholders.js` creates a texture only if its key isn't already loaded. To swap in final art, add it to `public/assets/asset-pack.json` under the **same key** (`player-ship`, `player-bullet`, `enemy-drone`, …). No code changes are needed.
+- **Adobe (ships, enemies, boss):** smooth hi-res sprites (player 96 px, enemies 80 px, boss 256 px cells), packed as atlases in `public/assets/atlases/`.
+- **Aseprite (bullets, FX, icons, HUD, background):** sources in `../IronSwarm Art/HB-NN/_source/`. Export with `aseprite_export_sheet` into `public/assets/atlases/` with `packFile: public/assets/asset-pack.json`. Add each pixel-art key to `pixelKeys` in `src/scenes/Preload.js` so it gets NEAREST filtering, and scale pixel FX by whole numbers only (×2 or ×3).
 - Asset folder conventions match `../Shared Assets/README.md`.
 - The art folders under `../IronSwarm Art/` keep the old ticket prefix (`HB-NN`); `HB-n` there is the same ticket as `IS-n`.
 - **Final art in the game (2026-11-28, IS-4/6/7):**
-  - Ships are horizontal frame strips in `assets/spritesheets/`, loaded as `spritesheet` pack entries: `player-ship` (96 px, 2 frames, the brighter variant), `enemy-drone` and `enemy-wasp` (80 px, 4 frames), `enemy-beetle` and `enemy-beetle-damaged` (80 px, 2 frames).
+  - Ships are horizontal frame strips in `public/assets/spritesheets/`, loaded as `spritesheet` pack entries: `player-ship` (96 px, 2 frames, the brighter variant), `enemy-drone` and `enemy-wasp` (80 px, 4 frames), `enemy-beetle` and `enemy-beetle-damaged` (80 px, 2 frames).
   - `Preload` creates a looping animation named after each multi-frame texture key. `Enemy.playIdle(key)` plays it from a random frame. `hit()` switches beetles to the damaged animation, because `setTexture` alone stops the loop.
-  - FX are in `assets/atlases/`. `player-bullet` and `enemy-bullet` are images exported at ×2, so their sizes match the placeholders. `fx-muzzle` (tag `muzzle`) and `fx-engine-flame` (tag `flame`) are loaded through `createFromAseprite`. All four are in `pixelKeys`.
+  - FX are in `public/assets/atlases/`. `player-bullet` and `enemy-bullet` are images exported at ×2, so their sizes match the placeholders. `fx-muzzle` (tag `muzzle`) and `fx-engine-flame` (tag `flame`) are loaded through `createFromAseprite`. All four are in `pixelKeys`.
   - `Player` owns two flame sprites (nozzles at ±16, +40) and a muzzle flash. `syncFx()` places them on `postupdate`, so they follow the ship after physics, hide when it's dead, and blink with the respawn tween.
   - Sources and build scripts: `../IronSwarm Art/HB-4|6|7/_source/`. Ships come from `HB-7/_source/sprites.mjs`, built from the user's concepts.
-- **Hive Queen (IS-12, 2026-11-28):** `boss-queen` and `boss-queen-damaged` are 256 px, 2-frame spritesheets in `assets/spritesheets/`, built from the user's Firefly concept by `../IronSwarm Art/HB-12/_source/queen.mjs`. The idle animation is a furnace-mouth pulse at 3 fps; the damaged one adds cracks, a blown-out plate, a broken wing tip, a red-hot mouth rim and venting sparks at 6 fps. `Boss.playIdle(key)` restarts the loop after each `setTexture`.
-- **Explosions (IS-10, 2026-11-28):** `explosion-s` (80 px, 8 frames), `explosion-m` (104 px, 10 frames), `explosion-l` (144 px, 12 frames) and `hit-spark` (32 px, 3 frames) are Aseprite sheets in `assets/atlases/`, exported at ×2. Each sheet's tag has the same name as its key, so `createFromAseprite` makes the animation names that `Explosions.play()` looks for. They're in `pixelKeys`. The particle bursts in `Explosions.js` are only a fallback now. To change the art, edit and run `../IronSwarm Art/HB-10/_source/explosions.mjs`, then `build-aseprite.lua`, then re-export.
+- **Hive Queen (IS-12, 2026-11-28):** `boss-queen` and `boss-queen-damaged` are 256 px, 2-frame spritesheets in `public/assets/spritesheets/`, built from the user's Firefly concept by `../IronSwarm Art/HB-12/_source/queen.mjs`. The idle animation is a furnace-mouth pulse at 3 fps; the damaged one adds cracks, a blown-out plate, a broken wing tip, a red-hot mouth rim and venting sparks at 6 fps. `Boss.playIdle(key)` restarts the loop after each `setTexture`.
+- **Explosions (IS-10, 2026-11-28):** `explosion-s` (80 px, 8 frames), `explosion-m` (104 px, 10 frames), `explosion-l` (144 px, 12 frames) and `hit-spark` (32 px, 3 frames) are Aseprite sheets in `public/assets/atlases/`, exported at ×2. Each sheet's tag has the same name as its key, so `createFromAseprite` makes the animation names that `Explosions.play()` looks for. They're in `pixelKeys`. The particle bursts in `Explosions.js` are only a fallback now. To change the art, edit and run `../IronSwarm Art/HB-10/_source/explosions.mjs`, then `build-aseprite.lua`, then re-export.
 - **HUD art and UI text (IS-14/15, 2026-11-28):**
-  - Pixel images in `assets/ui/`, all in `pixelKeys`: `font-score`, `hud-life`, `hud-wave-badge`, `hud-boss-frame`, `hud-boss-fill`, `title-logo`.
+  - Pixel images in `public/assets/ui/`, all in `pixelKeys`: `font-score`, `hud-life`, `hud-wave-badge`, `hud-boss-frame`, `hud-boss-fill`, `title-logo`.
   - `src/systems/UiText.js`: `registerUiFont` (called in Preload) turns `font-score` into a RetroFont bitmap font. Its `FONT.chars` must match `FONT_CHARS` in `../IronSwarm Art/HB-14/_source/hud.mjs`. Upper case, digits and `!+-.:?/x` only; `uiText()` maps other characters onto that set.
   - Use `uiText(scene, x, y, text, { color: UI.x, scale })` for UI text. It tints the white glyphs and falls back to a plain Text if the font is missing. Use whole-number scales only. Change text with `setUiText` / `setUiColor`.
   - HUD layout:
@@ -80,7 +82,7 @@ Serve the folder over HTTP (`npx http-server . -c-1`) and open `index.html`. The
   - GameOver: score vs HI, plus a flashing NEW HIGH SCORE.
   - Art sources: `../IronSwarm Art/HB-14/_source/`.
 - **Parallax background (IS-11, 2026-11-29):**
-  - Three pixel layers in `assets/backgrounds/`, all in `pixelKeys`: `bg-nebula` (opaque, ×2), `bg-stars-far` (×2) and `bg-stars-near` (×3, 720×1296).
+  - Three pixel layers in `public/assets/backgrounds/`, all in `pixelKeys`: `bg-nebula` (opaque, ×2), `bg-stars-far` (×2) and `bg-stars-near` (×3, 720×1296).
   - They use the sprite palette, darkened toward `space`.
   - `Starfield` (used by Title and Game) scrolls them as TileSprites at depths -12…-10. Speeds are in `LAYERS`, and positions snap to whole pixels.
   - If the textures are missing, it falls back to the old code-drawn dots.

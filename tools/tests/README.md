@@ -1,5 +1,7 @@
 # Iron Swarm headless tests
 
+**These scripts don't run on the Vite build.** They are being replaced by Playwright specs in IS-38.
+
 Dev tooling only; not loaded by the game. The scripts drive the game in headless Microsoft Edge with `playwright-core`.
 
 ## Setup (once, outside the project)
