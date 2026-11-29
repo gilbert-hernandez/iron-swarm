@@ -10,6 +10,8 @@ import Explosions from "../systems/Explosions.js";
 import Boss from "../systems/Boss.js";
 import GameAudio from "../systems/Audio.js";
 import PowerUps from "../systems/PowerUps.js";
+import { startWaveFrom } from "../util/debug.js";
+import { loadNumber, saveString } from "../util/storage.js";
 
 export default class Game extends Phaser.Scene {
 
@@ -22,7 +24,7 @@ export default class Game extends Phaser.Scene {
 		const r = this.registry;
 		r.set("score", 0);
 		r.set("lives", PLAYER.startLives);
-		r.set("highScore", Number(localStorage.getItem(HIGH_SCORE_KEY) || 0));
+		r.set("highScore", loadNumber(HIGH_SCORE_KEY));
 		r.set("newHigh", false);
 		r.set("stage", 0);
 		r.set("loop", 1);
@@ -50,13 +52,10 @@ export default class Game extends Phaser.Scene {
 		this.setupCollisions();
 		this.setupEvents();
 
-		if (DEBUG.killKey) {
-			this.input.keyboard.on("keydown-K", () => this.hitPlayer());
-		}
-
-		// Debug: ?wave=N starts at wave N (6 = the Hive Queen).
-		const startWave = DEBUG.urlStartWave && Number(new URLSearchParams(location.search).get("wave"));
-		if (startWave > 1) {
+		// Dev-only shortcuts (DEBUG in config): the kill key, and ?wave=N to start at wave N.
+		this.controls.onDebugKill(() => this.hitPlayer());
+		const startWave = startWaveFrom(location.search, DEBUG.enabled);
+		if (startWave) {
 			this.waves.skipTo(startWave);
 		}
 
@@ -207,7 +206,7 @@ export default class Game extends Phaser.Scene {
 		if (score > r.get("highScore")) {
 			r.set("highScore", score);
 			r.set("newHigh", true);
-			localStorage.setItem(HIGH_SCORE_KEY, String(score));
+			saveString(HIGH_SCORE_KEY, String(score));
 		}
 
 		// Extra ship at PLAYER.extraLifeFirst, then every extraLifeEvery (docs/design.md).

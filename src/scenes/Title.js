@@ -5,6 +5,7 @@ import Controls from "../systems/Controls.js";
 import GameAudio, { addMuteButton } from "../systems/Audio.js";
 import { uiText, setUiText } from "../systems/UiText.js";
 import { versionLabel } from "../util/version.js";
+import { loadNumber } from "../util/storage.js";
 
 // Attract loop: the logo and START prompt stay put, and the middle panel
 // alternates every ATTRACT_MS between the high score + controls and the score table.
@@ -58,7 +59,7 @@ export default class Title extends Phaser.Scene {
 
 	makeHighScorePanel(cx) {
 
-		const high = Number(localStorage.getItem(HIGH_SCORE_KEY) || 0);
+		const high = loadNumber(HIGH_SCORE_KEY);
 		const panel = this.add.container(0, 0);
 		panel.add([
 			uiText(this, cx, 540, "HIGH SCORE", { color: UI.pearl }).setOrigin(0.5),

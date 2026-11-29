@@ -27,7 +27,7 @@ The Title screen shows the version from `package.json` (`src/util/version.js`), 
   - `Player.canBeHit` = alive and not invulnerable. Every collision checks it.
   - `Boss` (Hive Queen) is driven by modes: off → entering → fight ⇄ warn → dive (phase 2) → dying. Only `coreZone` takes damage: the furnace mouth between the sawblade mandibles (`BOSS.core`, y +70 from the sprite centre). The two `armourZones` block shots with a spark, leaving the centre column below the mouth open. Any new boss art must keep the mouth at that spot, or `BOSS.core`/`armour` must move with it. Phase 1: sweeping fan + summoned drones (`summoned` flag, destroyed after their dive). Phase 2 (≤50 % HP): `boss-queen-damaged`, faster drift, aimed bursts, telegraphed dive. It has its own bullet pool. Registry: `bossHp`/`bossMax` (HUD bar). Events: `boss-start`, `boss-hit`, `boss-phase2`, `boss-fired`, `boss-summon`, `boss-defeated` (bonus). Tunables: `BOSS` in config.
   - `Explosions`: `play("s"|"m"|"l"|"spark", x, y)` and `chain()`. These are particle bursts for now. IS-10 art takes over automatically when animations named `explosion-s/m/l` or `hit-spark` exist.
-  - **Debug:** `?wave=N` in the URL starts at wave N; `?wave=6` goes straight to the Hive Queen (`DEBUG.urlStartWave`).
+  - **Debug (dev only):** in `npm run dev` (`DEBUG.enabled`, from `import.meta.env.DEV`), `?wave=N` in the URL starts at wave N (`?wave=6` goes straight to the Hive Queen; junk values are ignored) and **K** kills the player. Production builds ignore both. Dev builds also expose `window.__GAME__` (the `Phaser.Game`) for browser tests. The kill key goes through `Controls.onDebugKill` and is keyboard-only, the one exception to the all-three-devices rule.
 - **Input:** all input goes through `Controls` (one per scene). Never read keys, pointers or pads directly in scenes or systems.
   - Keyboard: **← / → arrow keys** to move, Space to fire, Space/Enter to confirm. ↑/↓ are reserved. WASD was tried and dropped after the user tested it.
   - Touch is hold and drag (also auto-fires). Touches that start in the top UI band (`CONTROLS.uiBand`, 80 px) are ignored for steering and confirm, so UI buttons there (the speaker) don't also steer or start the game.
@@ -51,7 +51,7 @@ The Title screen shows the version from `package.json` (`src/util/version.js`), 
   - `Player.spread` (0–4) indexes `POWERUPS.spread` volley patterns ([x offset, angle°] per shot). `fire()` caps shots at `PLAYER.maxShots` volleys. `addSpread()` returns false at max, which gives the +1000 MAX POWER bonus. `die()` resets the spread to 0.
   - The level is mirrored to the registry as `pwrSpread` for the HUD icon. Events: `powerup` (kind, label) and `powerup-dropped`.
   - **Art (IS-18, 2026-11-29):** `powerup-spread`, `powerup-life` (20 px, ×2 = 40 px) and `fx-carrier` (48 px, ×2 = 96 px) are 4-frame Aseprite sheets in `public/assets/atlases/`. They're in `pixelKeys` and go through `createFromAseprite`, with each tag named after its key. `PowerUps.firstFrame()` starts sprites on frame `"0"`; without it, the sheet's base frame would squash `setDisplaySize`. `Placeholders.js` still draws stand-ins if the art is missing. Sources: `../IronSwarm Art/HB-18/_source/powerups.mjs` → `build-aseprite.lua` → re-export.
-- State shared with the HUD goes through the game registry (`score`, `lives`, `highScore`, `newHigh`, `stage`, `loop`, `bossHp`, `bossMax`, `muted`, `inputDevice`). The high score is in `localStorage` under `ironswarm.highScore`.
+- State shared with the HUD goes through the game registry (`score`, `lives`, `highScore`, `newHigh`, `stage`, `loop`, `bossHp`, `bossMax`, `muted`, `inputDevice`). The high score is in `localStorage` under `ironswarm.highScore`. All storage goes through `src/util/storage.js` (`loadString`, `saveString`, `loadNumber`), which never throws, so the game runs with defaults when storage is blocked.
 - Wave data: `public/assets/data/waves.json` (pack key `waves`).
 
 ## Art
@@ -87,10 +87,6 @@ The Title screen shows the version from `package.json` (`src/util/version.js`), 
   - `Starfield` (used by Title and Game) scrolls them as TileSprites at depths -12…-10. Speeds are in `LAYERS`, and positions snap to whole pixels.
   - If the textures are missing, it falls back to the old code-drawn dots.
   - Sources: `../IronSwarm Art/HB-11/_source/starfield.mjs` (seeded and tileable) → `build-aseprite.lua` → re-export.
-
-## Temporary code to remove
-
-- `DEBUG` in `config.js`: `killKey` is `false` (set it to `true` to make **K** kill the player while testing). Set `urlStartWave` (the `?wave=N` shortcut) to `false` before release.
 
 ## Art direction (locked on IS-3, 2026-11-27)
 

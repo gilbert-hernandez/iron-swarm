@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { CONTROLS } from "../config.js";
+import { CONTROLS, DEBUG } from "../config.js";
 import { toggleMute } from "./Audio.js";
 
 // One input layer for keyboard, touch/mouse and gamepad, so scenes never read
@@ -144,6 +144,21 @@ export default class Controls {
 		scene.input.on("pointerdown", onTap);
 		this.gamepad?.on("down", onPad);
 		scene.events.once("shutdown", off);
+	}
+
+	/**
+	 * Dev builds only (DEBUG.enabled): calls `cb` on each press of DEBUG.killKey.
+	 * Keyboard-only by design: it's a developer shortcut, the one exception to
+	 * "every action on all three devices". Does nothing in production builds.
+	 * @param {() => void} cb
+	 */
+	onDebugKill(cb) {
+
+		if (!DEBUG.enabled) return;
+		const kb = this.scene.input.keyboard;
+		const event = `keydown-${DEBUG.killKey}`;
+		kb.on(event, cb);
+		this.scene.events.once("shutdown", () => kb.off(event, cb));
 	}
 
 	/** A start/continue prompt that matches the last device used. */

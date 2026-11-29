@@ -182,9 +182,12 @@ export const JUICE = {
 };
 
 // Debug helpers. Turn them off before release (IS-16).
+// Dev shortcuts: ?wave=N starts at wave N (6 = the Hive Queen) and the kill key destroys the
+// player's ship. On in `npm run dev`, off in builds (Vite sets import.meta.env.DEV to false).
+// The `?.` keeps this file importable from Node, where import.meta.env is undefined.
 export const DEBUG = {
-	killKey: false,        // K kills the player (handy for testing game over)
-	urlStartWave: true     // ?wave=N in the URL starts at wave N (6 = the Hive Queen)
+	enabled: import.meta.env?.DEV ?? false,
+	killKey: "K"   // Phaser key name
 };
 
 export const CONTROLS = {

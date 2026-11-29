@@ -1,11 +1,13 @@
 import Phaser from "phaser";
 import { AUDIO, UI } from "../config.js";
+import { loadString, saveString } from "../util/storage.js";
 
 // Sound effects and music (IS-16). Create one per scene: `this.audio = new GameAudio(this)`.
 // - play(role): a one-shot SFX from AUDIO.sfx, with volume, a rate limit and random detune.
 // - music(role): switches the looping track ("title" | "waves" | "boss") with a fade.
 //   Music lives in the global sound manager, so it carries on across scene changes.
-// - Mute is global, saved in localStorage, and mirrored to the registry key "muted"
+// - Mute is global, saved in localStorage (src/util/storage.js, so blocked storage just means
+//   it isn't remembered), and mirrored to the registry key "muted"
 //   for the speaker icon. Toggle it with toggleMute(game): M key, pad Back/Select
 //   (wired in Controls) or the speaker button (addMuteButton).
 
@@ -29,7 +31,7 @@ export function toggleMute(game) {
 
 	const muted = !game.sound.mute;
 	game.sound.mute = muted;
-	localStorage.setItem(AUDIO.muteKey, muted ? "1" : "0");
+	saveString(AUDIO.muteKey, muted ? "1" : "0");
 	game.registry.set("muted", muted);
 	return muted;
 }
@@ -42,7 +44,7 @@ export default class GameAudio {
 		this.scene = scene;
 		this.last = {};
 
-		const muted = localStorage.getItem(AUDIO.muteKey) === "1";
+		const muted = loadString(AUDIO.muteKey) === "1";
 		scene.sound.mute = muted;
 		scene.registry.set("muted", muted);
 	}

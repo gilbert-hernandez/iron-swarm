@@ -28,6 +28,10 @@ window.addEventListener('load', function () {
 		}
 	});
 
+	if (import.meta.env.DEV) {
+		window.__GAME__ = game; // read by browser tests
+	}
+
 	game.scene.add("Preload", Preload);
 	game.scene.add("Title", Title);
 	game.scene.add("Game", Game);

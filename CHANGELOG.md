@@ -4,6 +4,25 @@ All notable changes to Iron Swarm are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/). The version's only source is `package.json`.
 
+## [0.1.1] - 2026-11-29
+
+Debug shortcuts are dev-only, and blocked browser storage no longer stops the game (IS-36).
+
+### Added
+
+- Dev builds expose the running game as `window.__GAME__` for browser tests; production builds don't define it (IS-36).
+
+### Changed
+
+- `?wave=N` and the K kill key work only on the dev server (`npm run dev`); production builds ignore both. The hand-edited `DEBUG.killKey` / `DEBUG.urlStartWave` flags are gone, so K is always on in dev (IS-36).
+- The kill key goes through `Controls` instead of Game reading the keyboard directly (IS-36).
+
+### Fixed
+
+- `?wave=6` worked in release builds, letting players skip straight to the Hive Queen (IS-36).
+- Invalid `?wave` values (letters, fractions, 0, 1, empty) are ignored and the game starts at wave 1 (IS-36).
+- If the browser blocks `localStorage` (a sandboxed iframe, some private modes), the game no longer crashes: it runs with a high score of 0 and sound on, and just doesn't remember them. A corrupt saved high score now reads as 0 instead of `NaN` (IS-36).
+
 ## [0.1.0] - 2026-11-29
 
 First versioned build: the MVP, moved onto npm + Vite.
