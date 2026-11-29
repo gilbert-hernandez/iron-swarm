@@ -52,6 +52,7 @@ async function shootAt(page, dx) {
 }
 
 test('she arrives at stage 6 with 60 HP; armour blocks, the core takes hits', async ({ page }) => {
+  test.slow();
   const problems = await openBoss(page);
   const s = await inGame(page, (g, _a, game) => ({
     stage: g.registry.get('stage'),
@@ -68,14 +69,19 @@ test('she arrives at stage 6 with 60 HP; armour blocks, the core takes hits', as
   expect(await shootAt(page, 80), 'a shot on the armour is blocked').toEqual({ hpLost: 0, scored: 0 });
   expect(await shootAt(page, 0), 'a shot up the centre hits the core: -1 HP, +10').toEqual({ hpLost: 1, scored: 10 });
 
-  // Realistic play: the ship tracks the Queen with a held touch (which also fires) until 2 core hits
-  // land, for up to 10 game seconds (3 s was enough at 60 fps; software WebGL runs far slower).
+  // Realistic play: the ship tracks the Queen with a held touch (which also fires), leading her the way
+  // the autopilot does (her speed x the shot's travel time), until 2 core hits land or 20 game seconds
+  // pass. The old 3 s window assumed 60 fps; software WebGL with two games running can drop to 2 fps.
   await inGame(page, (g) => {
-    const t = { hp0: g.boss.hp, until: g.time.now + 10_000, done: false };
+    const t = { hp0: g.boss.hp, until: g.time.now + 20_000, done: false, lastX: g.boss.sprite.x };
     /** @type {any} */ (window).__track = t;
-    const track = () => {
+    const track = (_time, delta) => {
+      const bx = g.boss.sprite.x;
+      const vx = delta > 0 ? ((bx - t.lastX) * 1000) / delta : 0;
+      t.lastX = bx;
       if (g.time.now < t.until && t.hp0 - g.boss.hp < 2) {
-        g.controls.pointerX = g.boss.sprite.x;
+        const travel = (g.player.sprite.y - (g.boss.sprite.y + 70)) / 1100;
+        g.controls.pointerX = bx + vx * travel;
         return;
       }
       g.events.off('preupdate', track);
@@ -84,10 +90,15 @@ test('she arrives at stage 6 with 60 HP; armour blocks, the core takes hits', as
     };
     g.events.on('preupdate', track);
   });
-  const hits = await waitFor(page, (g) => {
-    const t = /** @type {any} */ (window).__track;
-    return t.done && { hits: t.hp0 - g.boss.hp };
-  });
+  const hits = await waitFor(
+    page,
+    (g) => {
+      const t = /** @type {any} */ (window).__track;
+      return t.done && { hits: t.hp0 - g.boss.hp };
+    },
+    undefined,
+    { timeout: 120_000 },
+  );
   expect(hits.hits, 'tracking the Queen and firing lands core hits').toBeGreaterThanOrEqual(2);
   expectNoProblems(problems);
 });

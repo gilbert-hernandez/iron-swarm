@@ -21,9 +21,10 @@ test('Title: HUD art and font load, logo and bitmap prompt, attract loop both wa
   expect(t.logo, 'Title shows the logo').toBe(true);
   expect(t.prompt, 'bitmap prompt').toBe('BitmapText:PRESS SPACE TO START');
 
+  // The panel swaps every 6 s of game time, which can be over 30 s of wall time at 2 fps.
   const panel = (i) =>
     page.waitForFunction((i) => /** @type {any} */ (window).__GAME__.scene.getScene('Title').panelIndex === i, i, {
-      timeout: 30_000,
+      timeout: 120_000,
     });
   await panel(1); // attract loop switches to the score table
   await panel(0); // ...and back to the high-score panel

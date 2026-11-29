@@ -74,18 +74,43 @@ function expectWave(snapshot, wave, mix) {
 }
 
 test('wave 1: entering kills score the diving value, it docks, and a clean clear pays +500', async ({ page }) => {
+  test.slow();
   const problems = await openGame(page);
   await startGame(page);
   await godMode(page);
   await waitForWaveStart(page, 1);
 
-  // Real shooting while the wave flies in: every kill is an entering enemy, worth the diving value.
-  await page.keyboard.down(' ');
-  await waitFor(page, (g) => g.registry.get('score') > 0);
-  await page.keyboard.up(' ');
-  const early = await score(page);
-  expect(early % 50, `entering kills score the diving value (score ${early})`).toBe(0);
-  expect(early).toBeGreaterThanOrEqual(100);
+  // Shoot an entering drone with a real player bullet fired from just below it (the ship's own aim
+  // depends on where the wave happens to fly, which is luck at low frame rates). Each kill's state and
+  // value are recorded as it happens.
+  await inGame(page, (g) => {
+    const kills = /** @type {any} */ (window.__kills = []);
+    g.events.on('enemy-killed', (e) => kills.push({ state: e.state, type: e.type, pts: e.points }));
+  });
+  const kill = await waitFor(
+    page,
+    (g) => {
+      const w = /** @type {any} */ (window);
+      const hit = w.__kills.find((k) => k.state === 'entering' && k.type === 'drone');
+      if (hit) return hit;
+      if (w.__testShot?.active) return false; // still flying
+      const e = g.enemies
+        .getChildren()
+        .find((e) => e.active && e.state === 'entering' && e.type === 'drone' && e.y > 160);
+      if (!e) return false;
+      const b = g.player.bullets.get(e.x, e.y + 60);
+      if (!b) return false;
+      b.setActive(true).setVisible(true);
+      b.body.enable = true;
+      b.body.reset(e.x, e.y + 60);
+      b.setVelocityY(-1100);
+      w.__testShot = b;
+      return false;
+    },
+    undefined,
+    { timeout: 60_000 },
+  );
+  expect(kill.pts, 'shooting an entering drone scores its diving value').toBe(100);
 
   const snap = await dockedSnapshot(page);
   const killedEarly = MIX[0].drone - snap.total;
