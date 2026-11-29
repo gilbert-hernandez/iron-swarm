@@ -4,6 +4,27 @@ All notable changes to Iron Swarm are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/). The version's only source is `package.json`.
 
+## [0.1.2] - 2026-11-29
+
+Code checks and CI, matching Saddle Shot and Gun Hands (IS-37). No gameplay changes.
+
+### Added
+
+- `npm run check` runs a Prettier format check, ESLint, a JSDoc type-check against Phaser 4.2.1's types, and the Vitest unit tests, stopping at the first failure. Each step also has its own script (`format`, `format:check`, `lint`, `typecheck`, `test`, `coverage`) (IS-37).
+- A lint rule that fails any file other than `Controls.js` reading keys, pointers or gamepads from a scene's input plugin (IS-37).
+- Unit tests for the `?wave=N` parser and the safe storage wrapper (IS-37).
+- GitHub Actions CI: `npm ci`, `npm run check` and `npm run build` on every push and pull request (IS-37).
+- `.git-blame-ignore-revs` listing the one-time reformat commit (IS-37).
+
+### Changed
+
+- Code style is now Prettier's (single quotes, two-space indents, width 120, trailing commas). Every source file was reformatted in one commit with no code changes (IS-37).
+- Fields that systems set on enemies, the boss and its hit zones are now declared, so the type-check can follow them (IS-37).
+
+### Removed
+
+- The outdated hand-written `types/phaser.d.ts` and the old `jsconfig.json`; the type-check uses the types shipped with the `phaser` package (IS-37).
+
 ## [0.1.1] - 2026-11-29
 
 Debug shortcuts are dev-only, and blocked browser storage no longer stops the game (IS-36).
