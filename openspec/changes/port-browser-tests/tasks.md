@@ -26,10 +26,10 @@
 
 ## 4. Production spec
 
-- [ ] 4.1 Add the sound tap (XHR, `decodeAudioData` and `AudioBufferSourceNode.start` wrappers recording `window.__played`) and a `requestAnimationFrame` page-frame counter to `e2e/support.js` (design §4). Verify, in a dev-project test, that starting a game records `music-waves` and `sfx-wave-start` in `__played`
-- [ ] 4.2 Add the static-pixel label measure (5 screenshots, decoded in the page) and a dev test that compares the measured width with the label text read through `__GAME__`. Verify it passes with `--repeat-each=5`
-- [ ] 4.3 Add `e2e/production.spec.js`: no `__GAME__`; `?wave=6` plays wave music and never boss music or warning; K never plays `sfx-explode-m` while Space plays `sfx-shoot`; the label width fits `v<version>`. Verify `npm run e2e -- --project=production` passes. Then temporarily make K work in production (`DEBUG.enabled = true`), confirm the K test fails, and revert. If the label check can't be made stable, remove only that assertion and note it here (design Risks)
-- [ ] 4.4 Commit as `IS-38: Production build spec`
+- [x] 4.1 Add the sound tap (XHR, `decodeAudioData` and `AudioBufferSourceNode.start` wrappers recording `window.__played`) and a `requestAnimationFrame` page-frame counter to `e2e/support.js` (design §4). Verify, in a dev-project test, that starting a game records `music-waves` and `sfx-wave-start` in `__played`
+- [x] 4.2 Add the static-pixel label measure (5 screenshots, decoded in the page) and a dev test that compares the measured width with the label text read through `__GAME__`. Verify it passes with `--repeat-each=5`
+- [x] 4.3 Add `e2e/production.spec.js`: no `__GAME__`; `?wave=6` plays wave music and never boss music or warning; K never plays `sfx-explode-m` while Space plays `sfx-shoot`; the label width fits `v<version>`. Verify `npm run e2e -- --project=production` passes. Then temporarily make K work in production (`DEBUG.enabled = true`), confirm the K test fails, and revert. If the label check can't be made stable, remove only that assertion and note it here (design Risks). Done: with `DEBUG.enabled = true` both the K test and the `?wave=6` test failed (explode-m, boss music and alarm recorded), then reverted. The label check was stable (5/5 dev calibration runs, 3 production runs), so it stays
+- [x] 4.4 Commit as `IS-38: Production build spec`
 
 ## 5. Scripts, CI, removal and docs
 

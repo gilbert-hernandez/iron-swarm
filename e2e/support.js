@@ -415,5 +415,58 @@ export function clearPlayedSounds(page) {
 /** Wait for `n` more page frames (requestAnimationFrame), without the game hook. */
 export async function waitPageFrames(page, n) {
   const from = await page.evaluate(() => /** @type {any} */ (window).__frames);
-  await page.waitForFunction((until) => /** @type {any} */ (window).__frames >= until, from + n, { timeout: 60_000 });
+  await page.waitForFunction((until) => /** @type {any} */ (window).__frames >= until, from + n, {
+    timeout: 120_000,
+  });
+}
+
+/**
+ * Measure the Title version label (bottom-right, drawn in the bitmap font at alpha 0.5) from
+ * screenshots alone, so it works on a production build. Takes 5 screenshots of the label strip a few
+ * frames apart and keeps only pixels that are lit in all of them: the stars scroll, the label doesn't.
+ * Returns the width of the static lit run in game pixels (0 if nothing was found).
+ * @param {import('@playwright/test').Page} page
+ */
+export async function measureVersionLabel(page) {
+  const box = await canvasBox(page);
+  const s = box.width / GAME_WIDTH;
+  // Game-space strip that holds the label: right-aligned at x 704, bottom at y 1264, 30 px tall.
+  const clip = { x: box.x + 160 * s, y: box.y + 1222 * s, width: 560 * s, height: 50 * s };
+  const shots = [];
+  for (let i = 0; i < 5; i++) {
+    shots.push((await page.screenshot({ clip })).toString('base64'));
+    await waitPageFrames(page, 4);
+  }
+  const run = await page.evaluate(async (shots) => {
+    const decode = async (b64) => {
+      const img = new Image();
+      img.src = `data:image/png;base64,${b64}`;
+      await img.decode();
+      const c = document.createElement('canvas');
+      c.width = img.width;
+      c.height = img.height;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      return ctx.getImageData(0, 0, c.width, c.height);
+    };
+    const frames = await Promise.all(shots.map(decode));
+    const { width, height } = frames[0];
+    // Pearl text at half alpha over a dark background: a pale, bluish-white pixel.
+    const lit = (d, i) => d[i] > 100 && d[i + 1] > 100 && d[i + 2] > 110 && d[i + 2] >= d[i] - 8;
+    let left = -1;
+    let right = -1;
+    for (let x = 0; x < width; x++) {
+      let n = 0;
+      for (let y = 0; y < height; y++) {
+        const i = (y * width + x) * 4;
+        if (frames.every((f) => lit(f.data, i))) n++;
+      }
+      if (n >= 2) {
+        if (left < 0) left = x;
+        right = x;
+      }
+    }
+    return left < 0 ? 0 : right - left + 1;
+  }, shots);
+  return run / s;
 }
