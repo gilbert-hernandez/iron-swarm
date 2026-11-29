@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { GAME_WIDTH, PLAYER, CONTROLS, POWERUPS } from "../config.js";
 
 // Player fighter: horizontal movement, capped shots, respawn invulnerability.

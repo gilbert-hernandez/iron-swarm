@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { UI } from "../config.js";
 
 // IS-14 bitmap font. The chars must match FONT_CHARS in

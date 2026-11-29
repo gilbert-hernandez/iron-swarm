@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { GAME_WIDTH, GAME_HEIGHT, HIGH_SCORE_KEY, ENEMIES, BOSS, UI } from "../config.js";
 import Starfield from "../systems/Starfield.js";
 import Controls from "../systems/Controls.js";

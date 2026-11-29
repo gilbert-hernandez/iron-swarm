@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { GAME_WIDTH, GAME_HEIGHT } from "./config.js";
 import Preload from "./scenes/Preload.js";
 import Title from "./scenes/Title.js";

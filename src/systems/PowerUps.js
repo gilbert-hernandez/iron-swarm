@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { GAME_WIDTH, GAME_HEIGHT, POWERUPS } from "../config.js";
 
 // Power-ups (IS-17).

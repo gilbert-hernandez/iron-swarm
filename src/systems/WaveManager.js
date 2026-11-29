@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { WAVES, GAME_WIDTH } from "../config.js";
 import Enemy from "./Enemy.js";
 

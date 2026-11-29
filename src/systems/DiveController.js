@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { GAME_WIDTH, GAME_HEIGHT, WAVES, DIVES } from "../config.js";
 
 // Peels enemies off the formation and sends them on curved dives at the player.

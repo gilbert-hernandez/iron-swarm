@@ -2,7 +2,7 @@
 
 ## 1. Move assets into `public/`
 
-- [ ] 1.1 `git mv assets public/assets` and commit it on its own as `IS-35: Move assets to public/assets for Vite`. Verify: `git show --stat HEAD` lists only renames (100% similarity), no content changes.
+- [x] 1.1 `git mv assets public/assets` and commit it on its own as `IS-35: Move assets to public/assets for Vite`. Verify: `git show --stat HEAD` lists only renames (100% similarity), no content changes.
 - [x] 1.2 Add `*:Zone.Identifier` to `.gitignore` (requested by Gilbert 2026-11-29), so Windows download markers copied in later are never committed. Verify: `touch 'x:Zone.Identifier' && git status --short` doesn't list it.
 
 ## 2. npm + Vite scaffold

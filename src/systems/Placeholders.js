@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 // Placeholder textures drawn at runtime so the game runs before real art exists.
 // Each key is only created if the asset pack didn't already load a texture with
 // that key, so dropping the final art into the pack replaces these automatically.

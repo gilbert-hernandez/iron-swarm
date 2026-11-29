@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { GAME_WIDTH, GAME_HEIGHT } from "../config.js";
 
 // Parallax background (IS-11): three tileable Aseprite layers scrolling down at

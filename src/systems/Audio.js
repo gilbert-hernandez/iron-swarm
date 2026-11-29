@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { AUDIO, UI } from "../config.js";
 
 // Sound effects and music (IS-16). Create one per scene: `this.audio = new GameAudio(this)`.

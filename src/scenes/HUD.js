@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { GAME_WIDTH, GAME_HEIGHT, PLAYER, UI } from "../config.js";
 import { addMuteButton } from "../systems/Audio.js";
 import { uiText, setUiText, setUiColor } from "../systems/UiText.js";

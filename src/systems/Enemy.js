@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { ENEMIES, FORMATION } from "../config.js";
 
 // One clockwork bug. WaveManager moves it; the state decides the score value.
@@ -57,7 +58,7 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
 				this.setTexture(this.def.damagedKey);
 				this.playIdle(this.def.damagedKey);
 			}
-			this.setTintFill(0xffffff);
+			this.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
 			this.scene.time.delayedCall(60, () => this.active && this.clearTint());
 			return false;
 		}

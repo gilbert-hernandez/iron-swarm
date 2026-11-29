@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { GAME_WIDTH, GAME_HEIGHT, PLAYER, WAVES, BOSS } from "../config.js";
 import Enemy from "./Enemy.js";
 
@@ -242,7 +243,7 @@ export default class Boss {
 		this.scene.events.emit("boss-hit", BOSS.corePoints);
 
 		if (this.mode === "fight" || this.mode === "dive") {
-			this.sprite.setTintFill(0xffffff);
+			this.sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
 			this.scene.time.delayedCall(50, () => this.mode !== "warn" && this.sprite.clearTint());
 		}
 

@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { CONTROLS } from "../config.js";
 import { toggleMute } from "./Audio.js";
 

@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { PLAYER, WAVES, JUICE, DEBUG, HIGH_SCORE_KEY, UI } from "../config.js";
 import Starfield from "../systems/Starfield.js";
 import Player from "../systems/Player.js";

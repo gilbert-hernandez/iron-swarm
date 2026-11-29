@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { GAME_WIDTH, GAME_HEIGHT, UI } from "../config.js";
 import { createPlaceholders } from "../systems/Placeholders.js";
 import { registerUiFont } from "../systems/UiText.js";

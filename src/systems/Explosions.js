@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { COLORS } from "../config.js";
 
 // Explosions and hit sparks.
