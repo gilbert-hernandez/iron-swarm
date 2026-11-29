@@ -13,6 +13,9 @@ import PowerUps from '../systems/PowerUps.js';
 import { startWaveFrom } from '../util/debug.js';
 import { loadNumber, saveString } from '../util/storage.js';
 
+/** @typedef {import('../systems/Enemy.js').default} Enemy */
+/** @typedef {Phaser.Physics.Arcade.Sprite} ArcadeSprite */
+
 export default class Game extends Phaser.Scene {
   constructor() {
     super('Game');
@@ -65,7 +68,8 @@ export default class Game extends Phaser.Scene {
   }
 
   setupCollisions() {
-    this.physics.add.overlap(this.player.bullets, this.enemies, (bullet, enemy) => {
+    /** @param {ArcadeSprite} bullet @param {Enemy} enemy */
+    const shotHitsEnemy = (bullet, enemy) => {
       if (!bullet.active || !enemy.active) return;
       this.player.killBullet(bullet);
       if (enemy.hit()) {
@@ -77,9 +81,11 @@ export default class Game extends Phaser.Scene {
         this.cameras.main.shake(...JUICE.shake.crack);
         this.hitStop(JUICE.hitStop.crack);
       }
-    });
+    };
+    this.physics.add.overlap(this.player.bullets, this.enemies, shotHitsEnemy);
 
     // Boss: the core first (it takes damage), then the armour (blocks with a spark).
+    /** @param {any} a @param {any} b @returns {ArcadeSprite} */
     const shot = (a, b) => (this.player.bullets.contains(a) ? a : b);
     this.physics.add.overlap(this.player.bullets, this.boss.coreZone, (a, b) => {
       const bullet = shot(a, b);
@@ -94,27 +100,33 @@ export default class Game extends Phaser.Scene {
       this.boss.hitArmour(bullet.x, bullet.y - 12);
       this.audio.play('armour');
     });
-    this.physics.add.overlap(this.player.sprite, this.boss.bullets, (ship, bullet) => {
+    /** @param {ArcadeSprite} _ship @param {ArcadeSprite} bullet */
+    const bossShotHitsShip = (_ship, bullet) => {
       if (!bullet.active || !this.player.canBeHit) return;
       this.boss.killBullet(bullet);
       this.hitPlayer();
-    });
+    };
+    this.physics.add.overlap(this.player.sprite, this.boss.bullets, bossShotHitsShip);
     this.physics.add.overlap(this.player.sprite, this.boss.sprite, () => {
       if (this.boss.vulnerable && this.player.canBeHit) this.hitPlayer();
     });
 
     // Ramming: a diver that hits the ship destroys both (the kill still scores).
-    this.physics.add.overlap(this.player.sprite, this.enemies, (ship, enemy) => {
+    /** @param {ArcadeSprite} _ship @param {Enemy} enemy */
+    const ram = (_ship, enemy) => {
       if (!enemy.active || !this.player.canBeHit) return;
       this.killEnemy(enemy);
       this.hitPlayer();
-    });
+    };
+    this.physics.add.overlap(this.player.sprite, this.enemies, ram);
 
-    this.physics.add.overlap(this.player.sprite, this.dives.bullets, (ship, bullet) => {
+    /** @param {ArcadeSprite} _ship @param {ArcadeSprite} bullet */
+    const diveShotHitsShip = (_ship, bullet) => {
       if (!bullet.active || !this.player.canBeHit) return;
       this.dives.killBullet(bullet);
       this.hitPlayer();
-    });
+    };
+    this.physics.add.overlap(this.player.sprite, this.dives.bullets, diveShotHitsShip);
   }
 
   setupEvents() {

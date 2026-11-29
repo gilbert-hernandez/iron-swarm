@@ -137,7 +137,7 @@ export default class Player {
   }
 
   recycleBullets() {
-    for (const b of this.bullets.getChildren()) {
+    for (const b of /** @type {Phaser.Physics.Arcade.Sprite[]} */ (this.bullets.getChildren())) {
       if (b.active && (b.y < -30 || b.x < -30 || b.x > GAME_WIDTH + 30)) {
         this.killBullet(b);
       }

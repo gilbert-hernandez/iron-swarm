@@ -41,7 +41,7 @@ export default class Explosions {
     const s = SIZES[size];
 
     if (this.scene.anims.exists(s.anim)) {
-      const fx = this.scene.add.sprite(x, y).setDepth(20);
+      const fx = this.scene.add.sprite(x, y, undefined).setDepth(20); // texture comes from the animation
       fx.play(s.anim);
       fx.once('animationcomplete', () => fx.destroy());
       return;

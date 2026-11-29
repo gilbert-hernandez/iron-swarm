@@ -12,7 +12,7 @@ export const KINDS = ['spread', 'life'];
 
 export default class PowerUps {
   /**
-   * @param {Phaser.Scene} scene
+   * @param {import("../scenes/Game.js").default} scene  PowerUps calls back into Game (boss, gainLife, addScore)
    * @param {{ player: import("./Player.js").default, waves: import("./WaveManager.js").default }} deps
    */
   constructor(scene, { player, waves }) {
@@ -38,9 +38,11 @@ export default class PowerUps {
       ev.off('boss-phase2', this.onBossBreak, this);
     });
 
-    scene.physics.add.overlap(player.sprite, this.capsules, (ship, cap) => {
+    /** @param {Phaser.Physics.Arcade.Sprite} _ship @param {Phaser.Physics.Arcade.Sprite} cap */
+    const pickUp = (_ship, cap) => {
       if (cap.active && this.player.alive) this.collect(cap);
-    });
+    };
+    scene.physics.add.overlap(player.sprite, this.capsules, pickUp);
   }
 
   /** Picks which spawn indices of this wave become carriers. WaveManager has scheduled them all by now. */
@@ -157,7 +159,7 @@ export default class PowerUps {
       }
       halo.setPosition(e.x, e.y).setVisible(e.visible);
     }
-    for (const cap of this.capsules.getChildren()) {
+    for (const cap of /** @type {Phaser.Physics.Arcade.Sprite[]} */ (this.capsules.getChildren())) {
       if (cap.active && cap.y > GAME_HEIGHT + 60) cap.destroy();
     }
   }

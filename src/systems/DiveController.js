@@ -1,6 +1,9 @@
 import Phaser from 'phaser';
 import { GAME_WIDTH, GAME_HEIGHT, WAVES, DIVES } from '../config.js';
 
+/** @typedef {import('./Enemy.js').default} Enemy */
+/** @typedef {Phaser.Physics.Arcade.Sprite} ArcadeSprite */
+
 // Peels enemies off the formation and sends them on curved dives at the player.
 //
 // - Dives start DIVES.startDelay ms after the wave has fully docked ("wave-arrived").
@@ -55,8 +58,9 @@ export default class DiveController {
     return Math.pow(WAVES.loopSpeedMul, this.loop - 1);
   }
 
+  /** @returns {Enemy[]} */
   divers() {
-    return this.enemies.getChildren().filter((e) => e.active && e.state === 'diving');
+    return /** @type {Enemy[]} */ (this.enemies.getChildren()).filter((e) => e.active && e.state === 'diving');
   }
 
   /** @param {number} delta ms */
@@ -82,7 +86,7 @@ export default class DiveController {
 
   /** Picks a docked enemy (weighted by type) and sends it diving. */
   launch() {
-    const docked = this.enemies.getChildren().filter((e) => e.active && e.state === 'docked');
+    const docked = /** @type {Enemy[]} */ (this.enemies.getChildren()).filter((e) => e.active && e.state === 'docked');
     if (!docked.length) return;
 
     const total = docked.reduce((s, e) => s + e.def.weight, 0);
@@ -99,7 +103,7 @@ export default class DiveController {
     this.startDive(pick);
   }
 
-  /** @param {import("./Enemy.js").default} e */
+  /** @param {Enemy} e */
   startDive(e) {
     const side = e.x < GAME_WIDTH / 2 ? -1 : 1; // loop outward first
     const px = Phaser.Math.Clamp(this.player.sprite.x, 80, GAME_WIDTH - 80);
@@ -195,7 +199,7 @@ export default class DiveController {
   }
 
   recycleBullets() {
-    for (const b of this.bullets.getChildren()) {
+    for (const b of /** @type {ArcadeSprite[]} */ (this.bullets.getChildren())) {
       if (b.active && (b.y > GAME_HEIGHT + 30 || b.x < -30 || b.x > GAME_WIDTH + 30)) {
         this.killBullet(b);
       }

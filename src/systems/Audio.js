@@ -51,7 +51,7 @@ export default class GameAudio {
     scene.registry.set('muted', muted);
   }
 
-  /** @param {keyof AUDIO.sfx} role */
+  /** @param {keyof typeof AUDIO.sfx & string} role */
   play(role) {
     const def = AUDIO.sfx[role];
     const key = `sfx-${role}`;

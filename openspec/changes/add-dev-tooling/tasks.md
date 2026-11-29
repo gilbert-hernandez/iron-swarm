@@ -23,10 +23,10 @@
 
 ## 4. Type-check clean
 
-- [ ] 4.1 Fix the `Game.js`, `Controls.js`, `Title.js`, `HUD.js` and `main.js` errors: narrow collider callback arguments, declare scene fields, type `Controls`' object fields (design §5); verify those files drop out of `npm run typecheck` output
-- [ ] 4.2 Fix the `Boss.js` errors: declare `explosions`, `player`, `enemies` and `dives`, and type the zones' `offX`/`offY` with a typedef or a small helper; verify `Boss.js` drops out of the type-check output
-- [ ] 4.3 Fix the `DiveController.js`, `PowerUps.js`, `Player.js` and `Enemy.js` errors: cast `Group` children to `Enemy`/`Sprite` where they're fetched, declare `carrier`, use the typed Game reference for `gainLife`/`boss`, and use the right body type for `setAllowGravity`/`reset`/`enable`; verify those files drop out
-- [ ] 4.4 Fix `Audio.js` (`keyof typeof AUDIO.sfx`, `String(role)`), `UiText.js` (RetroFont `spacing`) and `Explosions.js` (`add.sprite` texture argument) per design §5; verify `npm run typecheck` exits 0 and `grep -rn "@ts-ignore\|@ts-nocheck" src` finds nothing
+- [x] 4.1 Fix the `Game.js`, `Controls.js`, `Title.js`, `HUD.js` and `main.js` errors: narrow collider callback arguments, declare scene fields, type `Controls`' object fields (design §5); verify those files drop out of `npm run typecheck` output
+- [x] 4.2 Fix the `Boss.js` errors: declare `explosions`, `player`, `enemies` and `dives`, and type the zones' `offX`/`offY` with a typedef or a small helper; verify `Boss.js` drops out of the type-check output
+- [x] 4.3 Fix the `DiveController.js`, `PowerUps.js`, `Player.js` and `Enemy.js` errors: cast `Group` children to `Enemy`/`Sprite` where they're fetched, declare `carrier`, use the typed Game reference for `gainLife`/`boss`, and use the right body type for `setAllowGravity`/`reset`/`enable`; verify those files drop out
+- [x] 4.4 Fix `Audio.js` (`keyof typeof AUDIO.sfx`, `String(role)`), `UiText.js` (RetroFont `spacing`) and `Explosions.js` (`add.sprite` texture argument) per design §5; verify `npm run typecheck` exits 0 and `grep -rn "@ts-ignore\|@ts-nocheck" src` finds nothing
 
 ## 5. Unit tests
 

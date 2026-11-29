@@ -21,8 +21,11 @@ export function registerUiFont(scene) {
     height: FONT.cellH,
     chars: FONT.chars,
     charsPerRow: FONT.perRow,
-    spacing: { x: 0, y: 0 },
-    offset: { x: 0, y: 0 },
+    // Phaser's RetroFontConfig type uses dotted keys; ParseRetroFont reads them as written.
+    'spacing.x': 0,
+    'spacing.y': 0,
+    'offset.x': 0,
+    'offset.y': 0,
     lineSpacing: 6,
   });
   scene.cache.bitmapFont.add(FONT.key, entry);

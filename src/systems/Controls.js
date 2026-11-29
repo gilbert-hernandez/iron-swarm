@@ -27,14 +27,17 @@ export default class Controls {
       scene.registry.set('inputDevice', scene.sys.game.device.input.touch ? 'touch' : 'keyboard');
     }
 
-    this.keys = scene.input.keyboard.addKeys({
-      up: 'UP',
-      down: 'DOWN',
-      left: 'LEFT',
-      right: 'RIGHT',
-      fire: 'SPACE',
-      enter: 'ENTER',
-    });
+    /** @type {Record<'up' | 'down' | 'left' | 'right' | 'fire' | 'enter', Phaser.Input.Keyboard.Key>} */
+    this.keys = /** @type {any} */ (
+      scene.input.keyboard.addKeys({
+        up: 'UP',
+        down: 'DOWN',
+        left: 'LEFT',
+        right: 'RIGHT',
+        fire: 'SPACE',
+        enter: 'ENTER',
+      })
+    );
     scene.input.keyboard.on('keydown', () => (this.lastDevice = 'keyboard'));
 
     // Pointer: hold-and-drag steering target in world x, or null when not held.

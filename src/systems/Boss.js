@@ -14,6 +14,9 @@ import Enemy from './Enemy.js';
 // - HP goes to the registry (bossHp / bossMax) for the HUD bar.
 // Scene events: "boss-phase2", "boss-hit", "boss-dive", "boss-dying", "boss-defeated" (bonus),
 // "boss-fired" (kind), "boss-summon" (n).
+/** @typedef {Phaser.GameObjects.Zone & { body: Phaser.Physics.Arcade.Body, offX?: number, offY?: number }} HitZone */
+/** @typedef {Phaser.Physics.Arcade.Sprite} ArcadeSprite */
+
 export default class Boss {
   /**
    * @param {Phaser.Scene} scene
@@ -22,7 +25,10 @@ export default class Boss {
    */
   constructor(scene, deps) {
     this.scene = scene;
-    Object.assign(this, deps);
+    this.player = deps.player;
+    this.dives = deps.dives;
+    this.enemies = deps.enemies;
+    this.explosions = deps.explosions;
     this.mode = 'off';
 
     this.sprite = scene.physics.add
@@ -33,8 +39,9 @@ export default class Boss {
     this.sprite.body.setSize(200, 200);
     this.sprite.body.enable = false;
 
+    /** @returns {HitZone} */
     const zone = (w, h) => {
-      const z = scene.add.zone(0, 0, w, h);
+      const z = /** @type {HitZone} */ (scene.add.zone(0, 0, w, h));
       scene.physics.add.existing(z);
       z.body.setAllowGravity(false);
       z.body.enable = false;
@@ -209,7 +216,7 @@ export default class Boss {
 
   /** Phase 1: drones launch from the wings and dive straight away (worth their diving value). */
   summon() {
-    const alive = this.enemies.getChildren().filter((e) => e.active && e.summoned).length;
+    const alive = /** @type {Enemy[]} */ (this.enemies.getChildren()).filter((e) => e.active && e.summoned).length;
     const n = Math.min(BOSS.summonCount, BOSS.summonMax - alive);
 
     for (let i = 0; i < n; i++) {
@@ -306,7 +313,7 @@ export default class Boss {
     this.clearBullets();
 
     // Summoned drones break apart with her (no points).
-    for (const e of [...this.enemies.getChildren()]) {
+    for (const e of /** @type {Enemy[]} */ ([...this.enemies.getChildren()])) {
       if (e.active && e.summoned) {
         this.explosions.play('s', e.x, e.y);
         e.destroy();
@@ -329,7 +336,7 @@ export default class Boss {
   }
 
   recycleBullets() {
-    for (const b of this.bullets.getChildren()) {
+    for (const b of /** @type {ArcadeSprite[]} */ (this.bullets.getChildren())) {
       if (b.active && (b.y > GAME_HEIGHT + 30 || b.y < -30 || b.x < -30 || b.x > GAME_WIDTH + 30)) {
         this.killBullet(b);
       }

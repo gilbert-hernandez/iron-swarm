@@ -26,9 +26,16 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
     this.pathT = 0;
     this.pathLen = 1;
 
+    // Set by other systems: DiveController (shots still to fire on this dive), Boss (a summoned
+    // drone with no slot) and PowerUps (drops a capsule when killed).
+    /** @type {number[]} */
+    this.shotsLeft = [];
+    this.summoned = false;
+    this.carrier = false;
+
     scene.add.existing(this);
     scene.physics.add.existing(this);
-    this.body.setAllowGravity(false);
+    /** @type {Phaser.Physics.Arcade.Body} */ (this.body).setAllowGravity(false);
     this.body.setSize(FORMATION.bodySize, FORMATION.bodySize);
     this.setScale(FORMATION.enemyScale);
     this.setDepth(5);

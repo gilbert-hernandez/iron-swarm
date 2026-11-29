@@ -152,7 +152,8 @@ export default class HUD extends Phaser.Scene {
     this.bossBar.setVisible(max > 0);
     if (max > 0) {
       const w = Math.max(0, Math.round(this.bossFillW * (r.get('bossHp') / max)));
-      if (this.bossFill.type === 'Image') this.bossFill.setCrop(0, 0, w, this.bossFill.height);
+      if (this.bossFill.type === 'Image')
+        /** @type {Phaser.GameObjects.Image} */ (this.bossFill).setCrop(0, 0, w, this.bossFill.height);
       else this.bossFill.width = w;
     }
   }
