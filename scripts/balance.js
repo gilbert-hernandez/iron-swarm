@@ -8,6 +8,7 @@
 // Don't edit src/ while it runs: Vite reloads the page and the run in progress is lost.
 import { chromium } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { AUDIO_ARGS, GL_ARGS } from '../e2e/launch.js';
 import { ignoreWindowBlur, waitForScene } from '../e2e/support.js';
 import { installAutopilot, readSummary, requireDevServer } from './bot.js';
 
@@ -20,7 +21,7 @@ const stamp = new Date().toISOString().replace(/[:.]/g, '-');
 await requireDevServer(url);
 mkdirSync('balance', { recursive: true });
 const browser = await chromium.launch({
-  args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'],
+  args: [...GL_ARGS, ...AUDIO_ARGS],
 });
 console.log(`Balance: ${runs} run(s) against ${url}${wave}, cap ${maxMinutes} min`);
 

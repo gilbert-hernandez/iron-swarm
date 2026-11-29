@@ -8,7 +8,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    # Room for the browser tests: software WebGL runs the game at a few frames per second.
+    # Room for the browser tests: software WebGL runs the game at 10-20 frames per second.
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
@@ -25,12 +25,17 @@ jobs:
 
       - run: npx playwright install --with-deps chromium
 
+      # Mesa's llvmpipe Vulkan driver: software WebGL about 3x faster than SwiftShader (e2e/launch.js).
+      - run: sudo apt-get install -y --no-install-recommends mesa-vulkan-drivers
+
       - run: npm run build
 
+      # A step timeout (not just the job's) so a hung run still fails and uploads its report.
       - run: npm run e2e
+        timeout-minutes: 20
 
       - name: Upload Playwright report and videos
-        if: failure()
+        if: failure() || cancelled()
         uses: actions/upload-artifact@v7
         with:
           name: playwright-results

@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { chromium } from '@playwright/test';
+import { AUDIO_ARGS, GL_ARGS } from '../e2e/launch.js';
 import { ignoreWindowBlur, loseAllShips, waitForScene, waitFrames } from '../e2e/support.js';
 import { installAutopilot, readSummary, requireDevServer } from './bot.js';
 
@@ -22,12 +23,7 @@ const size = { width: 540, height: 960 };
 await requireDevServer(url);
 mkdirSync(dirname(out), { recursive: true });
 const browser = await chromium.launch({
-  args: [
-    '--use-angle=swiftshader',
-    '--enable-unsafe-swiftshader',
-    '--autoplay-policy=no-user-gesture-required',
-    '--mute-audio',
-  ],
+  args: [...GL_ARGS, ...AUDIO_ARGS],
 });
 const context = await browser.newContext({
   viewport: size,

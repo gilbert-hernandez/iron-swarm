@@ -49,7 +49,7 @@ npx playwright show-report          # the HTML report from the last run
 - `npm run e2e` starts its own servers: `vite` on 5181 and a fresh `npm run build` + `vite preview` on 5182. It never reuses a running server, so it fails to start if either port is taken, for example by `npm run preview` (5182).
 - Every test records a video in `test-results/<test>/video.webm`; failures also keep a screenshot and a trace.
 - The dev specs reach the game through `window.__GAME__` (dev builds only). The production spec has no hook, so it checks which audio files play and measures the version label from screenshots.
-- Tests wait on game state and frames, never on fixed timers. Software WebGL runs the game at about 8–15 fps, so the run uses 2 workers and the long tests are marked `test.slow()`.
+- Tests wait on game state and frames, never on fixed timers. WebGL runs in software through Mesa's llvmpipe Vulkan driver (`e2e/launch.js`; on Ubuntu: `sudo apt install mesa-vulkan-drivers`), at about 10–20 fps with 2 workers. Without Mesa, Chromium falls back to SwiftShader, which is about 3× slower and can make the long tests time out. The smoke test prints which renderer it got.
 
 Two dev tools drive the game with an autopilot (`scripts/bot.js`). Both need `npm run dev` running:
 

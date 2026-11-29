@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { AUDIO_ARGS, GL_ARGS } from './e2e/launch.js';
 
 // Browser tests (IS-38). Each run starts its own servers on strict ports and never reuses a running
 // one, so it can't test another game or a stale build by mistake (our dev server is 5180; Gun Hands
@@ -12,13 +13,12 @@ const chrome = { ...devices['Desktop Chrome'], viewport, deviceScaleFactor: 1 };
 export default defineConfig({
   testDir: './e2e',
   outputDir: './test-results',
-  // A full wave or boss fight at real speed takes tens of seconds under software WebGL.
+  // A full wave or boss fight at real speed takes tens of seconds.
   timeout: 90_000,
   expect: { timeout: 15_000 },
   // Tests in one file run in parallel too: each opens its own page and sets up its own state.
   fullyParallel: true,
-  // Software WebGL is CPU-bound: one game runs at about 8-15 fps here, and more than 2 at once
-  // drop to 2 fps, where game time falls behind and waves miss their timeouts.
+  // Software WebGL is CPU-bound, so more games at once means fewer frames each (see e2e/launch.js).
   workers: 2,
   // On CI: a stray test.only fails the run, and one retry absorbs a software-WebGL hiccup.
   forbidOnly: !!process.env.CI,
@@ -29,16 +29,8 @@ export default defineConfig({
     video: { mode: 'on', size: viewport },
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
-    launchOptions: {
-      args: [
-        // WebGL in headless Chromium without a GPU.
-        '--use-angle=swiftshader',
-        '--enable-unsafe-swiftshader',
-        // Title music starts without a click, and nothing is heard while tests run.
-        '--autoplay-policy=no-user-gesture-required',
-        '--mute-audio',
-      ],
-    },
+    // Software WebGL (Mesa llvmpipe, or SwiftShader as a fallback): see e2e/launch.js.
+    launchOptions: { args: [...GL_ARGS, ...AUDIO_ARGS] },
   },
   projects: [
     { name: 'dev', testIgnore: /production\.spec/, use: { ...chrome, baseURL: DEV } },

@@ -54,7 +54,8 @@ See proposal.md (Why). Current state:
 Differences from SS:
 
 - **Viewport 540×960**, portrait like the game and the old scripts.
-- **Launch args:** `--use-angle=swiftshader`, `--enable-unsafe-swiftshader`, `--autoplay-policy=no-user-gesture-required` (so music starts on Title without a click, as test-audio assumed) and `--mute-audio`.
+- **Launch args** (shared with `scripts/` through `e2e/launch.js`): `--ignore-gpu-blocklist --use-angle=vulkan --enable-features=Vulkan`, so ANGLE renders WebGL with Mesa's llvmpipe Vulkan driver, plus `--autoplay-policy=no-user-gesture-required` (so music starts on Title without a click, as test-audio assumed) and `--mute-audio`. Without Mesa installed, Chromium falls back to its bundled SwiftShader. *Changed during apply:* the plan was SwiftShader (as in SS), but the first CI run timed out at 25 min with about half the tests failing. Pinned to 4 CPUs (like the runner), SwiftShader ran one game at 7.8 fps and two at 4.4. Below about 5 fps Phaser caps each frame's delta, so game time falls behind the clock. llvmpipe ran 22.7 and 11.7 fps.
+- **Workers: 2**, with `fullyParallel`, so tests inside one file run in parallel too.
 - **Timeouts:** a per-test timeout of 90 s, because a full wave or boss fight at real speed takes tens of seconds under software WebGL. `expect` timeout is 15 s.
 
 *Alternative:* keep `playwright-core` scripts and add exit codes. Rejected, because the audit and the ticket ask for SS/GH parity, and the scripts would still need servers, retries, video and a reporter written by hand.
@@ -145,9 +146,10 @@ The scripts import helpers from `e2e/support.js`, as SS's `record.js` does.
 After `npm run check`, the workflow:
 
 1. Runs `npx playwright install --with-deps chromium` (before the build, as in SS).
+1. Installs `mesa-vulkan-drivers` with apt, for the llvmpipe renderer (§1).
 2. Builds.
 3. Runs `npm run e2e`.
-4. On failure only, uploads `playwright-report/` and `test-results/` with `actions/upload-artifact@v7`, `retention-days: 14`.
+4. On failure or cancellation, uploads `playwright-report/` and `test-results/` with `actions/upload-artifact@v7`, `retention-days: 14`. The e2e step has its own 20-minute timeout, so a hung run fails the step and still uploads, instead of the whole job timing out.
 
 The job's `timeout-minutes` goes from 15 to 25 to leave room for software-WebGL boss fights. The header comment drops "added in IS-38".
 
@@ -157,6 +159,7 @@ The job's `timeout-minutes` goes from 15 to 25 to leave room for software-WebGL 
 
 ## Risks / Trade-offs
 
+- **The llvmpipe renderer depends on a system package.** If `mesa-vulkan-drivers` is missing (a contributor's machine, or a runner image change), Chromium quietly falls back to SwiftShader and the long tests may time out. → The smoke test logs and annotates the WebGL renderer, so a fallback is visible in the CI log and the report.
 - **Software WebGL is slow on CI:** a full 5-wave run may take over a minute. → Only `waves.spec.js` plays waves for real (docking is what it tests). Everything else jumps with `?wave=` or forces state. Per-test timeout of 90 s, plus one CI retry.
 - **The pixel check on the version label is the most fragile test.** → The static-across-5-frames mask removes the stars, the dev twin test calibrates the method, and the tolerance is ±1 glyph against a 3× length gap. If it still flakes, the fallback is to drop that one assertion and rely on the `versionLabel` unit test (IS-37). That would be recorded in tasks.md, not done silently.
 - **The sound tap depends on Phaser loading audio through XHR and Web Audio.** → If Phaser 4 switches to `fetch` or HTML5 Audio, the tap finds nothing and the wave-start control assertion fails loudly instead of passing by accident.
@@ -166,4 +169,4 @@ The job's `timeout-minutes` goes from 15 to 25 to leave room for software-WebGL 
 
 ## Open Questions
 
-- None blocking. The tasks say to measure how long CI takes after the first green run and, if it's over 10 minutes, set `workers: 2` explicitly.
+- None. (Resolved during apply: `workers: 2` is set from the start, and the renderer moved to llvmpipe, see §1.)
