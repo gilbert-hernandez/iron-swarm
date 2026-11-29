@@ -5,10 +5,9 @@ coverage/
 test-results/
 playwright-report/
 videos/
+balance/
 release/
 openspec/
 package-lock.json
 # Aseprite exports, the asset pack and hand-laid wave data: never reflow generated files.
 public/
-# Windows-only scripts, replaced by Playwright specs in IS-38.
-tools/

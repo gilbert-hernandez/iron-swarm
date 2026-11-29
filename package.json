@@ -16,7 +16,9 @@
     "typecheck": "tsc -p jsconfig.json",
     "coverage": "vitest run --coverage",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "balance": "node scripts/balance.js",
+    "record": "node scripts/record.js"
   },
   "dependencies": {
     "phaser": "4.2.1"

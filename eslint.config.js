@@ -4,7 +4,7 @@ import prettier from 'eslint-config-prettier';
 
 export default [
   {
-    // public/ is exported art and data; tools/ is the Windows-only test scripts IS-38 replaces.
+    // public/ is exported art and data.
     ignores: [
       'dist/',
       'coverage/',
@@ -14,7 +14,6 @@ export default [
       'release/',
       'openspec/',
       'public/',
-      'tools/',
     ],
   },
   js.configs.recommended,
