@@ -12,9 +12,9 @@
 
 ## 2. One-time reformat
 
-- [ ] 2.1 Run `npm run format`; verify `git diff --stat` touches only `.js`, `.json` and `.md` files outside the ignore list, and `npm run format:check` passes
-- [ ] 2.2 Run `npm run build` and open the dev server: Title loads with no console errors and a game starts. Commit only the Prettier output as `IS-37: Prettier reformat (no code changes)`
-- [ ] 2.3 Add `.git-blame-ignore-revs` with a `# Prettier reformat (IS-37)` comment and the full hash from 2.2, and commit it; verify `git blame --ignore-revs-file .git-blame-ignore-revs src/systems/Boss.js` shows pre-reformat commits on reformatted lines
+- [x] 2.1 Run `npm run format`; verify `git diff --stat` touches only `.js`, `.json` and `.md` files outside the ignore list, and `npm run format:check` passes
+- [x] 2.2 Run `npm run build` and open the dev server: Title loads with no console errors and a game starts. Commit only the Prettier output as `IS-37: Prettier reformat (no code changes)`
+- [x] 2.3 Add `.git-blame-ignore-revs` with a `# Prettier reformat (IS-37)` comment and the full hash from 2.2, and commit it; verify `git blame --ignore-revs-file .git-blame-ignore-revs src/systems/Boss.js` shows pre-reformat commits on reformatted lines
 
 ## 3. Lint clean, plus the input rule
 
