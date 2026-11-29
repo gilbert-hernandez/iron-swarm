@@ -29,4 +29,14 @@ export default defineConfig({
     // Phaser is one large module; don't warn about it on every build.
     chunkSizeWarningLimit: 2000,
   },
+  test: {
+    include: ['tests/**/*.test.js'],
+    coverage: {
+      provider: 'v8',
+      // All of src/, so untested files (scenes) show as 0% instead of being hidden.
+      include: ['src/**/*.js'],
+      reporter: ['text', 'html'],
+      reportsDirectory: 'coverage',
+    },
+  },
 });

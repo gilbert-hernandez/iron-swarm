@@ -2,13 +2,13 @@
 
 ## 1. Tooling setup
 
-- [ ] 1.1 Add the devDependencies at Saddle Shot's exact pins (`eslint` 10.15.0, `@eslint/js` 10.0.1, `eslint-config-prettier` 10.1.8, `globals` 17.14.0, `prettier` 3.10.1, `typescript` 7.0.2, `vitest` 5.1.0, `@vitest/coverage-v8` 5.1.0, `@types/node` 24.19.2) with `npm install -D -E`; verify `package.json` shows no `^`/`~` and `npm ci` succeeds
-- [ ] 1.2 Add the scripts `format`, `format:check`, `lint`, `typecheck`, `test`, `coverage` and `check` (format:check → lint → typecheck → test, chained with `&&`), as in Saddle Shot; verify `npm run` lists them
-- [ ] 1.3 Add `.prettierrc.json` (copied from SS) and `.prettierignore` (SS's list plus `public/` and `tools/`, design §2); verify `npx prettier --check src/main.js` runs and reports the file as unformatted
-- [ ] 1.4 Add `eslint.config.js` (SS base without `pureRules`, ignores including `public/` and `tools/`, design §1–2); verify `npm run lint` runs and reports only real findings, with no config errors
-- [ ] 1.5 Replace `jsconfig.json` with SS's (`checkJs`, `types: ["vite/client", "node"]`, include `src/**/*.js`, `src/types/*.d.ts`, `tests/**/*.js`), add `src/types/globals.d.ts` (`window.__GAME__`, `__APP_VERSION__`, `__APP_COMMIT__`), and delete `types/phaser.d.ts` and the `types/` folder; verify `npm run typecheck` runs and the three `globals` errors are gone from its output
-- [ ] 1.6 Add SS's Vitest `test` block to `vite.config.js` (`include: ['tests/**/*.test.js']`, v8 coverage over all of `src/`, text + html reporters); verify `npm run dev` and `npm run build` still work
-- [ ] 1.7 Commit the setup as `IS-37: Add Prettier, ESLint, type-check and Vitest config` (checks not passing yet is expected at this point)
+- [x] 1.1 Add the devDependencies at Saddle Shot's exact pins (`eslint` 10.15.0, `@eslint/js` 10.0.1, `eslint-config-prettier` 10.1.8, `globals` 17.14.0, `prettier` 3.10.1, `typescript` 7.0.2, `vitest` 5.1.0, `@vitest/coverage-v8` 5.1.0, `@types/node` 24.19.2) with `npm install -D -E`; verify `package.json` shows no `^`/`~` and `npm ci` succeeds
+- [x] 1.2 Add the scripts `format`, `format:check`, `lint`, `typecheck`, `test`, `coverage` and `check` (format:check → lint → typecheck → test, chained with `&&`), as in Saddle Shot; verify `npm run` lists them
+- [x] 1.3 Add `.prettierrc.json` (copied from SS) and `.prettierignore` (SS's list plus `public/` and `tools/`, design §2); verify `npx prettier --check src/main.js` runs and reports the file as unformatted
+- [x] 1.4 Add `eslint.config.js` (SS base without `pureRules`, ignores including `public/` and `tools/`, design §1–2); verify `npm run lint` runs and reports only real findings, with no config errors
+- [x] 1.5 Replace `jsconfig.json` with SS's (`checkJs`, `types: ["vite/client", "node"]`, include `src/**/*.js`, `src/types/*.d.ts`, `tests/**/*.js`), add `src/types/globals.d.ts` (`window.__GAME__`, `__APP_VERSION__`, `__APP_COMMIT__`), and delete `types/phaser.d.ts` and the `types/` folder; verify `npm run typecheck` runs and the three `globals` errors are gone from its output
+- [x] 1.6 Add SS's Vitest `test` block to `vite.config.js` (`include: ['tests/**/*.test.js']`, v8 coverage over all of `src/`, text + html reporters); verify `npm run dev` and `npm run build` still work
+- [x] 1.7 Commit the setup as `IS-37: Add Prettier, ESLint, type-check and Vitest config` (checks not passing yet is expected at this point)
 
 ## 2. One-time reformat
 
