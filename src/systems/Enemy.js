@@ -1,88 +1,85 @@
-import Phaser from "phaser";
-import { ENEMIES, FORMATION } from "../config.js";
+import Phaser from 'phaser';
+import { ENEMIES, FORMATION } from '../config.js';
 
 // One clockwork bug. WaveManager moves it; the state decides the score value.
 //   "entering": flying its entry path, then homing to its slot
 //   "docked":   holding its formation slot
 //   "diving":   reserved for DiveController (IS-9)
 export default class Enemy extends Phaser.Physics.Arcade.Sprite {
+  /**
+   * @param {Phaser.Scene} scene
+   * @param {"drone"|"wasp"|"beetle"} type
+   * @param {number} slot index into Formation slots
+   */
+  constructor(scene, type, slot) {
+    const def = ENEMIES[type];
+    super(scene, -200, -200, def.key);
 
-	/**
-	 * @param {Phaser.Scene} scene
-	 * @param {"drone"|"wasp"|"beetle"} type
-	 * @param {number} slot index into Formation slots
-	 */
-	constructor(scene, type, slot) {
+    this.type = type;
+    this.def = def;
+    this.slot = slot;
+    this.hp = def.hp;
+    this.state = 'entering';
 
-		const def = ENEMIES[type];
-		super(scene, -200, -200, def.key);
+    // Entry-path progress, set by WaveManager.
+    this.path = null;
+    this.pathT = 0;
+    this.pathLen = 1;
 
-		this.type = type;
-		this.def = def;
-		this.slot = slot;
-		this.hp = def.hp;
-		this.state = "entering";
+    scene.add.existing(this);
+    scene.physics.add.existing(this);
+    this.body.setAllowGravity(false);
+    this.body.setSize(FORMATION.bodySize, FORMATION.bodySize);
+    this.setScale(FORMATION.enemyScale);
+    this.setDepth(5);
+    this.playIdle(def.key);
+  }
 
-		// Entry-path progress, set by WaveManager.
-		this.path = null;
-		this.pathT = 0;
-		this.pathLen = 1;
+  /** Loops the art's idle animation, if it has one, from a random frame. */
+  playIdle(key) {
+    this.anims.stop();
+    if (this.scene.anims.exists(key))
+      this.play({ key, startFrame: Phaser.Math.Between(0, this.scene.anims.get(key).frames.length - 1) });
+  }
 
-		scene.add.existing(this);
-		scene.physics.add.existing(this);
-		this.body.setAllowGravity(false);
-		this.body.setSize(FORMATION.bodySize, FORMATION.bodySize);
-		this.setScale(FORMATION.enemyScale);
-		this.setDepth(5);
-		this.playIdle(def.key);
-	}
+  /** Points for killing it now: more while it's out of formation. */
+  get points() {
+    return this.def.pts[this.state === 'docked' ? 0 : 1];
+  }
 
-	/** Loops the art's idle animation, if it has one, from a random frame. */
-	playIdle(key) {
-		this.anims.stop();
-		if (this.scene.anims.exists(key)) this.play({ key, startFrame: Phaser.Math.Between(0, this.scene.anims.get(key).frames.length - 1) });
-	}
+  /** Applies one hit. Returns true if this hit killed it. */
+  hit() {
+    this.hp--;
 
-	/** Points for killing it now: more while it's out of formation. */
-	get points() {
-		return this.def.pts[this.state === "docked" ? 0 : 1];
-	}
+    if (this.hp > 0) {
+      if (this.def.damagedKey) {
+        this.setTexture(this.def.damagedKey);
+        this.playIdle(this.def.damagedKey);
+      }
+      this.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
+      this.scene.time.delayedCall(60, () => this.active && this.clearTint());
+      return false;
+    }
 
-	/** Applies one hit. Returns true if this hit killed it. */
-	hit() {
+    return true;
+  }
 
-		this.hp--;
+  /**
+   * Moves to (x, y) and turns to face the direction of travel.
+   * The art faces down (+y), hence the -90°.
+   */
+  moveTo(x, y, faceTravel = true) {
+    const dx = x - this.x;
+    const dy = y - this.y;
 
-		if (this.hp > 0) {
-			if (this.def.damagedKey) {
-				this.setTexture(this.def.damagedKey);
-				this.playIdle(this.def.damagedKey);
-			}
-			this.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
-			this.scene.time.delayedCall(60, () => this.active && this.clearTint());
-			return false;
-		}
+    if (faceTravel && dx * dx + dy * dy > 0.25) {
+      const target = Math.atan2(dy, dx) - Math.PI / 2;
+      this.rotation = Phaser.Math.Angle.RotateTo(this.rotation, target, 0.25);
+    } else if (!faceTravel) {
+      this.rotation = Phaser.Math.Angle.RotateTo(this.rotation, 0, 0.12);
+    }
 
-		return true;
-	}
-
-	/**
-	 * Moves to (x, y) and turns to face the direction of travel.
-	 * The art faces down (+y), hence the -90°.
-	 */
-	moveTo(x, y, faceTravel = true) {
-
-		const dx = x - this.x;
-		const dy = y - this.y;
-
-		if (faceTravel && (dx * dx + dy * dy) > 0.25) {
-			const target = Math.atan2(dy, dx) - Math.PI / 2;
-			this.rotation = Phaser.Math.Angle.RotateTo(this.rotation, target, 0.25);
-		} else if (!faceTravel) {
-			this.rotation = Phaser.Math.Angle.RotateTo(this.rotation, 0, 0.12);
-		}
-
-		this.setPosition(x, y);
-		this.body.reset(x, y);
-	}
+    this.setPosition(x, y);
+    this.body.reset(x, y);
+  }
 }

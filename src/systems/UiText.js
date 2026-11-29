@@ -1,25 +1,31 @@
-import Phaser from "phaser";
-import { UI } from "../config.js";
+import Phaser from 'phaser';
+import { UI } from '../config.js';
 
 // IS-14 bitmap font. The chars must match FONT_CHARS in
 // ../IronSwarm Art/HB-14/_source/hud.mjs (the sheet is 16 glyphs per row).
 export const FONT = {
-	key: "font-score",
-	chars: " !+-.:?/x0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ",
-	cellW: 24, cellH: 30,   // 8×10 native, exported at ×3
-	perRow: 16
+  key: 'font-score',
+  chars: ' !+-.:?/x0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+  cellW: 24,
+  cellH: 30, // 8×10 native, exported at ×3
+  perRow: 16,
 };
 
 // Called once from Preload. Turns the font sheet into a bitmap font, if it loaded.
 export function registerUiFont(scene) {
-
-	if (!scene.textures.exists(FONT.key) || scene.cache.bitmapFont.exists(FONT.key)) return;
-	// Parse returns the whole cache entry ({ data, texture, frame }).
-	const entry = Phaser.GameObjects.RetroFont.Parse(scene, {
-		image: FONT.key, width: FONT.cellW, height: FONT.cellH, chars: FONT.chars,
-		charsPerRow: FONT.perRow, spacing: { x: 0, y: 0 }, offset: { x: 0, y: 0 }, lineSpacing: 6
-	});
-	scene.cache.bitmapFont.add(FONT.key, entry);
+  if (!scene.textures.exists(FONT.key) || scene.cache.bitmapFont.exists(FONT.key)) return;
+  // Parse returns the whole cache entry ({ data, texture, frame }).
+  const entry = Phaser.GameObjects.RetroFont.Parse(scene, {
+    image: FONT.key,
+    width: FONT.cellW,
+    height: FONT.cellH,
+    chars: FONT.chars,
+    charsPerRow: FONT.perRow,
+    spacing: { x: 0, y: 0 },
+    offset: { x: 0, y: 0 },
+    lineSpacing: 6,
+  });
+  scene.cache.bitmapFont.add(FONT.key, entry);
 }
 
 export const hasUiFont = (scene) => scene.cache.bitmapFont.exists(FONT.key);
@@ -29,30 +35,37 @@ export const hasUiFont = (scene) => scene.cache.bitmapFont.exists(FONT.key);
 // Change it later with setUiText / setUiColor, which handle both kinds.
 // align: 0 left, 1 centre, 2 right (for multi-line text).
 export function uiText(scene, x, y, text, { color = UI.pearl, scale = 1, align = 1 } = {}) {
-
-	if (hasUiFont(scene)) {
-		const t = scene.add.bitmapText(x, y, FONT.key, clean(text)).setScale(scale);
-		t.align = align;
-		t.setTint(Phaser.Display.Color.HexStringToColor(color).color);
-		return t;
-	}
-	return scene.add.text(x, y, text, {
-		fontFamily: "arial black, arial", fontSize: `${22 * scale}px`, color, align: ["left", "center", "right"][align]
-	}).setStroke(UI.void, 4 * scale);
+  if (hasUiFont(scene)) {
+    const t = scene.add.bitmapText(x, y, FONT.key, clean(text)).setScale(scale);
+    t.align = align;
+    t.setTint(Phaser.Display.Color.HexStringToColor(color).color);
+    return t;
+  }
+  return scene.add
+    .text(x, y, text, {
+      fontFamily: 'arial black, arial',
+      fontSize: `${22 * scale}px`,
+      color,
+      align: ['left', 'center', 'right'][align],
+    })
+    .setStroke(UI.void, 4 * scale);
 }
 
 export function setUiText(obj, text) {
-	obj.setText(obj.type === "BitmapText" ? clean(text) : text);
-	return obj;
+  obj.setText(obj.type === 'BitmapText' ? clean(text) : text);
+  return obj;
 }
 
 export function setUiColor(obj, color) {
-	if (obj.type === "BitmapText") obj.setTint(Phaser.Display.Color.HexStringToColor(color).color);
-	else obj.setColor(color);
-	return obj;
+  if (obj.type === 'BitmapText') obj.setTint(Phaser.Display.Color.HexStringToColor(color).color);
+  else obj.setColor(color);
+  return obj;
 }
 
 // The font only has upper case plus a few symbols; map everything else onto that set.
 function clean(text) {
-	return String(text).toUpperCase().replace(/×/g, "x").replace(/[^\n !+\-.:?/x0-9A-Z]/g, " ");
+  return String(text)
+    .toUpperCase()
+    .replace(/×/g, 'x')
+    .replace(/[^\n !+\-.:?/x0-9A-Z]/g, ' ');
 }

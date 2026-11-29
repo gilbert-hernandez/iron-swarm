@@ -8,12 +8,11 @@
  * @returns {string | null}  the saved string, or null if missing or storage is blocked
  */
 export function loadString(key) {
-
-	try {
-		return globalThis.localStorage.getItem(key);
-	} catch {
-		return null;
-	}
+  try {
+    return globalThis.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -22,13 +21,12 @@ export function loadString(key) {
  * @returns {boolean}  false if storage is blocked or full
  */
 export function saveString(key, value) {
-
-	try {
-		globalThis.localStorage.setItem(key, value);
-		return true;
-	} catch {
-		return false;
-	}
+  try {
+    globalThis.localStorage.setItem(key, value);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -37,9 +35,8 @@ export function saveString(key, value) {
  * @returns {number}  the saved number, or `fallback` if missing, not a finite number, or blocked
  */
 export function loadNumber(key, fallback = 0) {
-
-	const raw = loadString(key);
-	if (raw === null || raw.trim() === "") return fallback;
-	const n = Number(raw);
-	return Number.isFinite(n) ? n : fallback;
+  const raw = loadString(key);
+  if (raw === null || raw.trim() === '') return fallback;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : fallback;
 }

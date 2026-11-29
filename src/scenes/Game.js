@@ -1,295 +1,297 @@
-import Phaser from "phaser";
-import { PLAYER, WAVES, JUICE, DEBUG, HIGH_SCORE_KEY, UI } from "../config.js";
-import Starfield from "../systems/Starfield.js";
-import Player from "../systems/Player.js";
-import Controls from "../systems/Controls.js";
-import Formation from "../systems/Formation.js";
-import WaveManager from "../systems/WaveManager.js";
-import DiveController from "../systems/DiveController.js";
-import Explosions from "../systems/Explosions.js";
-import Boss from "../systems/Boss.js";
-import GameAudio from "../systems/Audio.js";
-import PowerUps from "../systems/PowerUps.js";
-import { startWaveFrom } from "../util/debug.js";
-import { loadNumber, saveString } from "../util/storage.js";
+import Phaser from 'phaser';
+import { PLAYER, WAVES, JUICE, DEBUG, HIGH_SCORE_KEY, UI } from '../config.js';
+import Starfield from '../systems/Starfield.js';
+import Player from '../systems/Player.js';
+import Controls from '../systems/Controls.js';
+import Formation from '../systems/Formation.js';
+import WaveManager from '../systems/WaveManager.js';
+import DiveController from '../systems/DiveController.js';
+import Explosions from '../systems/Explosions.js';
+import Boss from '../systems/Boss.js';
+import GameAudio from '../systems/Audio.js';
+import PowerUps from '../systems/PowerUps.js';
+import { startWaveFrom } from '../util/debug.js';
+import { loadNumber, saveString } from '../util/storage.js';
 
 export default class Game extends Phaser.Scene {
+  constructor() {
+    super('Game');
+  }
 
-	constructor() {
-		super("Game");
-	}
+  create() {
+    const r = this.registry;
+    r.set('score', 0);
+    r.set('lives', PLAYER.startLives);
+    r.set('highScore', loadNumber(HIGH_SCORE_KEY));
+    r.set('newHigh', false);
+    r.set('stage', 0);
+    r.set('loop', 1);
+    r.set('bossMax', 0);
+    r.set('bossHp', 0);
+    this.nextExtraLife = PLAYER.extraLifeFirst;
+    this.frozen = false;
 
-	create() {
+    this.stars = new Starfield(this);
+    this.controls = new Controls(this);
+    this.audio = new GameAudio(this);
+    this.player = new Player(this, this.controls);
 
-		const r = this.registry;
-		r.set("score", 0);
-		r.set("lives", PLAYER.startLives);
-		r.set("highScore", loadNumber(HIGH_SCORE_KEY));
-		r.set("newHigh", false);
-		r.set("stage", 0);
-		r.set("loop", 1);
-		r.set("bossMax", 0);
-		r.set("bossHp", 0);
-		this.nextExtraLife = PLAYER.extraLifeFirst;
-		this.frozen = false;
+    this.enemies = this.physics.add.group({ allowGravity: false });
+    this.formation = new Formation();
+    this.waves = new WaveManager(this, this.formation, this.enemies);
+    this.dives = new DiveController(this, this.waves, this.enemies, this.player);
+    this.explosions = new Explosions(this);
+    this.boss = new Boss(this, {
+      player: this.player,
+      dives: this.dives,
+      enemies: this.enemies,
+      explosions: this.explosions,
+    });
 
-		this.stars = new Starfield(this);
-		this.controls = new Controls(this);
-		this.audio = new GameAudio(this);
-		this.player = new Player(this, this.controls);
+    this.powerUps = new PowerUps(this, { player: this.player, waves: this.waves });
 
-		this.enemies = this.physics.add.group({ allowGravity: false });
-		this.formation = new Formation();
-		this.waves = new WaveManager(this, this.formation, this.enemies);
-		this.dives = new DiveController(this, this.waves, this.enemies, this.player);
-		this.explosions = new Explosions(this);
-		this.boss = new Boss(this, {
-			player: this.player, dives: this.dives, enemies: this.enemies, explosions: this.explosions
-		});
+    this.setupCollisions();
+    this.setupEvents();
 
-		this.powerUps = new PowerUps(this, { player: this.player, waves: this.waves });
+    // Dev-only shortcuts (DEBUG in config): the kill key, and ?wave=N to start at wave N.
+    this.controls.onDebugKill(() => this.hitPlayer());
+    const startWave = startWaveFrom(location.search, DEBUG.enabled);
+    if (startWave) {
+      this.waves.skipTo(startWave);
+    }
 
-		this.setupCollisions();
-		this.setupEvents();
+    this.scene.launch('HUD');
+    this.time.delayedCall(600, () => this.waves.nextWave());
+  }
 
-		// Dev-only shortcuts (DEBUG in config): the kill key, and ?wave=N to start at wave N.
-		this.controls.onDebugKill(() => this.hitPlayer());
-		const startWave = startWaveFrom(location.search, DEBUG.enabled);
-		if (startWave) {
-			this.waves.skipTo(startWave);
-		}
+  setupCollisions() {
+    this.physics.add.overlap(this.player.bullets, this.enemies, (bullet, enemy) => {
+      if (!bullet.active || !enemy.active) return;
+      this.player.killBullet(bullet);
+      if (enemy.hit()) {
+        this.killEnemy(enemy);
+      } else {
+        // Beetle cracked: spark, clank and a tiny freeze.
+        this.explosions.play('spark', enemy.x, enemy.y + 10);
+        this.audio.play('crack');
+        this.cameras.main.shake(...JUICE.shake.crack);
+        this.hitStop(JUICE.hitStop.crack);
+      }
+    });
 
-		this.scene.launch("HUD");
-		this.time.delayedCall(600, () => this.waves.nextWave());
-	}
+    // Boss: the core first (it takes damage), then the armour (blocks with a spark).
+    const shot = (a, b) => (this.player.bullets.contains(a) ? a : b);
+    this.physics.add.overlap(this.player.bullets, this.boss.coreZone, (a, b) => {
+      const bullet = shot(a, b);
+      if (!bullet.active) return;
+      this.player.killBullet(bullet);
+      this.boss.hitCore();
+    });
+    this.physics.add.overlap(this.player.bullets, this.boss.armourZones, (a, b) => {
+      const bullet = shot(a, b);
+      if (!bullet.active) return;
+      this.player.killBullet(bullet);
+      this.boss.hitArmour(bullet.x, bullet.y - 12);
+      this.audio.play('armour');
+    });
+    this.physics.add.overlap(this.player.sprite, this.boss.bullets, (ship, bullet) => {
+      if (!bullet.active || !this.player.canBeHit) return;
+      this.boss.killBullet(bullet);
+      this.hitPlayer();
+    });
+    this.physics.add.overlap(this.player.sprite, this.boss.sprite, () => {
+      if (this.boss.vulnerable && this.player.canBeHit) this.hitPlayer();
+    });
 
-	setupCollisions() {
+    // Ramming: a diver that hits the ship destroys both (the kill still scores).
+    this.physics.add.overlap(this.player.sprite, this.enemies, (ship, enemy) => {
+      if (!enemy.active || !this.player.canBeHit) return;
+      this.killEnemy(enemy);
+      this.hitPlayer();
+    });
 
-		this.physics.add.overlap(this.player.bullets, this.enemies, (bullet, enemy) => {
-			if (!bullet.active || !enemy.active) return;
-			this.player.killBullet(bullet);
-			if (enemy.hit()) {
-				this.killEnemy(enemy);
-			} else {
-				// Beetle cracked: spark, clank and a tiny freeze.
-				this.explosions.play("spark", enemy.x, enemy.y + 10);
-				this.audio.play("crack");
-				this.cameras.main.shake(...JUICE.shake.crack);
-				this.hitStop(JUICE.hitStop.crack);
-			}
-		});
+    this.physics.add.overlap(this.player.sprite, this.dives.bullets, (ship, bullet) => {
+      if (!bullet.active || !this.player.canBeHit) return;
+      this.dives.killBullet(bullet);
+      this.hitPlayer();
+    });
+  }
 
-		// Boss: the core first (it takes damage), then the armour (blocks with a spark).
-		const shot = (a, b) => (this.player.bullets.contains(a) ? a : b);
-		this.physics.add.overlap(this.player.bullets, this.boss.coreZone, (a, b) => {
-			const bullet = shot(a, b);
-			if (!bullet.active) return;
-			this.player.killBullet(bullet);
-			this.boss.hitCore();
-		});
-		this.physics.add.overlap(this.player.bullets, this.boss.armourZones, (a, b) => {
-			const bullet = shot(a, b);
-			if (!bullet.active) return;
-			this.player.killBullet(bullet);
-			this.boss.hitArmour(bullet.x, bullet.y - 12);
-			this.audio.play("armour");
-		});
-		this.physics.add.overlap(this.player.sprite, this.boss.bullets, (ship, bullet) => {
-			if (!bullet.active || !this.player.canBeHit) return;
-			this.boss.killBullet(bullet);
-			this.hitPlayer();
-		});
-		this.physics.add.overlap(this.player.sprite, this.boss.sprite, () => {
-			if (this.boss.vulnerable && this.player.canBeHit) this.hitPlayer();
-		});
+  setupEvents() {
+    const ev = this.events;
+    const a = this.audio;
 
-		// Ramming: a diver that hits the ship destroys both (the kill still scores).
-		this.physics.add.overlap(this.player.sprite, this.enemies, (ship, enemy) => {
-			if (!enemy.active || !this.player.canBeHit) return;
-			this.killEnemy(enemy);
-			this.hitPlayer();
-		});
+    ev.on('player-fired', () => a.play('shoot'));
+    ev.on('enemy-fired', () => a.play('enemy-shot'));
+    ev.on('enemy-dive', () => a.play('dive'));
 
-		this.physics.add.overlap(this.player.sprite, this.dives.bullets, (ship, bullet) => {
-			if (!bullet.active || !this.player.canBeHit) return;
-			this.dives.killBullet(bullet);
-			this.hitPlayer();
-		});
-	}
+    ev.on('wave-start', () => {
+      a.music('waves');
+      a.play('wave-start');
+    });
+    ev.on('wave-cleared', (wave, noMiss) => {
+      if (noMiss) {
+        this.addScore(WAVES.noMissBonus);
+        ev.emit('bonus', WAVES.noMissBonus, 'NO MISS');
+      }
+    });
+    ev.on('bonus', () => a.play('bonus'));
+    ev.on('powerup', () => a.play('bonus'));
 
-	setupEvents() {
+    ev.on('boss-start', (loop) => {
+      this.dives.clearBullets();
+      a.music('boss');
+      for (let i = 0; i < 3; i++) this.time.delayedCall(i * 900, () => a.play('boss-warning'));
+      this.time.delayedCall(1200, () => this.boss.start(loop));
+    });
+    ev.on('boss-fired', (kind) => a.play(kind === 'fan' ? 'boss-fan' : 'enemy-shot'));
+    ev.on('boss-dive', () => a.play('dive'));
+    ev.on('boss-hit', (pts) => {
+      this.addScore(pts);
+      a.play('core-hit');
+    });
+    ev.on('boss-phase2', () => {
+      a.play('explode-m');
+      this.cameras.main.flash(160, 255, 236, 200);
+      this.cameras.main.shake(...JUICE.shake.bossPhase);
+      this.hitStop(JUICE.hitStop.bossPhase);
+    });
+    ev.on('boss-dying', () => {
+      this.hitStop(JUICE.hitStop.bossDeath);
+      this.cameras.main.flash(300, 255, 255, 255);
+      for (let i = 0; i < 5; i++) this.time.delayedCall(i * 320, () => a.play(i % 2 ? 'explode-m' : 'explode-l'));
+    });
+    ev.on('boss-defeated', (bonus) => {
+      a.play('explode-l');
+      this.addScore(bonus);
+      ev.emit('bonus', bonus, 'QUEEN DESTROYED');
+      this.time.delayedCall(2600, () => this.waves.nextLoop());
+    });
+  }
 
-		const ev = this.events;
-		const a = this.audio;
+  /** @param {import("../systems/Enemy.js").default} enemy */
+  killEnemy(enemy) {
+    const pts = enemy.points;
+    this.events.emit('enemy-killed', enemy); // PowerUps: carriers drop a capsule
+    this.addScore(pts);
+    this.explosions.play('s', enemy.x, enemy.y);
+    this.audio.play('explode-s');
+    if (pts >= JUICE.popupMinPoints) {
+      this.popup(enemy.x, enemy.y, pts);
+    }
+    enemy.destroy();
+  }
 
-		ev.on("player-fired", () => a.play("shoot"));
-		ev.on("enemy-fired", () => a.play("enemy-shot"));
-		ev.on("enemy-dive", () => a.play("dive"));
+  /** Floating score text where something was destroyed. */
+  popup(x, y, pts) {
+    const t = this.add
+      .text(x, y, String(pts), {
+        fontFamily: 'arial black, arial',
+        fontSize: '26px',
+        color: UI.amber,
+      })
+      .setOrigin(0.5)
+      .setStroke(UI.void, 5)
+      .setDepth(30);
 
-		ev.on("wave-start", () => {
-			a.music("waves");
-			a.play("wave-start");
-		});
-		ev.on("wave-cleared", (wave, noMiss) => {
-			if (noMiss) {
-				this.addScore(WAVES.noMissBonus);
-				ev.emit("bonus", WAVES.noMissBonus, "NO MISS");
-			}
-		});
-		ev.on("bonus", () => a.play("bonus"));
-		ev.on("powerup", () => a.play("bonus"));
+    this.tweens.add({
+      targets: t,
+      y: y - 50,
+      alpha: 0,
+      duration: 750,
+      ease: 'Cubic.easeOut',
+      onComplete: () => t.destroy(),
+    });
+  }
 
-		ev.on("boss-start", (loop) => {
-			this.dives.clearBullets();
-			a.music("boss");
-			for (let i = 0; i < 3; i++) this.time.delayedCall(i * 900, () => a.play("boss-warning"));
-			this.time.delayedCall(1200, () => this.boss.start(loop));
-		});
-		ev.on("boss-fired", (kind) => a.play(kind === "fan" ? "boss-fan" : "enemy-shot"));
-		ev.on("boss-dive", () => a.play("dive"));
-		ev.on("boss-hit", (pts) => {
-			this.addScore(pts);
-			a.play("core-hit");
-		});
-		ev.on("boss-phase2", () => {
-			a.play("explode-m");
-			this.cameras.main.flash(160, 255, 236, 200);
-			this.cameras.main.shake(...JUICE.shake.bossPhase);
-			this.hitStop(JUICE.hitStop.bossPhase);
-		});
-		ev.on("boss-dying", () => {
-			this.hitStop(JUICE.hitStop.bossDeath);
-			this.cameras.main.flash(300, 255, 255, 255);
-			for (let i = 0; i < 5; i++) this.time.delayedCall(i * 320, () => a.play(i % 2 ? "explode-m" : "explode-l"));
-		});
-		ev.on("boss-defeated", (bonus) => {
-			a.play("explode-l");
-			this.addScore(bonus);
-			ev.emit("bonus", bonus, "QUEEN DESTROYED");
-			this.time.delayedCall(2600, () => this.waves.nextLoop());
-		});
-	}
+  addScore(points) {
+    const r = this.registry;
+    const score = r.get('score') + points;
+    r.set('score', score);
 
-	/** @param {import("../systems/Enemy.js").default} enemy */
-	killEnemy(enemy) {
+    if (score > r.get('highScore')) {
+      r.set('highScore', score);
+      r.set('newHigh', true);
+      saveString(HIGH_SCORE_KEY, String(score));
+    }
 
-		const pts = enemy.points;
-		this.events.emit("enemy-killed", enemy);   // PowerUps: carriers drop a capsule
-		this.addScore(pts);
-		this.explosions.play("s", enemy.x, enemy.y);
-		this.audio.play("explode-s");
-		if (pts >= JUICE.popupMinPoints) {
-			this.popup(enemy.x, enemy.y, pts);
-		}
-		enemy.destroy();
-	}
+    // Extra ship at PLAYER.extraLifeFirst, then every extraLifeEvery (docs/design.md).
+    while (score >= this.nextExtraLife) {
+      this.nextExtraLife += PLAYER.extraLifeEvery;
+      this.gainLife();
+    }
+  }
 
-	/** Floating score text where something was destroyed. */
-	popup(x, y, pts) {
+  /**
+   * One more ship, up to PLAYER.maxLives. At the cap, cappedBonus points are given instead
+   * (the 1UP capsule passes one; score thresholds pass none).
+   */
+  gainLife(cappedBonus = 0) {
+    const r = this.registry;
+    if (r.get('lives') < PLAYER.maxLives) {
+      r.set('lives', r.get('lives') + 1);
+      this.audio.play('extra-life');
+      this.events.emit('extra-life');
+    } else if (cappedBonus) {
+      this.addScore(cappedBonus);
+      this.events.emit('bonus', cappedBonus, 'SHIPS FULL');
+    }
+  }
 
-		const t = this.add.text(x, y, String(pts), {
-			fontFamily: "arial black, arial", fontSize: "26px", color: UI.amber
-		}).setOrigin(0.5).setStroke(UI.void, 5).setDepth(30);
+  hitPlayer() {
+    const p = this.player;
+    if (!p.canBeHit) return;
 
-		this.tweens.add({
-			targets: t, y: y - 50, alpha: 0, duration: 750, ease: "Cubic.easeOut",
-			onComplete: () => t.destroy()
-		});
-	}
+    this.explosions.play('m', p.sprite.x, p.sprite.y);
+    this.audio.play('explode-m');
+    p.die();
+    this.waves.onPlayerDeath();
+    this.cameras.main.shake(...JUICE.shake.playerDeath);
+    this.cameras.main.flash(120, 255, 200, 160);
+    this.hitStop(JUICE.hitStop.playerDeath);
 
-	addScore(points) {
+    const lives = this.registry.get('lives') - 1;
+    this.registry.set('lives', lives);
 
-		const r = this.registry;
-		const score = r.get("score") + points;
-		r.set("score", score);
+    if (lives <= 0) {
+      this.time.delayedCall(1000, () => {
+        this.scene.pause();
+        this.scene.launch('GameOver');
+      });
+    } else {
+      this.time.delayedCall(1200, () => p.respawn());
+    }
+  }
 
-		if (score > r.get("highScore")) {
-			r.set("highScore", score);
-			r.set("newHigh", true);
-			saveString(HIGH_SCORE_KEY, String(score));
-		}
+  /**
+   * Freezes the action for a moment on big impacts. Particles and sound keep going,
+   * which is what makes it feel punchy.
+   */
+  hitStop(ms) {
+    if (this.frozen || !ms) return;
+    this.frozen = true;
+    this.physics.world.pause();
+    this.tweens.pauseAll();
+    this.time.paused = true;
 
-		// Extra ship at PLAYER.extraLifeFirst, then every extraLifeEvery (docs/design.md).
-		while (score >= this.nextExtraLife) {
-			this.nextExtraLife += PLAYER.extraLifeEvery;
-			this.gainLife();
-		}
-	}
+    setTimeout(() => {
+      if (!this.sys || !this.frozen) return; // scene shut down meanwhile
+      this.frozen = false;
+      this.physics.world.resume();
+      this.tweens.resumeAll();
+      this.time.paused = false;
+    }, ms);
+  }
 
-	/**
-	 * One more ship, up to PLAYER.maxLives. At the cap, cappedBonus points are given instead
-	 * (the 1UP capsule passes one; score thresholds pass none).
-	 */
-	gainLife(cappedBonus = 0) {
+  update(time, delta) {
+    this.stars.update(delta);
+    if (this.frozen) return;
 
-		const r = this.registry;
-		if (r.get("lives") < PLAYER.maxLives) {
-			r.set("lives", r.get("lives") + 1);
-			this.audio.play("extra-life");
-			this.events.emit("extra-life");
-		} else if (cappedBonus) {
-			this.addScore(cappedBonus);
-			this.events.emit("bonus", cappedBonus, "SHIPS FULL");
-		}
-	}
-
-	hitPlayer() {
-
-		const p = this.player;
-		if (!p.canBeHit) return;
-
-		this.explosions.play("m", p.sprite.x, p.sprite.y);
-		this.audio.play("explode-m");
-		p.die();
-		this.waves.onPlayerDeath();
-		this.cameras.main.shake(...JUICE.shake.playerDeath);
-		this.cameras.main.flash(120, 255, 200, 160);
-		this.hitStop(JUICE.hitStop.playerDeath);
-
-		const lives = this.registry.get("lives") - 1;
-		this.registry.set("lives", lives);
-
-		if (lives <= 0) {
-			this.time.delayedCall(1000, () => {
-				this.scene.pause();
-				this.scene.launch("GameOver");
-			});
-		} else {
-			this.time.delayedCall(1200, () => p.respawn());
-		}
-	}
-
-	/**
-	 * Freezes the action for a moment on big impacts. Particles and sound keep going,
-	 * which is what makes it feel punchy.
-	 */
-	hitStop(ms) {
-
-		if (this.frozen || !ms) return;
-		this.frozen = true;
-		this.physics.world.pause();
-		this.tweens.pauseAll();
-		this.time.paused = true;
-
-		setTimeout(() => {
-			if (!this.sys || !this.frozen) return;   // scene shut down meanwhile
-			this.frozen = false;
-			this.physics.world.resume();
-			this.tweens.resumeAll();
-			this.time.paused = false;
-		}, ms);
-	}
-
-	update(time, delta) {
-
-		this.stars.update(delta);
-		if (this.frozen) return;
-
-		this.player.update(time, delta);
-		this.formation.update(delta);
-		this.waves.update(delta);
-		this.dives.update(delta);
-		this.boss.update(delta);
-		this.powerUps.update();
-	}
+    this.player.update(time, delta);
+    this.formation.update(delta);
+    this.waves.update(delta);
+    this.dives.update(delta);
+    this.boss.update(delta);
+    this.powerUps.update();
+  }
 }

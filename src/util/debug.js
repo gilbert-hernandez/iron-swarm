@@ -10,10 +10,9 @@
  * @returns {number | null}
  */
 export function startWaveFrom(search, enabled) {
-
-	if (!enabled) return null;
-	const raw = new URLSearchParams(search).get("wave");
-	if (raw === null || raw.trim() === "") return null;
-	const n = Number(raw);
-	return Number.isInteger(n) && n >= 2 ? n : null;
+  if (!enabled) return null;
+  const raw = new URLSearchParams(search).get('wave');
+  if (raw === null || raw.trim() === '') return null;
+  const n = Number(raw);
+  return Number.isInteger(n) && n >= 2 ? n : null;
 }
