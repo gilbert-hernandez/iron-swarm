@@ -19,10 +19,10 @@
 
 ## 3. Port the presentation suites
 
-- [ ] 3.1 Port test-audio to `e2e/audio.spec.js` (20 checks: all sounds loaded; title, wave and boss music; mute through the speaker, M and pad Back; HUD band touch doesn't steer; gameplay SFX on their events; extra life every 10k capped at 6; hit-stop; game-over jingle with the music stopped). Verify it passes
-- [ ] 3.2 Port test-hud to `e2e/hud.spec.js` (12 checks: textures and font, logo and prompt, attract loop both ways, stage badge and label, reserve icons, registry-driven score and lives, ×2 bonus banner, boss bar crop, Game Over NEW HIGH SCORE). Verify it passes
-- [ ] 3.3 Port test-bg to `e2e/background.spec.js` (9 checks: layers loaded and not the fallback, sizes, depth order, downward scroll, parallax order, whole-pixel snap, Game layers). Verify it passes
-- [ ] 3.4 Commit as `IS-38: Port audio, HUD and background suites`
+- [x] 3.1 Port test-audio to `e2e/audio.spec.js` (20 checks: all sounds loaded; title, wave and boss music; mute through the speaker, M and pad Back; HUD band touch doesn't steer; gameplay SFX on their events; extra life every 10k capped at 6; hit-stop; game-over jingle with the music stopped). Verify it passes
+- [x] 3.2 Port test-hud to `e2e/hud.spec.js` (12 checks: textures and font, logo and prompt, attract loop both ways, stage badge and label, reserve icons, registry-driven score and lives, ×2 bonus banner, boss bar crop, Game Over NEW HIGH SCORE). Verify it passes
+- [x] 3.3 Port test-bg to `e2e/background.spec.js` (9 checks: layers loaded and not the fallback, sizes, depth order, downward scroll, parallax order, whole-pixel snap, Game layers). Verify it passes
+- [x] 3.4 Commit as `IS-38: Port audio, HUD and background suites`
 
 ## 4. Production spec
 
