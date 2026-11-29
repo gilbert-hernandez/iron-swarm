@@ -15,6 +15,11 @@ export default defineConfig({
   // A full wave or boss fight at real speed takes tens of seconds under software WebGL.
   timeout: 90_000,
   expect: { timeout: 15_000 },
+  // Tests in one file run in parallel too: each opens its own page and sets up its own state.
+  fullyParallel: true,
+  // Software WebGL is CPU-bound: one game runs at about 8-15 fps here, and more than 2 at once
+  // drop to 2 fps, where game time falls behind and waves miss their timeouts.
+  workers: 2,
   // On CI: a stray test.only fails the run, and one retry absorbs a software-WebGL hiccup.
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,

@@ -162,6 +162,32 @@ export function expectNoProblems(problems) {
   expect(problems.filter((p) => !NOISE.test(p))).toEqual([]);
 }
 
+/**
+ * Wait until a scene listens for confirm (Title at once; GameOver after its short input delay), so a
+ * press isn't sent before the scene can hear it.
+ */
+export function waitForConfirm(page, sceneKey) {
+  return page.waitForFunction((k) => {
+    const s = /** @type {any} */ (window).__GAME__.scene.getScene(k);
+    return s.sys.isActive() && s.input.keyboard.listenerCount('keydown-ENTER') > 0;
+  }, sceneKey);
+}
+
+/** The bitmap/plain texts on a scene's display list (and inside its containers), visible ones only. */
+export function sceneTexts(page, sceneKey) {
+  return page.evaluate((k) => {
+    const out = [];
+    const walk = (list) => {
+      for (const o of list) {
+        if (o.list) walk(o.list);
+        else if ((o.type === 'BitmapText' || o.type === 'Text') && o.visible) out.push(o.text);
+      }
+    };
+    walk(/** @type {any} */ (window).__GAME__.scene.getScene(k).children.list);
+    return out;
+  }, sceneKey);
+}
+
 /** From Title, press Enter and wait until the Game scene and HUD run. */
 export async function startGame(page) {
   await page.keyboard.press('Enter');

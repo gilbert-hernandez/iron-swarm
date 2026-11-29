@@ -10,12 +10,12 @@
 
 ## 2. Port the gameplay suites
 
-- [ ] 2.1 Port test-controls to `e2e/controls.spec.js` (21 checks: keyboard, unbound D/Z, gamepad stick, deadzone, d-pad, A/RT/RB, `lastDevice`, drag steering and auto-fire, Game Over device prompt, pad Start back to Title, gamepad prompt, tap to start). Verify `npm run e2e -- controls` passes and `grep -n waitForTimeout e2e/` finds nothing
-- [ ] 2.2 Port test-waves to `e2e/waves.spec.js` (27 checks: 5 waves dock with the right mix, stay on screen and breathe; diving-value score on entering enemies; beetle crack and 150; +500 no-miss bonus and no bonus after a death; boss after wave 5; loop 2). Verify it passes and record its run time
-- [ ] 2.3 Port test-dives to `e2e/dives.spec.js` (design §5: no dives before arrival, the wave 1 diver cap, aimed fire capped at 6, wrap and re-dock, diving drone 100, enemy shot and ram each cost a ship, enemies end the game; "K disabled" replaced by "K kills the ship in dev"). Verify it passes
-- [ ] 2.4 Port test-boss to `e2e/boss.spec.js` with `?wave=6` (16 checks: arrival and HP 60 with the bar, armour blocks, core −1/+10, tracking hits, phase 1 fans, summons ≤8 and no bursts, phase 2 texture, bursts and dive, a boss shot costs a ship, defeat bonus and cleanup, loop 2 at stage 7 with 75 HP). Verify it passes
-- [ ] 2.5 Port test-powerups to `e2e/powerups.spec.js` (18 checks, including the statistical carrier rate and drop table from design §3). Verify it passes 3 times in a row with `--repeat-each=3`
-- [ ] 2.6 Commit as `IS-38: Port controls, waves, dives, boss and power-up suites`
+- [x] 2.1 Port test-controls to `e2e/controls.spec.js` (21 checks: keyboard, unbound D/Z, gamepad stick, deadzone, d-pad, A/RT/RB, `lastDevice`, drag steering and auto-fire, Game Over device prompt, pad Start back to Title, gamepad prompt, tap to start). Verify `npm run e2e -- controls` passes and `grep -n waitForTimeout e2e/` finds nothing
+- [x] 2.2 Port test-waves to `e2e/waves.spec.js` (27 checks: 5 waves dock with the right mix, stay on screen and breathe; diving-value score on entering enemies; beetle crack and 150; +500 no-miss bonus and no bonus after a death; boss after wave 5; loop 2). Verify it passes and record its run time. Recorded: 7 tests in 3.0 min with 2 workers; the slowest (waves 4 and 5) took about 55 s each under software WebGL at about 8 fps, so the long tests are marked `test.slow()`
+- [x] 2.3 Port test-dives to `e2e/dives.spec.js` (design §5: no dives before arrival, the wave 1 diver cap, aimed fire capped at 6, wrap and re-dock, diving drone 100, enemy shot and ram each cost a ship, enemies end the game; "K disabled" replaced by "K kills the ship in dev"). Verify it passes
+- [x] 2.4 Port test-boss to `e2e/boss.spec.js` with `?wave=6` (16 checks: arrival and HP 60 with the bar, armour blocks, core −1/+10, tracking hits, phase 1 fans, summons ≤8 and no bursts, phase 2 texture, bursts and dive, a boss shot costs a ship, defeat bonus and cleanup, loop 2 at stage 7 with 75 HP). Verify it passes
+- [x] 2.5 Port test-powerups to `e2e/powerups.spec.js` (18 checks, including the statistical carrier rate and drop table from design §3). Verify it passes 3 times in a row with `--repeat-each=3`
+- [x] 2.6 Commit as `IS-38: Port controls, waves, dives, boss and power-up suites`
 
 ## 3. Port the presentation suites
 
