@@ -3,7 +3,7 @@ import { ENEMIES, FORMATION } from "../config.js";
 // One clockwork bug. WaveManager moves it; the state decides the score value.
 //   "entering": flying its entry path, then homing to its slot
 //   "docked":   holding its formation slot
-//   "diving":   reserved for DiveController (HB-9)
+//   "diving":   reserved for DiveController (IS-9)
 export default class Enemy extends Phaser.Physics.Arcade.Sprite {
 
 	/**

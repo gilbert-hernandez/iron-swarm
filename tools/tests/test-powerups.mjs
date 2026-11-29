@@ -1,4 +1,4 @@
-// HB-17: power-ups (carriers, capsules, spread levels, 1UP) and the new lives rules.
+// IS-17: power-ups (carriers, capsules, spread levels, 1UP) and the new lives rules.
 // Revised 2026-11-29: rapid fire and shield removed; carriers on only some waves.
 // node test-powerups.mjs <outDir>   (run from a folder with playwright-core; serve the game on :8765)
 import { chromium } from "playwright-core";

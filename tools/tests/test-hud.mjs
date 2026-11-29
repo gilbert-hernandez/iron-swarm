@@ -1,4 +1,4 @@
-// HB-15: HUD / Title / GameOver with the HB-14 pixel art.
+// IS-15: HUD / Title / GameOver with the IS-14 pixel art.
 // node test-hud.mjs <outDir>   (run from a folder with playwright-core; serve the game on :8765)
 import { chromium } from "playwright-core";
 
@@ -35,7 +35,7 @@ const t1 = await G(() => {
 		prompt: s.prompt.type + ":" + s.prompt.text, loaded: ["font-score", "hud-life", "hud-wave-badge", "hud-boss-frame", "hud-boss-fill", "title-logo"].every((k) => g.textures.exists(k))
 	};
 });
-check("HB-14 textures loaded and bitmap font registered", t1.loaded && t1.font, JSON.stringify(t1));
+check("IS-14 textures loaded and bitmap font registered", t1.loaded && t1.font, JSON.stringify(t1));
 check("Title shows logo and bitmap prompt", t1.logo && t1.prompt === "BitmapText:PRESS SPACE TO START", t1.prompt);
 await page.screenshot({ path: `${OUT}/title-a.png` });
 const flipped = await until(() => window.__game.scene.getScene("Title").panelIndex === 1, null, 8000);

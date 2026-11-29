@@ -1,12 +1,12 @@
 import { GAME_WIDTH, GAME_HEIGHT, PLAYER, WAVES, BOSS } from "../config.js";
 import Enemy from "./Enemy.js";
 
-// The Hive Queen (HB-13). Started by Game on WaveManager's "boss-start".
+// The Hive Queen (IS-13). Started by Game on WaveManager's "boss-start".
 //
 // Modes: "off" → "entering" → "fight" ⇄ ("warn" → "dive", phase 2 only) → "dying" → "off".
 // - Only the furnace core takes damage (coreZone). The armour zones either side
 //   block player shots with a spark. The core is the furnace mouth between the
-//   sawblade mandibles (HB-12 art); the column below it is open.
+//   sawblade mandibles (IS-12 art); the column below it is open.
 // - Phase 1: a sweeping 5-shot fan, plus drone summons that dive at once.
 // - Phase 2 (HP ≤ 50 %): damaged texture, faster drift, aimed 3-shot bursts, and a
 //   dive at the player's row every 10 s after a 0.8 s core-flash warning.

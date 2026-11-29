@@ -19,7 +19,7 @@ export default class Title extends Phaser.Scene {
 		this.stars = new Starfield(this);
 		const cx = GAME_WIDTH / 2;
 
-		// HB-14 logo (570×336, already ×6), with the old text title as a fallback.
+		// IS-14 logo (570×336, already ×6), with the old text title as a fallback.
 		if (this.textures.exists("title-logo")) {
 			this.logo = this.add.image(cx, 290, "title-logo");
 			this.tweens.add({ targets: this.logo, y: 282, duration: 1800, yoyo: true, repeat: -1, ease: "Sine.easeInOut" });

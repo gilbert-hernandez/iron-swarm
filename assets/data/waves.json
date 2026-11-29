@@ -1,5 +1,5 @@
 {
-    "_note": "Wave definitions for WaveManager (HB-8), numbers from docs/design.md. Paths are [x, y] spline points in 720x1280 game space; { mirror } flips a path left-right. Each group: type, count, paths (enemy i flies paths[i % n]). diveRate / maxDivers are read by DiveController (HB-9).",
+    "_note": "Wave definitions for WaveManager (IS-8), numbers from docs/design.md. Paths are [x, y] spline points in 720x1280 game space; { mirror } flips a path left-right. Each group: type, count, paths (enemy i flies paths[i % n]). diveRate / maxDivers are read by DiveController (IS-9).",
     "paths": {
         "swoopL":  [[-60, 380], [120, 480], [280, 680], [260, 880], [120, 920], [60, 760], [180, 560], [300, 420]],
         "swoopR":  { "mirror": "swoopL" },

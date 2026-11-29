@@ -1,6 +1,6 @@
 import { AUDIO, UI } from "../config.js";
 
-// Sound effects and music (HB-16). Create one per scene: `this.audio = new GameAudio(this)`.
+// Sound effects and music (IS-16). Create one per scene: `this.audio = new GameAudio(this)`.
 // - play(role): a one-shot SFX from AUDIO.sfx, with volume, a rate limit and random detune.
 // - music(role): switches the looping track ("title" | "waves" | "boss") with a fade.
 //   Music lives in the global sound manager, so it carries on across scene changes.

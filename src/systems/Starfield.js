@@ -1,6 +1,6 @@
 import { GAME_WIDTH, GAME_HEIGHT } from "../config.js";
 
-// Parallax background (HB-11): three tileable Aseprite layers scrolling down at
+// Parallax background (IS-11): three tileable Aseprite layers scrolling down at
 // different speeds. Falls back to the old code-drawn starfield if the art is missing.
 // Speeds are screen px/s. Positions snap to whole screen pixels so the NEAREST-scaled art stays crisp.
 const LAYERS = [
@@ -38,7 +38,7 @@ export default class Starfield {
 	}
 }
 
-// The pre-HB-11 placeholder: three layers of dots drawn with one Graphics object.
+// The pre-IS-11 placeholder: three layers of dots drawn with one Graphics object.
 class CodeStarfield {
 
 	constructor(scene, count = 120) {

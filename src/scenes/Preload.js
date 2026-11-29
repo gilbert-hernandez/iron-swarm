@@ -56,7 +56,7 @@ export default class Preload extends Phaser.Scene {
 			if (this.textures.exists(key)) this.anims.createFromAseprite(key);
 		}
 
-		// HB-14 pixel font for the HUD, Title and GameOver.
+		// IS-14 pixel font for the HUD, Title and GameOver.
 		registerUiFont(this);
 
 		this.scene.start("Title");

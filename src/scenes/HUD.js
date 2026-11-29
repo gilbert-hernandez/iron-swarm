@@ -3,7 +3,7 @@ import { addMuteButton } from "../systems/Audio.js";
 import { uiText, setUiText, setUiColor } from "../systems/UiText.js";
 
 // Overlay scene launched by Game. Reads score/lives from the game registry.
-// UI uses the Biohive palette (see UI in config.js) and the HB-14 pixel art
+// UI uses the Biohive palette (see UI in config.js) and the IS-14 pixel art
 // (bitmap font, life icons, wave badge, boss bar). Every piece falls back to
 // plain shapes/text if its texture is missing.
 export default class HUD extends Phaser.Scene {
@@ -35,8 +35,8 @@ export default class HUD extends Phaser.Scene {
 		}
 		this.stageText = uiText(this, GAME_WIDTH - 20, GAME_HEIGHT - 45, "", { color: UI.plasma }).setOrigin(1, 0);
 
-		// Spread level (HB-17), bottom centre: capsule icon + level number while above 0.
-		// HB-18 art is a 4-frame Aseprite sheet: show frame "0" at its native ×2 size (40 px).
+		// Spread level (IS-17), bottom centre: capsule icon + level number while above 0.
+		// IS-18 art is a 4-frame Aseprite sheet: show frame "0" at its native ×2 size (40 px).
 		const spreadFrame = this.textures.get("powerup-spread").has("0") ? "0" : undefined;
 		this.spreadIcon = this.add.image(330, GAME_HEIGHT - 30, "powerup-spread", spreadFrame);
 		this.spreadLvl = uiText(this, 356, GAME_HEIGHT - 28, "", { color: UI.amber }).setOrigin(0, 0.5);
@@ -94,7 +94,7 @@ export default class HUD extends Phaser.Scene {
 		this.flash(`STAGE ${stage}`, UI.biolume, true);
 	}
 
-	// Pops the centre banner. withBadge puts the text on the HB-14 wave badge (one line, scale 1).
+	// Pops the centre banner. withBadge puts the text on the IS-14 wave badge (one line, scale 1).
 	flash(text, color, withBadge = false) {
 
 		const useBadge = withBadge && this.badge;

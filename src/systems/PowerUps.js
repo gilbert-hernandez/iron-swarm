@@ -1,6 +1,6 @@
 import { GAME_WIDTH, GAME_HEIGHT, POWERUPS } from "../config.js";
 
-// Power-ups (HB-17).
+// Power-ups (IS-17).
 // - A wave has a carrier with chance POWERUPS.carrierChance[loop] (a pulsing halo, "fx-carrier").
 //   Killing a carrier drops a capsule ("powerup-<kind>") that falls; fly into it to collect.
 // - After the last wave, a guaranteed 1UP appears before the Hive Queen.
@@ -83,7 +83,7 @@ export default class PowerUps {
 		if (POWERUPS.bossBreakDrop && boss) this.drop(this.rollKind(), boss.x, boss.y + 90);
 	}
 
-	/** HB-18 art is an Aseprite sheet: start on frame "0", not the whole strip. Placeholders have no frames. */
+	/** IS-18 art is an Aseprite sheet: start on frame "0", not the whole strip. Placeholders have no frames. */
 	firstFrame(key) {
 		return this.scene.textures.get(key).has("0") ? "0" : undefined;
 	}

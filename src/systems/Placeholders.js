@@ -96,7 +96,7 @@ export function createPlaceholders(scene) {
 	make(scene, "enemy-beetle", 80, 80, beetle(false));
 	make(scene, "enemy-beetle-damaged", 80, 80, beetle(true));
 
-	// Enemy shot (HB-9): 8x20 furnace slug with a hot core.
+	// Enemy shot (IS-9): 8x20 furnace slug with a hot core.
 	make(scene, "enemy-bullet", 8, 20, (c) => {
 		c.fillStyle = "#ff3b3b";
 		c.beginPath(); c.ellipse(4, 10, 4, 10, 0, 0, Math.PI * 2); c.fill();
@@ -108,7 +108,7 @@ export function createPlaceholders(scene) {
 
 	// Hive Queen: 256x256, facing down. The hexagonal brass/gunmetal carapace leaves
 	// the centre column open from below so the furnace core (the weak point) is exposed
-	// between the sawblade mandibles. HB-12 replaces these by key.
+	// between the sawblade mandibles. IS-12 replaces these by key.
 	const queen = (damaged) => (c) => {
 		const hex = (cx, cy, r) => {
 			c.beginPath();
@@ -178,7 +178,7 @@ export function createPlaceholders(scene) {
 	make(scene, "boss-queen-damaged", 256, 256, queen(true));
 
 	// 1x1 white pixel for flashes and simple particles.
-	// HB-17 power-ups (placeholders until the HB-18 art).
+	// IS-17 power-ups (placeholders until the IS-18 art).
 	// Capsules: 40x40 brass pill with an emblem.
 	const capsule = (emblem) => (c) => {
 		c.fillStyle = "#3a3f4a";

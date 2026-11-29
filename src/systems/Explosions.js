@@ -1,7 +1,7 @@
 import { COLORS } from "../config.js";
 
 // Explosions and hit sparks.
-// They play the HB-10 Aseprite animations (loaded in Preload). The particle bursts below
+// They play the IS-10 Aseprite animations (loaded in Preload). The particle bursts below
 // are the fallback for any size whose animation ("explosion-s", "explosion-m",
 // "explosion-l", "hit-spark") is missing from the pack.
 const SIZES = {

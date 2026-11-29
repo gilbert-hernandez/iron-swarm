@@ -1,4 +1,4 @@
-// HB-11: parallax background layers on Title, Game and the boss.
+// IS-11: parallax background layers on Title, Game and the boss.
 // node test-bg.mjs <outDir>   (run from a folder with playwright-core; serve the game on :8765)
 import { chromium } from "playwright-core";
 

@@ -1,6 +1,6 @@
-# Iron Swarm: Game Design One-Pager (HB-1)
+# Iron Swarm: Game Design One-Pager (IS-1)
 
-*Draft by Claude, 2026-11-28. Waiting for approval. Every number here is a starting value; HB-16 rebalances them.*
+*Draft by Claude, 2026-11-28. Waiting for approval. Every number here is a starting value; IS-16 rebalances them.*
 
 ## Pitch
 A clockwork insect armada of brass and gunmetal war machines flies into formation, peels off and dives at a lone olive gunship. Clear five waves, then break the Hive Queen's furnace core. The swarm then comes back faster.
@@ -19,14 +19,14 @@ A clockwork insect armada of brass and gunmetal war machines flies into formatio
 - WASD was tried on 2026-11-28 and dropped; the arrow keys tested better.
 
 ## Lives
-Changed by HB-17 (2026-11-29), after playtesting found the Hive Queen too hard with only 2 ships left.
+Changed by IS-17 (2026-11-29), after playtesting found the Hive Queen too hard with only 2 ships left.
 - You start with **4** ships (was 3).
 - Extra ship every **10,000** points (was 20k, then every 70k).
 - A guaranteed **1UP capsule** appears after the last wave, before the Hive Queen. Half of all carrier drops are also 1UPs.
 - At most **6** ships in total (was 5). A 1UP at the cap gives +2,000 instead. Extra ships come with an "EXTRA SHIP" flash and jingle.
 - After a respawn the ship blinks for 2 s and can't be hit.
 
-## Power-ups (HB-17)
+## Power-ups (IS-17)
 Revised after a playtest on 2026-11-29: rapid fire and the shield were removed for being overpowered, and drops were made rarer.
 - **Carriers:** a wave has a 40 % chance of 1 carrier in loop 1 (50 % in loop 2, 60 % from loop 3). A pulsing furnace halo marks it. Killing it (shot or rammed) drops a capsule, which falls at 150 px/s; fly into it to collect.
 - **Drops:** 50 % **Spread**, 50 % **1UP**.
@@ -43,7 +43,7 @@ Revised after a playtest on 2026-11-29: rapid fire and the shield were removed f
 
 - The spread is lost when you lose a ship. A spread capsule at level 4 gives **+1,000** ("MAX POWER").
 - **HUD:** a centre banner on pickup ("TWIN SHOT", "SPREAD SHOT", "SPREAD 3", "MAX SPREAD"). While the level is above 0, a spread icon with "x1"–"x4" shows bottom-centre.
-- Tunables: `POWERUPS` in `src/config.js`. The volley patterns are `POWERUPS.spread`. Art: HB-18 (brass capsules and a gear-tooth carrier halo).
+- Tunables: `POWERUPS` in `src/config.js`. The volley patterns are `POWERUPS.spread`. Art: IS-18 (brass capsules and a gear-tooth carrier halo).
 
 ## Enemies and scoring
 | Enemy | Role | HP | In formation | Diving |
@@ -75,7 +75,7 @@ Revised after a playtest on 2026-11-29: rapid fire and the shield were removed f
 
 - **Entry:** groups of 4–8 fly in along spline paths. Groups start 900 ms apart; enemies in a group are 120 ms apart. Enemies can be shot during entry and score their "diving" value.
 - Dives start only after a wave's last group has docked.
-- **Enemy fire:** only divers shoot, with aimed shots at 380 px/s (420 before the HB-16 balance pass). At most 6 enemy bullets on screen.
+- **Enemy fire:** only divers shoot, with aimed shots at 380 px/s (420 before the IS-16 balance pass). At most 6 enemy bullets on screen.
 - A diver that doesn't die re-enters from the top of the screen and flies back to its slot.
 - A diver that rams the player destroys both. The kill still scores its diving value.
 - Dive styles: drones drift down in a shallow arc toward your column, wasps do a deep S-curve whose last pass crosses your row 60–100 px to one side, and beetles press slowly and almost straight down.

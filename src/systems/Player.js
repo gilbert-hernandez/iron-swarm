@@ -1,7 +1,7 @@
 import { GAME_WIDTH, PLAYER, CONTROLS, POWERUPS } from "../config.js";
 
 // Player fighter: horizontal movement, capped shots, respawn invulnerability.
-// Power-ups (HB-17): spread level 0-4 (POWERUPS.spread volley patterns), lost when the ship dies.
+// Power-ups (IS-17): spread level 0-4 (POWERUPS.spread volley patterns), lost when the ship dies.
 // Input comes from the scene's Controls (keyboard A/D + Space, touch drag, gamepad).
 export default class Player {
 
@@ -21,7 +21,7 @@ export default class Player {
 
 		this.sprite = scene.physics.add.sprite(GAME_WIDTH / 2, PLAYER.y, "player-ship");
 		this.sprite.body.setAllowGravity(false);
-		// Hitbox smaller than the art so near-misses feel fair (HB-16: was 56×60).
+		// Hitbox smaller than the art so near-misses feel fair (IS-16: was 56×60).
 		this.sprite.body.setSize(PLAYER.hitbox[0], PLAYER.hitbox[1]);
 
 		this.bullets = scene.physics.add.group({

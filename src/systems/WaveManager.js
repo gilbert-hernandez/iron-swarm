@@ -64,7 +64,7 @@ export default class WaveManager {
 		return WAVES.entrySpeed * Math.pow(WAVES.loopSpeedMul, this.loop - 1);
 	}
 
-	/** The current wave's data (diveRate, maxDivers… for HB-9). */
+	/** The current wave's data (diveRate, maxDivers… for IS-9). */
 	get wave() {
 		return this.waves[this.waveIndex];
 	}

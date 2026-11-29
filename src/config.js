@@ -3,7 +3,7 @@
 export const GAME_WIDTH = 720;
 export const GAME_HEIGHT = 1280;
 
-// World / sprite palette: concept B "Ironswarm" (HB-3).
+// World / sprite palette: concept B "Ironswarm" (IS-3).
 export const COLORS = {
 	space: 0x0c0d11,
 	gunmetal: 0x3a3f4a,
@@ -15,7 +15,7 @@ export const COLORS = {
 	hullOlive: 0x7f8f5a
 };
 
-// UI palette: concept A "Biohive" (HB-3). Use for HUD, menus, text and panels only.
+// UI palette: concept A "Biohive" (IS-3). Use for HUD, menus, text and panels only.
 // Hex strings are for Text styles, numbers for shapes.
 export const UI = {
 	void: "#0d0618",     voidN: 0x0d0618,      // overlays, panel backs
@@ -36,11 +36,11 @@ export const PLAYER = {
 	maxShots: 2,         // classic arcade limit on player shots on screen
 	bulletSpeed: 1100,   // px/s
 	invulnTime: 2000,    // ms of blinking after respawn
-	startLives: 4,           // HB-17: was 3
-	extraLifeFirst: 10000,   // first extra ship (HB-17: was 20k)
-	extraLifeEvery: 10000,   // then every 10k after that (HB-17: was 70k)
-	maxLives: 6,             // HB-17: was 5
-	hitbox: [44, 48]         // px, centred on the 96 px ship (HB-16: was 56×60)
+	startLives: 4,           // IS-17: was 3
+	extraLifeFirst: 10000,   // first extra ship (IS-17: was 20k)
+	extraLifeEvery: 10000,   // then every 10k after that (IS-17: was 70k)
+	maxLives: 6,             // IS-17: was 5
+	hitbox: [44, 48]         // px, centred on the 96 px ship (IS-16: was 56×60)
 };
 
 // Enemy types (numbers from docs/design.md). pts = [in formation, diving/entering].
@@ -52,7 +52,7 @@ export const ENEMIES = {
 		damagedKey: "enemy-beetle-damaged" }
 };
 
-// Power-ups (HB-17, revised after playtest 2026-11-29: rapid fire and shield removed, fewer drops).
+// Power-ups (IS-17, revised after playtest 2026-11-29: rapid fire and shield removed, fewer drops).
 // Some waves have a carrier (a marked enemy); killing it drops a capsule: a spread-shot level or a 1UP.
 // Spread levels build up one per capsule and are all lost when you lose a ship.
 export const POWERUPS = {
@@ -81,8 +81,8 @@ export const DIVES = {
 	rateLoopMul: 1.25,     // diveRate multiplier per loop
 	maxDiversCap: 5,       // maxDivers + (loop - 1), capped here
 	startDelay: 1200,      // ms after the wave has fully docked before the first dive
-	bulletSpeed: 380,      // px/s, ×WAVES.loopSpeedMul per loop (HB-16: was 420)
-	waspPass: [60, 100],   // px to the side of the player that a wasp's last pass crosses (HB-16)
+	bulletSpeed: 380,      // px/s, ×WAVES.loopSpeedMul per loop (IS-16: was 420)
+	waspPass: [60, 100],   // px to the side of the player that a wasp's last pass crosses (IS-16)
 	maxBullets: 6,         // enemy shots on screen
 	maxAimX: 0.45,         // limit sideways aim (vx/speed) so shots stay readable
 	shotAt: [0.28, 0.42],  // fractions of the dive path where shots 1 and 2 fire
@@ -116,7 +116,7 @@ export const WAVES = {
 	loopSpeedMul: 1.15     // entry speed multiplier per loop
 };
 
-// Hive Queen (HB-13). Numbers from docs/design.md.
+// Hive Queen (IS-13). Numbers from docs/design.md.
 export const BOSS = {
 	key: "boss-queen",
 	damagedKey: "boss-queen-damaged",
@@ -143,7 +143,7 @@ export const BOSS = {
 	maxBullets: 40
 };
 
-// Audio (HB-16). Files and sources: assets/audio/README.md.
+// Audio (IS-16). Files and sources: assets/audio/README.md.
 // vol = volume (0–1, × sfxVolume), gap = minimum ms between plays (stops stacking),
 // detune = random ± cents for variety on repeated sounds.
 export const AUDIO = {
@@ -172,7 +172,7 @@ export const AUDIO = {
 	musicFade: 600            // ms cross-fade between tracks
 };
 
-// Juice (HB-16): hit-stop freezes the action for a few ms on big impacts.
+// Juice (IS-16): hit-stop freezes the action for a few ms on big impacts.
 export const JUICE = {
 	hitStop: { crack: 30, playerDeath: 90, bossPhase: 140, bossDeath: 220 },
 	shake: {
@@ -181,7 +181,7 @@ export const JUICE = {
 	popupMinPoints: 100       // score pop-ups for kills worth at least this (divers, beetles, bonuses)
 };
 
-// Debug helpers. Turn them off before release (HB-16).
+// Debug helpers. Turn them off before release (IS-16).
 export const DEBUG = {
 	killKey: false,        // K kills the player (handy for testing game over)
 	urlStartWave: true     // ?wave=N in the URL starts at wave N (6 = the Hive Queen)

@@ -108,7 +108,7 @@ check("Holding auto-fires", (await shotsFired()) > s0);
 
 // Game over -> prompt matches device -> pad A returns to Title.
 await page.evaluate(() => window.__setBtn(0, true)); await wait(50); await page.evaluate(() => window.__setBtn(0, false));
-// One hit per remaining ship (PLAYER.startLives; 4 since HB-17).
+// One hit per remaining ship (PLAYER.startLives; 4 since IS-17).
 const ships = await page.evaluate(() => window.__game.registry.get("lives"));
 for (let i = 0; i < ships; i++) { await page.waitForFunction(() => window.__game.scene.getScene("Game").player.canBeHit, null, { timeout: 8000 }).catch(() => {}); await page.evaluate(() => { window.__god = false; window.__game.scene.getScene("Game").hitPlayer(); }); await wait(300); }
 await page.waitForFunction(() => window.__game.scene.isActive("GameOver"), null, { timeout: 5000 });

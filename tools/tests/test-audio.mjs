@@ -103,7 +103,7 @@ const pop = await G(() => {
 });
 check("Kill: explosion sound + '100' pop-up for a non-docked drone", pop && await played("sfx-explode-s"));
 
-// 6) Extra lives every 10k (HB-17), capped at 6.
+// 6) Extra lives every 10k (IS-17), capped at 6.
 const xl = await G(() => {
 	const g = window.__game.scene.getScene("Game"), r = g.registry;
 	r.set("lives", 3);
