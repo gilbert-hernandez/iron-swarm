@@ -1,0 +1,341 @@
+{
+    "section1": {
+        "files": [
+            {
+                "url": "assets/data/waves.json",
+                "key": "waves",
+                "type": "json"
+            },
+            {
+                "type": "audio",
+                "key": "sfx-shoot",
+                "url": [
+                    "assets/audio/sfx/shoot.ogg",
+                    "assets/audio/sfx/shoot.m4a"
+                ]
+            },
+            {
+                "type": "audio",
+                "key": "sfx-enemy-shot",
+                "url": [
+                    "assets/audio/sfx/enemy-shot.ogg",
+                    "assets/audio/sfx/enemy-shot.m4a"
+                ]
+            },
+            {
+                "type": "audio",
+                "key": "sfx-boss-fan",
+                "url": [
+                    "assets/audio/sfx/boss-fan.ogg",
+                    "assets/audio/sfx/boss-fan.m4a"
+                ]
+            },
+            {
+                "type": "audio",
+                "key": "sfx-explode-s",
+                "url": [
+                    "assets/audio/sfx/explode-s.ogg",
+                    "assets/audio/sfx/explode-s.m4a"
+                ]
+            },
+            {
+                "type": "audio",
+                "key": "sfx-explode-m",
+                "url": [
+                    "assets/audio/sfx/explode-m.ogg",
+                    "assets/audio/sfx/explode-m.m4a"
+                ]
+            },
+            {
+                "type": "audio",
+                "key": "sfx-explode-l",
+                "url": [
+                    "assets/audio/sfx/explode-l.ogg",
+                    "assets/audio/sfx/explode-l.m4a"
+                ]
+            },
+            {
+                "type": "audio",
+                "key": "sfx-crack",
+                "url": [
+                    "assets/audio/sfx/crack.ogg",
+                    "assets/audio/sfx/crack.m4a"
+                ]
+            },
+            {
+                "type": "audio",
+                "key": "sfx-armour",
+                "url": [
+                    "assets/audio/sfx/armour.ogg",
+                    "assets/audio/sfx/armour.m4a"
+                ]
+            },
+            {
+                "type": "audio",
+                "key": "sfx-core-hit",
+                "url": [
+                    "assets/audio/sfx/core-hit.ogg",
+                    "assets/audio/sfx/core-hit.m4a"
+                ]
+            },
+            {
+                "type": "audio",
+                "key": "sfx-dive",
+                "url": [
+                    "assets/audio/sfx/dive.ogg",
+                    "assets/audio/sfx/dive.m4a"
+                ]
+            },
+            {
+                "type": "audio",
+                "key": "sfx-wave-start",
+                "url": [
+                    "assets/audio/sfx/wave-start.ogg",
+                    "assets/audio/sfx/wave-start.m4a"
+                ]
+            },
+            {
+                "type": "audio",
+                "key": "sfx-bonus",
+                "url": [
+                    "assets/audio/sfx/bonus.ogg",
+                    "assets/audio/sfx/bonus.m4a"
+                ]
+            },
+            {
+                "type": "audio",
+                "key": "sfx-extra-life",
+                "url": [
+                    "assets/audio/sfx/extra-life.ogg",
+                    "assets/audio/sfx/extra-life.m4a"
+                ]
+            },
+            {
+                "type": "audio",
+                "key": "sfx-boss-warning",
+                "url": [
+                    "assets/audio/sfx/boss-warning.ogg",
+                    "assets/audio/sfx/boss-warning.m4a"
+                ]
+            },
+            {
+                "type": "audio",
+                "key": "sfx-game-over",
+                "url": [
+                    "assets/audio/sfx/game-over.ogg",
+                    "assets/audio/sfx/game-over.m4a"
+                ]
+            },
+            {
+                "type": "audio",
+                "key": "sfx-confirm",
+                "url": [
+                    "assets/audio/sfx/confirm.ogg",
+                    "assets/audio/sfx/confirm.m4a"
+                ]
+            },
+            {
+                "type": "audio",
+                "key": "music-title",
+                "url": [
+                    "assets/audio/music/title.ogg",
+                    "assets/audio/music/title.m4a"
+                ]
+            },
+            {
+                "type": "audio",
+                "key": "music-waves",
+                "url": [
+                    "assets/audio/music/waves.ogg",
+                    "assets/audio/music/waves.m4a"
+                ]
+            },
+            {
+                "type": "audio",
+                "key": "music-boss",
+                "url": [
+                    "assets/audio/music/boss.ogg",
+                    "assets/audio/music/boss.m4a"
+                ]
+            },
+            {
+                "type": "spritesheet",
+                "key": "player-ship",
+                "url": "assets/spritesheets/player-ship.png",
+                "frameConfig": {
+                    "frameWidth": 96,
+                    "frameHeight": 96
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "enemy-drone",
+                "url": "assets/spritesheets/enemy-drone.png",
+                "frameConfig": {
+                    "frameWidth": 80,
+                    "frameHeight": 80
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "enemy-wasp",
+                "url": "assets/spritesheets/enemy-wasp.png",
+                "frameConfig": {
+                    "frameWidth": 80,
+                    "frameHeight": 80
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "enemy-beetle",
+                "url": "assets/spritesheets/enemy-beetle.png",
+                "frameConfig": {
+                    "frameWidth": 80,
+                    "frameHeight": 80
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "enemy-beetle-damaged",
+                "url": "assets/spritesheets/enemy-beetle-damaged.png",
+                "frameConfig": {
+                    "frameWidth": 80,
+                    "frameHeight": 80
+                }
+            },
+            {
+                "type": "image",
+                "key": "player-bullet",
+                "url": "assets/atlases/player-bullet.png"
+            },
+            {
+                "type": "image",
+                "key": "enemy-bullet",
+                "url": "assets/atlases/enemy-bullet.png"
+            },
+            {
+                "type": "aseprite",
+                "key": "fx-muzzle",
+                "textureURL": "assets/atlases/fx-muzzle.png",
+                "atlasURL": "assets/atlases/fx-muzzle.json"
+            },
+            {
+                "type": "aseprite",
+                "key": "fx-engine-flame",
+                "textureURL": "assets/atlases/fx-engine-flame.png",
+                "atlasURL": "assets/atlases/fx-engine-flame.json"
+            },
+            {
+                "type": "aseprite",
+                "key": "explosion-s",
+                "textureURL": "assets/atlases/explosion-s.png",
+                "atlasURL": "assets/atlases/explosion-s.json"
+            },
+            {
+                "type": "aseprite",
+                "key": "explosion-m",
+                "textureURL": "assets/atlases/explosion-m.png",
+                "atlasURL": "assets/atlases/explosion-m.json"
+            },
+            {
+                "type": "aseprite",
+                "key": "explosion-l",
+                "textureURL": "assets/atlases/explosion-l.png",
+                "atlasURL": "assets/atlases/explosion-l.json"
+            },
+            {
+                "type": "aseprite",
+                "key": "hit-spark",
+                "textureURL": "assets/atlases/hit-spark.png",
+                "atlasURL": "assets/atlases/hit-spark.json"
+            },
+            {
+                "type": "spritesheet",
+                "key": "boss-queen",
+                "url": "assets/spritesheets/boss-queen.png",
+                "frameConfig": {
+                    "frameWidth": 256,
+                    "frameHeight": 256
+                }
+            },
+            {
+                "type": "spritesheet",
+                "key": "boss-queen-damaged",
+                "url": "assets/spritesheets/boss-queen-damaged.png",
+                "frameConfig": {
+                    "frameWidth": 256,
+                    "frameHeight": 256
+                }
+            },
+            {
+                "type": "image",
+                "key": "font-score",
+                "url": "assets/ui/font-score.png"
+            },
+            {
+                "type": "image",
+                "key": "hud-life",
+                "url": "assets/ui/hud-life.png"
+            },
+            {
+                "type": "image",
+                "key": "hud-wave-badge",
+                "url": "assets/ui/hud-wave-badge.png"
+            },
+            {
+                "type": "image",
+                "key": "hud-boss-frame",
+                "url": "assets/ui/hud-boss-frame.png"
+            },
+            {
+                "type": "image",
+                "key": "hud-boss-fill",
+                "url": "assets/ui/hud-boss-fill.png"
+            },
+            {
+                "type": "image",
+                "key": "title-logo",
+                "url": "assets/ui/title-logo.png"
+            },
+            {
+                "type": "image",
+                "key": "bg-nebula",
+                "url": "assets/backgrounds/bg-nebula.png"
+            },
+            {
+                "type": "image",
+                "key": "bg-stars-far",
+                "url": "assets/backgrounds/bg-stars-far.png"
+            },
+            {
+                "type": "image",
+                "key": "bg-stars-near",
+                "url": "assets/backgrounds/bg-stars-near.png"
+            },
+            {
+                "type": "aseprite",
+                "key": "powerup-spread",
+                "textureURL": "assets/atlases/powerup-spread.png",
+                "atlasURL": "assets/atlases/powerup-spread.json"
+            },
+            {
+                "type": "aseprite",
+                "key": "powerup-life",
+                "textureURL": "assets/atlases/powerup-life.png",
+                "atlasURL": "assets/atlases/powerup-life.json"
+            },
+            {
+                "type": "aseprite",
+                "key": "fx-carrier",
+                "textureURL": "assets/atlases/fx-carrier.png",
+                "atlasURL": "assets/atlases/fx-carrier.json"
+            }
+        ]
+    },
+    "meta": {
+        "app": "Phaser Editor 2D - Asset Pack Editor",
+        "contentType": "phasereditor2d.pack.core.AssetContentType",
+        "url": "https://phasereditor2d.com",
+        "version": 2
+    }
+}

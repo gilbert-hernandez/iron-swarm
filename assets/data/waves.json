@@ -1,0 +1,57 @@
+{
+    "_note": "Wave definitions for WaveManager (HB-8), numbers from docs/design.md. Paths are [x, y] spline points in 720x1280 game space; { mirror } flips a path left-right. Each group: type, count, paths (enemy i flies paths[i % n]). diveRate / maxDivers are read by DiveController (HB-9).",
+    "paths": {
+        "swoopL":  [[-60, 380], [120, 480], [280, 680], [260, 880], [120, 920], [60, 760], [180, 560], [300, 420]],
+        "swoopR":  { "mirror": "swoopL" },
+        "cornerL": [[100, -60], [160, 240], [360, 560], [560, 620], [620, 460], [480, 320]],
+        "cornerR": { "mirror": "cornerL" },
+        "loopTop": [[360, -60], [360, 320], [460, 620], [360, 760], [260, 620], [320, 420]]
+    },
+    "waves": [
+        {
+            "id": 1, "diveRate": 0.15, "maxDivers": 1,
+            "groups": [
+                { "type": "drone", "count": 8, "paths": ["swoopL", "swoopR"] },
+                { "type": "drone", "count": 8, "paths": ["cornerL", "cornerR"] }
+            ]
+        },
+        {
+            "id": 2, "diveRate": 0.25, "maxDivers": 2,
+            "groups": [
+                { "type": "wasp",  "count": 4, "paths": ["loopTop"] },
+                { "type": "drone", "count": 8, "paths": ["swoopL", "swoopR"] },
+                { "type": "wasp",  "count": 4, "paths": ["loopTop"] },
+                { "type": "drone", "count": 8, "paths": ["swoopR", "swoopL"] }
+            ]
+        },
+        {
+            "id": 3, "diveRate": 0.35, "maxDivers": 2,
+            "groups": [
+                { "type": "beetle", "count": 2, "paths": ["loopTop"] },
+                { "type": "wasp",   "count": 8, "paths": ["swoopL", "swoopR"] },
+                { "type": "drone",  "count": 10, "paths": ["cornerL", "cornerR"] },
+                { "type": "drone",  "count": 10, "paths": ["swoopL", "swoopR"] }
+            ]
+        },
+        {
+            "id": 4, "diveRate": 0.45, "maxDivers": 3,
+            "groups": [
+                { "type": "beetle", "count": 4, "paths": ["cornerL", "cornerR"] },
+                { "type": "wasp",   "count": 6, "paths": ["swoopL", "swoopR"] },
+                { "type": "drone",  "count": 10, "paths": ["loopTop"] },
+                { "type": "wasp",   "count": 6, "paths": ["cornerR", "cornerL"] },
+                { "type": "drone",  "count": 10, "paths": ["swoopL", "swoopR"] }
+            ]
+        },
+        {
+            "id": 5, "diveRate": 0.55, "maxDivers": 3,
+            "groups": [
+                { "type": "beetle", "count": 4, "paths": ["loopTop"] },
+                { "type": "wasp",   "count": 8, "paths": ["swoopL", "swoopR"] },
+                { "type": "drone",  "count": 10, "paths": ["cornerL", "cornerR"] },
+                { "type": "wasp",   "count": 8, "paths": ["cornerL", "cornerR"] },
+                { "type": "drone",  "count": 10, "paths": ["swoopL", "swoopR"] }
+            ]
+        }
+    ]
+}
