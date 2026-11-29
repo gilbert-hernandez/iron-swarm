@@ -30,8 +30,8 @@
 
 ## 5. Unit tests
 
-- [ ] 5.1 Add `tests/debug.test.js` for `startWaveFrom` (design §6); verify `npm test` passes it
-- [ ] 5.2 Add `tests/storage.test.js` for `loadString`, `saveString` and `loadNumber` with a stubbed and a throwing `localStorage` (design §6); verify `npm test` passes, and `npm run coverage` prints a table covering all of `src/`, writes `coverage/index.html`, and `git status` doesn't show `coverage/`
+- [x] 5.1 Add `tests/debug.test.js` for `startWaveFrom` (design §6); verify `npm test` passes it
+- [x] 5.2 Add `tests/storage.test.js` for `loadString`, `saveString` and `loadNumber` with a stubbed and a throwing `localStorage` (design §6); verify `npm test` passes, and `npm run coverage` prints a table covering all of `src/`, writes `coverage/index.html`, and `git status` doesn't show `coverage/`
 
 ## 6. CI and docs
 
