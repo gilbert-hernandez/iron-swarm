@@ -4,6 +4,21 @@ All notable changes to Iron Swarm are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/). The version's only source is `package.json`.
 
+## [0.1.3] - 2026-11-29
+
+Browser tests run anywhere and in CI (IS-38). No gameplay changes.
+
+### Added
+
+- Playwright browser tests in `e2e/` (`npm run e2e`): controls, waves, dives, boss, power-ups, audio, HUD and background, ported from the old scripts with every check kept. Each test records a video. They run against their own dev server (5181) and a fresh production build (5182) (IS-38).
+- A production-build spec: no `window.__GAME__`, `?wave=6` starts at wave 1, K doesn't destroy the ship, and the Title label is the plain version (IS-38).
+- `npm run balance` (autopilot runs reporting the stage reached, deaths by cause, and stage and boss times) and `npm run record` (a gameplay video from Title to Game Over), both against `npm run dev` (IS-38).
+- CI runs the browser tests after the build, and keeps the report and videos for 14 days when a run fails (IS-38).
+
+### Removed
+
+- `tools/tests/`: the Windows-only `playwright-core` scripts and `bot.mjs`, replaced by `e2e/` and `scripts/` (IS-38).
+
 ## [0.1.2] - 2026-11-29
 
 Code checks and CI, matching Saddle Shot and Gun Hands (IS-37). No gameplay changes.

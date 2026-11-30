@@ -42,9 +42,9 @@
 
 ## 6. Integration check and release
 
-- [ ] 6.1 On a fresh clone of the branch: `npm ci && npx playwright install chromium && npm run check && npm run build && npm run e2e`. Verify every step exits 0. Then count the assertions ported from each old script against design §3's table, and confirm none of the 133 checks is missing
+- [x] 6.1 On a fresh clone of the branch: `npm ci && npx playwright install chromium && npm run check && npm run build && npm run e2e`. Verify every step exits 0. Then count the assertions ported from each old script against design §3's table, and confirm none of the 133 checks is missing. Result: a fresh clone passed `npm ci`, `check`, `build` and all 39 e2e tests (5.5 min). Each old check maps to an `expect` in its spec, as each spec's header notes; the "Debug K key disabled" check moved to `production.spec.js`
 - [ ] 6.2 Manual browser check: `npm run dev` (http://localhost:5180) behaves exactly as in 0.1.2 (Title, arrows and Space, drag, gamepad, a wave, `?wave=6` Queen, K kills, mute, Game Over), with no console errors. Open `playwright-report/index.html` with `npx playwright show-report`, then watch one dev video and the production video and confirm they show the game being played, not a blank canvas
-- [ ] 6.3 Bump `package.json` to 0.1.3 and add a dated `## [0.1.3]` CHANGELOG section naming IS-38:
+- [x] 6.3 Bump `package.json` to 0.1.3 and add a dated `## [0.1.3]` CHANGELOG section naming IS-38:
   - **Added:** Playwright e2e specs and the production spec, `npm run e2e`, `balance` and `record`, e2e in CI.
   - **Removed:** `tools/tests/`.
 
