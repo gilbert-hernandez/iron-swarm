@@ -4,6 +4,24 @@ All notable changes to Iron Swarm are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/). The version's only source is `package.json`.
 
+## [0.1.5] - 2026-11-30
+
+Project docs in the house layout (IS-40). No gameplay changes.
+
+### Added
+
+- `ASSETS.md`: the art spec for every texture key (file, frame size, frame count, smooth or pixel, export scale), the export conventions, delivery steps and the audio keys. `tests/assets.test.js` fails if it disagrees with `asset-pack.json`, the files on disk or the pixel-filter list (IS-40).
+- `tests/changelog.test.js` (the newest CHANGELOG version must equal `package.json`) and `tests/version.test.js` (the Title version label formats and the injected version), with the CHANGELOG parser in `scripts/changelog.js` for the release work (IS-40).
+- `LICENSE` (MIT, code only) and `ART-LICENSE.md` (the artwork is copyright its artist, all rights reserved; the audio is a third-party pack) (IS-40).
+- README sections: Requirements, a controls table for keyboard, gamepad and touch, Scripts, Ports, Continuous integration, Dev shortcuts, Version, Releasing, Project layout, Adding art, Workflow and License (IS-40).
+
+### Changed
+
+- CLAUDE.md is slimmed to the architecture notes, input rule, art pipeline and art direction, and points to the README, `ASSETS.md` and `docs/design.md` for the rest. References to art source folders that aren't in the repo are marked (IS-33) (IS-40).
+- `docs/design.md` is marked approved (IS-1) (IS-40).
+- The pixel-filter key list moved from `Preload` to `PIXEL_KEYS` in `src/config.js`, unchanged (IS-40).
+- The audio README no longer names a local Windows path (IS-40).
+
 ## [0.1.4] - 2026-11-30
 
 A pause menu (IS-39).
