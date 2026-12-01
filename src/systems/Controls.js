@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
-import { CONTROLS, DEBUG } from '../config.js';
+import { CONTROLS, DEBUG, UI } from '../config.js';
 import { toggleMute } from './Audio.js';
+import { pauseLabel, stickStep } from '../util/menuInput.js';
 
 // One input layer for keyboard, touch/mouse and gamepad, so scenes never read
 // devices directly. Create one per scene: `this.controls = new Controls(this)`.
@@ -11,10 +12,12 @@ import { toggleMute } from './Audio.js';
 //   A / Start confirms.
 //
 // Mute: M / pad Back (Select) / the speaker button (touch).
-// Up / Down are reserved for menus and later features. The ship only moves horizontally.
+// Pause (IS-39): Esc or P / pad Start / the HUD pause button (addPauseButton).
+// Menus (the pause menu): Up / Down or d-pad / stick to move, Space / Enter / A to pick,
+//   pad B to go back. The ship only moves horizontally.
 
 // Standard Gamepad API button indices.
-const PAD = { A: 0, B: 1, RB: 5, RT: 7, BACK: 8, START: 9, LEFT: 14, RIGHT: 15 };
+const PAD = { A: 0, B: 1, RB: 5, RT: 7, BACK: 8, START: 9, UP: 12, DOWN: 13, LEFT: 14, RIGHT: 15 };
 
 export default class Controls {
   /** @param {Phaser.Scene} scene */
@@ -169,6 +172,83 @@ export default class Controls {
     this.scene.events.once('shutdown', () => kb.off(event, cb));
   }
 
+  /**
+   * Calls `cb` on each pause press: Esc or P, or pad Start. Game uses it to open the
+   * pause menu and the pause menu uses it to resume. Touch uses addPauseButton.
+   * @param {() => void} cb
+   */
+  onPause(cb) {
+    const { scene } = this;
+    const kb = scene.input.keyboard;
+    const onPad = (pad, button) => {
+      if (button.index === PAD.START) cb();
+    };
+    kb.on('keydown-ESC', cb);
+    kb.on('keydown-P', cb);
+    this.gamepad?.on('down', onPad);
+    scene.events.once('shutdown', () => {
+      kb.off('keydown-ESC', cb);
+      kb.off('keydown-P', cb);
+      this.gamepad?.off('down', onPad);
+    });
+  }
+
+  /**
+   * Menu navigation. up/down: Up / Down keys, pad d-pad, or the left stick (once per push).
+   * select: Space, Enter or pad A. back: pad B. Touch menus use their own tap zones.
+   * @param {{ up?: () => void, down?: () => void, select?: () => void, back?: () => void }} on
+   */
+  onMenu(on) {
+    const { scene } = this;
+    const kb = scene.input.keyboard;
+    const up = () => on.up?.();
+    const down = () => on.down?.();
+    const select = () => on.select?.();
+    const onPad = (pad, button) => {
+      if (button.index === PAD.UP) up();
+      else if (button.index === PAD.DOWN) down();
+      else if (button.index === PAD.A) select();
+      else if (button.index === PAD.B) on.back?.();
+    };
+    let stick = 0;
+    const poll = () => {
+      const { dir, step } = stickStep(stick, this.pad?.leftStick.y ?? 0, CONTROLS.padDeadzone);
+      stick = dir;
+      if (step < 0) up();
+      else if (step > 0) down();
+    };
+
+    kb.on('keydown-UP', up);
+    kb.on('keydown-DOWN', down);
+    kb.on('keydown-SPACE', select);
+    kb.on('keydown-ENTER', select);
+    this.gamepad?.on('down', onPad);
+    scene.events.on('update', poll);
+    scene.events.once('shutdown', () => {
+      kb.off('keydown-UP', up);
+      kb.off('keydown-DOWN', down);
+      kb.off('keydown-SPACE', select);
+      kb.off('keydown-ENTER', select);
+      this.gamepad?.off('down', onPad);
+      scene.events.off('update', poll);
+    });
+  }
+
+  /**
+   * Treats every held key and drag as released. Called when the game pauses and resumes,
+   * since a key-up or pointer-up that happens while paused or unfocused never arrives.
+   * Pads are polled every frame, so they need nothing.
+   */
+  release() {
+    this.pointerX = null;
+    this.scene.input.keyboard.resetKeys();
+  }
+
+  /** The pause menu's resume prompt, for the last device used. */
+  pauseLabel() {
+    return pauseLabel(this.lastDevice);
+  }
+
   /** A start/continue prompt that matches the last device used. */
   confirmLabel(action) {
     switch (this.lastDevice) {
@@ -180,4 +260,29 @@ export default class Controls {
         return `PRESS SPACE TO ${action}`;
     }
   }
+}
+
+/**
+ * The touch pause button for the HUD top band (keyboard: Esc / P, gamepad: Start).
+ * Drawn like the speaker button, in the UI palette. The tap doesn't reach other input.
+ * @param {Phaser.Scene} scene
+ * @param {number} x
+ * @param {number} y
+ * @param {() => void} onPress
+ */
+export function addPauseButton(scene, x, y, onPress) {
+  scene.add
+    .graphics()
+    .setDepth(100)
+    .fillStyle(UI.pearlN, 0.9)
+    .fillRect(x - 11, y - 13, 8, 26)
+    .fillRect(x + 3, y - 13, 8, 26);
+
+  const hit = scene.add.zone(x, y, 56, 52).setInteractive({ useHandCursor: true }).setDepth(100);
+  hit.on('pointerdown', (p, lx, ly, e) => {
+    e?.stopPropagation();
+    scene.registry.set('inputDevice', 'touch');
+    onPress();
+  });
+  return hit;
 }

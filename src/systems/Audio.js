@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { AUDIO, UI } from '../config.js';
+import { AUDIO, PAUSE, UI } from '../config.js';
 import { loadString, saveString } from '../util/storage.js';
 
 // Sound effects and music (IS-16). Create one per scene: `this.audio = new GameAudio(this)`.
@@ -10,11 +10,17 @@ import { loadString, saveString } from '../util/storage.js';
 //   it isn't remembered), and mirrored to the registry key "muted"
 //   for the speaker icon. Toggle it with toggleMute(game): M key, pad Back/Select
 //   (wired in Controls) or the speaker button (addMuteButton).
+// - duckMusic(on): drops the music to PAUSE.musicDuck while the pause menu is open (IS-39).
 
 let current = null; // { key, sound }
+let duck = 1; // music volume factor: PAUSE.musicDuck while paused, else 1
 
-/** Volume fade that doesn't depend on any scene (scenes stop mid-fade). */
+/** @type {WeakMap<object, ReturnType<typeof setInterval>>} the running fade per sound */
+const fades = new WeakMap();
+
+/** Volume fade that doesn't depend on any scene (scenes stop mid-fade). A new fade replaces the old one. */
 function fade(sound, to, ms, done) {
+  clearInterval(fades.get(sound));
   const from = sound.volume;
   const t0 = performance.now();
   const id = setInterval(() => {
@@ -29,6 +35,17 @@ function fade(sound, to, ms, done) {
       done?.();
     }
   }, 30);
+  fades.set(sound, id);
+}
+
+/**
+ * Ducks the music while the game is paused, and brings it back on resume.
+ * Stopping the music (or quitting to Title, which starts a new track) clears the duck.
+ * @param {boolean} on
+ */
+export function duckMusic(on) {
+  duck = on ? PAUSE.musicDuck : 1;
+  if (current) fade(current.sound, AUDIO.musicVolume * duck, PAUSE.duckFade);
 }
 
 /** @param {Phaser.Game} game */
@@ -78,7 +95,7 @@ export default class GameAudio {
       this.stopMusic();
       const sound = this.scene.sound.add(key, { loop: true, volume: 0 });
       sound.play();
-      fade(sound, AUDIO.musicVolume, AUDIO.musicFade);
+      fade(sound, AUDIO.musicVolume * duck, AUDIO.musicFade);
       current = { key, sound };
     };
 
@@ -91,6 +108,7 @@ export default class GameAudio {
   }
 
   stopMusic(ms = AUDIO.musicFade) {
+    duck = 1;
     if (!current) return;
     const { sound } = current;
     current = null;

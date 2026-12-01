@@ -2,10 +2,10 @@
 
 ## 1. Controls and audio groundwork
 
-- [ ] 1.1 Add `PAUSE` to `src/config.js` (`inputDelay` 150, `musicDuck` 0.25, `duckFade` 150, `buttonX`, panel and choice positions; design §8). Verify `npm run typecheck` passes
-- [ ] 1.2 Add `onPause(cb)`, `onMenu({ up, down, select, back })`, `release()` and `pauseLabel()` to `Controls`, and the exported `addPauseButton(scene, x, y, onPress)` (design §4). Update the header comment's device list. Add Vitest unit tests for `pauseLabel()` per device and for the edge-triggered stick in `onMenu`, using a stub scene. Verify `npm run check` passes and lint still flags direct input reads outside `Controls.js`
-- [ ] 1.3 Add `duckMusic(on)` to `src/systems/Audio.js`, with the duck factor used by `music()` and reset by `stopMusic()` (design §6). Verify with a unit test of the factor logic, or by checking in `npm run dev` that `duckMusic(true)` through `__GAME__` drops the wave music and `duckMusic(false)` brings it back
-- [ ] 1.4 Commit as `IS-39: Pause, menu and release actions in Controls; music duck`
+- [x] 1.1 Add `PAUSE` to `src/config.js` (`inputDelay` 150, `musicDuck` 0.25, `duckFade` 150, `buttonX`, panel and choice positions; design §8). Verify `npm run typecheck` passes
+- [x] 1.2 Add `onPause(cb)`, `onMenu({ up, down, select, back })`, `release()` and `pauseLabel()` to `Controls`, and the exported `addPauseButton(scene, x, y, onPress)` (design §4). Update the header comment's device list. Add Vitest unit tests for `pauseLabel()` per device and for the edge-triggered stick in `onMenu`, using a stub scene. Verify `npm run check` passes and lint still flags direct input reads outside `Controls.js`
+- [x] 1.3 Add `duckMusic(on)` to `src/systems/Audio.js`, with the duck factor used by `music()` and reset by `stopMusic()` (design §6). Verify with a unit test of the factor logic, or by checking in `npm run dev` that `duckMusic(true)` through `__GAME__` drops the wave music and `duckMusic(false)` brings it back. Done: the pure parts of 1.2 (`pauseLabel`, the stick edge as `stickStep`) live in `src/util/menuInput.js` so Vitest needn't load Phaser (`tests/menuInput.test.js`). `duckMusic` isn't reachable from `__GAME__` until Game calls it, so its check is the music-volume assertion in `e2e/pause.spec.js` (2.5). A new fade on a sound now replaces any fade still running on it, so the duck can't be overridden by a fade-in in progress
+- [x] 1.4 Commit as `IS-39: Pause, menu and release actions in Controls; music duck`
 
 ## 2. Pause scene and Game wiring
 

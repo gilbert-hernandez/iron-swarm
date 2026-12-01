@@ -249,4 +249,17 @@ export const CONTROLS = {
   uiBand: 80, // touches starting above this y are for UI buttons, not steering/confirm
 };
 
+// Pause menu (IS-39). Positions are in game space.
+export const PAUSE = {
+  inputDelay: 150, // ms after opening before pause, resume or confirm inputs count (as GH)
+  musicDuck: 0.25, // music volume factor while paused
+  duckFade: 150, // ms fade into and out of the duck
+  buttonX: GAME_WIDTH - 110, // HUD pause button, left of the speaker (GAME_WIDTH - 44)
+  buttonY: 34,
+  panel: { y: 620, w: 520, h: 440 },
+  titleY: 480,
+  choiceY: [600, 680], // RESUME, QUIT TO TITLE
+  promptY: 790,
+};
+
 export const HIGH_SCORE_KEY = 'ironswarm.highScore';
