@@ -4,6 +4,17 @@ All notable changes to Iron Swarm are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/). The version's only source is `package.json`.
 
+## [0.1.4] - 2026-11-30
+
+A pause menu (IS-39).
+
+### Added
+
+- Pause with Esc or P, pad Start, or the new pause icon in the HUD's top bar. The menu has RESUME and QUIT TO TITLE: tap a choice, or move with ↑/↓ (d-pad or stick) and pick with Space, Enter or A. Esc, P, Start or pad B resume, and the prompt names the resume input for the last device used (IS-39).
+- Auto-pause when the tab is hidden or the window loses focus. The menu is still open when you come back, and keys or drags held at the time are released (IS-39).
+- While paused everything freezes and the music drops to a low volume. Pause isn't available once the last ship is lost (IS-39).
+- The Title controls panel shows the pause inputs, and `e2e/pause.spec.js` covers pause on all three devices, auto-pause and the edge cases (IS-39).
+
 ## [0.1.3] - 2026-11-29
 
 Browser tests run anywhere and in CI (IS-38). No gameplay changes.
