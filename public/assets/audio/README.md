@@ -1,10 +1,10 @@
 # Iron Swarm audio
 
 Everything here comes from the purchased **8-Bit Music & SFX** pack by Joel Steudler
-(`D:\MZ Projects\RESOURCES\8-bitmusicandsfx.zip`).
+(`8-bitmusicandsfx.zip`).
 
 > **Licence:** the zip only ships a thank-you PDF. Before any commercial release, confirm
-> the store's licence terms for this pack.
+> the store's licence terms for this pack (IS-42).
 
 Each sound comes in two formats: `.ogg`, which loops seamlessly and is used by most
 browsers, and `.m4a`, a fallback for older Safari/iOS. Phaser picks the first format the
