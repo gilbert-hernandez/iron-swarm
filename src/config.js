@@ -3,6 +3,31 @@
 export const GAME_WIDTH = 720;
 export const GAME_HEIGHT = 1280;
 
+// Pixel-art textures (Aseprite): drawn with NEAREST filtering so they stay crisp, while the Adobe
+// ship, enemy and boss art stays smooth. Must match the pixel rows in ASSETS.md (tests/assets.test.js).
+export const PIXEL_KEYS = [
+  'player-bullet',
+  'enemy-bullet',
+  'fx-muzzle',
+  'fx-engine-flame',
+  'explosion-s',
+  'explosion-m',
+  'explosion-l',
+  'hit-spark',
+  'font-score',
+  'hud-life',
+  'hud-wave-badge',
+  'hud-boss-frame',
+  'hud-boss-fill',
+  'title-logo',
+  'bg-nebula',
+  'bg-stars-far',
+  'bg-stars-near',
+  'powerup-spread',
+  'powerup-life',
+  'fx-carrier',
+];
+
 // World / sprite palette: concept B "Ironswarm" (IS-3).
 export const COLORS = {
   space: 0x0c0d11,

@@ -48,7 +48,7 @@ For each texture key (`image`, `spritesheet`, `aseprite` in the pack):
 | file path | pack `url` / `textureURL` ↔ row |
 | frame size | spritesheet `frameConfig` ↔ row |
 | PNG size = W·frames × H | PNG header (bytes 16–23, `IHDR`) ↔ row |
-| Aseprite frame count, frame size, tag = key | sheet JSON ↔ row |
+| Aseprite frame count, frame size, tag = key (or the tag named as `tag <name>` in the row's notes) | sheet JSON ↔ row |
 | pixel/smooth | `PIXEL_KEYS` ↔ row |
 
 PNG size is read with `readFileSync` and `DataView.getUint32`, so no image library is added. Failure messages use `expect(actual, '<key> frame size').toBe(expected)` so the key appears in the output.

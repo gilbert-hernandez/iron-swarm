@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { GAME_WIDTH, GAME_HEIGHT, UI } from '../config.js';
+import { GAME_WIDTH, GAME_HEIGHT, PIXEL_KEYS, UI } from '../config.js';
 import { createPlaceholders } from '../systems/Placeholders.js';
 import { registerUiFont } from '../systems/UiText.js';
 
@@ -34,31 +34,7 @@ export default class Preload extends Phaser.Scene {
   create() {
     createPlaceholders(this);
 
-    // Pixel-art textures from Aseprite: list their keys here so they render
-    // crisp while the Adobe ship art stays smooth.
-    const pixelKeys = [
-      'player-bullet',
-      'enemy-bullet',
-      'fx-muzzle',
-      'fx-engine-flame',
-      'explosion-s',
-      'explosion-m',
-      'explosion-l',
-      'hit-spark',
-      'font-score',
-      'hud-life',
-      'hud-wave-badge',
-      'hud-boss-frame',
-      'hud-boss-fill',
-      'title-logo',
-      'bg-nebula',
-      'bg-stars-far',
-      'bg-stars-near',
-      'powerup-spread',
-      'powerup-life',
-      'fx-carrier',
-    ];
-    for (const key of pixelKeys) {
+    for (const key of PIXEL_KEYS) {
       if (this.textures.exists(key)) {
         this.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
       }

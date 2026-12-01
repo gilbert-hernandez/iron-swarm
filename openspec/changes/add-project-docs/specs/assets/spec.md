@@ -29,7 +29,7 @@ A unit test SHALL fail when `ASSETS.md` and `public/assets/asset-pack.json` disa
 - **THEN** `npm test` fails and shows both sizes
 
 ### Requirement: Delivered art matches the spec
-Every texture file listed in the asset pack SHALL exist, and its pixel size SHALL be frame width × frame count wide and frame height high, as given in `ASSETS.md`. For an Aseprite sheet, its JSON SHALL have that many frames of that size and a tag named after the key.
+Every texture file listed in the asset pack SHALL exist, and its pixel size SHALL be frame width × frame count wide and frame height high, as given in `ASSETS.md`. For an Aseprite sheet, its JSON SHALL have that many frames of that size and a tag named after the key, or the tag its row names (the ship FX sheets `fx-muzzle` and `fx-engine-flame` use `muzzle` and `flame`).
 
 #### Scenario: Delivered sheet has the declared size
 - **WHEN** the unit tests read `boss-queen.png`
@@ -40,7 +40,7 @@ Every texture file listed in the asset pack SHALL exist, and its pixel size SHAL
 - **THEN** `npm test` fails and names the file, the expected size and the actual size
 
 #### Scenario: Missing animation tag is caught
-- **WHEN** an Aseprite sheet's JSON has no tag named after its key
+- **WHEN** an Aseprite sheet's JSON has no tag named after its key, and its row names no other tag
 - **THEN** `npm test` fails and names the key
 
 ### Requirement: Pixel filtering matches the spec
