@@ -5,6 +5,7 @@ import Title from './scenes/Title.js';
 import Game from './scenes/Game.js';
 import HUD from './scenes/HUD.js';
 import GameOver from './scenes/GameOver.js';
+import Pause from './scenes/Pause.js';
 
 window.addEventListener('load', function () {
   const game = new Phaser.Game({
@@ -36,6 +37,7 @@ window.addEventListener('load', function () {
   game.scene.add('Game', Game);
   game.scene.add('HUD', HUD);
   game.scene.add('GameOver', GameOver);
+  game.scene.add('Pause', Pause);
   game.scene.add('Boot', Boot, true);
 });
 

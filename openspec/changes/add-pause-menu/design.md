@@ -72,6 +72,8 @@ Game listens to `this.game.events` for `Phaser.Core.Events.HIDDEN` and `Phaser.C
 
 `e2e/pause.spec.js` uses the existing helpers (`openGame`, `startGame`, `waitFrames`, `inGame`, `tap`, the fake pad, `godMode`, `loseAllShips`). It reads `scene.isPaused('Game')`, `isActive('Pause')`, `game.scene.getScene('Game').time.now` and enemy positions. A hidden tab is faked by overriding `document.hidden` / `visibilityState` and dispatching `visibilitychange`, which Phaser's visibility handler listens to. Blur is a `window.dispatchEvent(new Event('blur'))`, which `ignoreWindowBlur` lets through because it's untrusted.
 
+Found while writing it: the scene clock's `time.now` follows the game loop even while the scene is paused, but timer events only advance when their scene updates. So the freeze checks read the elapsed time of a long probe timer, not `time.now`. And a newly started scene's gamepad plugin doesn't report a button that was already held, so holding Start can't bounce the menu. The input delay is tested with an Esc sent just after the menu is created, and that test fails when `PAUSE.inputDelay` is 0.
+
 ## Risks / Trade-offs
 
 - [A paused scene's keyboard plugin might still fire `keydown-ESC` on Game, so one press could reopen pause from under the menu] → Pause is only opened through `openPause()`, which refuses while pause is open; the e2e "one press doesn't bounce" check covers it. Verify early in task 2.

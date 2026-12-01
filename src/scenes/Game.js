@@ -8,7 +8,7 @@ import WaveManager from '../systems/WaveManager.js';
 import DiveController from '../systems/DiveController.js';
 import Explosions from '../systems/Explosions.js';
 import Boss from '../systems/Boss.js';
-import GameAudio from '../systems/Audio.js';
+import GameAudio, { duckMusic } from '../systems/Audio.js';
 import PowerUps from '../systems/PowerUps.js';
 import { startWaveFrom } from '../util/debug.js';
 import { loadNumber, saveString } from '../util/storage.js';
@@ -33,6 +33,8 @@ export default class Game extends Phaser.Scene {
     r.set('bossHp', 0);
     this.nextExtraLife = PLAYER.extraLifeFirst;
     this.frozen = false;
+    this.pauseOpen = false;
+    this.gameOverPending = false; // the last ship is lost: no pausing from here on
 
     this.stars = new Starfield(this);
     this.controls = new Controls(this);
@@ -55,6 +57,7 @@ export default class Game extends Phaser.Scene {
 
     this.setupCollisions();
     this.setupEvents();
+    this.setupPause();
 
     // Dev-only shortcuts (DEBUG in config): the kill key, and ?wave=N to start at wave N.
     this.controls.onDebugKill(() => this.hitPlayer());
@@ -181,6 +184,47 @@ export default class Game extends Phaser.Scene {
     });
   }
 
+  // Pause (IS-39): Esc / P / pad Start, the HUD pause button, and auto-pause when the tab
+  // is hidden or the window loses focus.
+  setupPause() {
+    this.controls.onPause(() => this.openPause());
+
+    const auto = () => this.openPause();
+    const gameEvents = this.game.events;
+    gameEvents.on(Phaser.Core.Events.HIDDEN, auto);
+    gameEvents.on(Phaser.Core.Events.BLUR, auto);
+    this.events.once('shutdown', () => {
+      gameEvents.off(Phaser.Core.Events.HIDDEN, auto);
+      gameEvents.off(Phaser.Core.Events.BLUR, auto);
+    });
+  }
+
+  /**
+   * Freezes Game and HUD and opens the pause menu. Scene pause stops physics, the clock,
+   * tweens and every system's update, so nothing else needs to know about it. A hit-stop
+   * that ends meanwhile only unfreezes systems that don't step while the scene is paused.
+   * Refused once Game Over is on its way, and while the Game Over screen (which pauses Game) is up.
+   */
+  openPause() {
+    if (this.pauseOpen || this.gameOverPending || !this.scene.isActive()) return;
+    this.pauseOpen = true;
+    this.controls.release();
+    duckMusic(true);
+    this.scene.pause();
+    this.scene.pause('HUD');
+    this.scene.launch('Pause');
+  }
+
+  /** Called by the pause menu's RESUME. */
+  closePause() {
+    if (!this.pauseOpen) return;
+    this.pauseOpen = false;
+    this.controls.release();
+    duckMusic(false);
+    this.scene.resume('HUD');
+    this.scene.resume();
+  }
+
   /** @param {import("../systems/Enemy.js").default} enemy */
   killEnemy(enemy) {
     const pts = enemy.points;
@@ -266,6 +310,7 @@ export default class Game extends Phaser.Scene {
     this.registry.set('lives', lives);
 
     if (lives <= 0) {
+      this.gameOverPending = true;
       this.time.delayedCall(1000, () => {
         this.scene.pause();
         this.scene.launch('GameOver');

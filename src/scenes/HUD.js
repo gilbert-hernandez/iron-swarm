@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
-import { GAME_WIDTH, GAME_HEIGHT, PLAYER, UI } from '../config.js';
+import { GAME_WIDTH, GAME_HEIGHT, PAUSE, PLAYER, UI } from '../config.js';
 import { addMuteButton } from '../systems/Audio.js';
+import { addPauseButton } from '../systems/Controls.js';
 import { uiText, setUiText, setUiColor } from '../systems/UiText.js';
 
 // Overlay scene launched by Game. Reads score/lives from the game registry.
@@ -15,7 +16,7 @@ export default class HUD extends Phaser.Scene {
   create() {
     const tex = (key) => this.textures.exists(key);
 
-    // Top band: score (left), high score (centre), speaker (right).
+    // Top band: score (left), high score (centre), pause and speaker (right).
     this.add.rectangle(0, 0, GAME_WIDTH, 68, UI.chitinN, 0.7).setOrigin(0);
     this.add.rectangle(0, 68, GAME_WIDTH, 3, UI.plateN).setOrigin(0);
 
@@ -23,6 +24,9 @@ export default class HUD extends Phaser.Scene {
     this.hiLabel = uiText(this, GAME_WIDTH / 2 - 8, 19, 'HI', { color: UI.pearl }).setOrigin(1, 0);
     this.highText = uiText(this, GAME_WIDTH / 2 + 8, 19, '0', { color: UI.amber }).setOrigin(0, 0);
     addMuteButton(this, GAME_WIDTH - 44, 34);
+    addPauseButton(this, PAUSE.buttonX, PAUSE.buttonY, () =>
+      /** @type {import('./Game.js').default} */ (this.scene.get('Game')).openPause(),
+    );
 
     // Bottom row, arcade style: reserve ships (left) and the stage number (right).
     this.lifeIcons = [];
