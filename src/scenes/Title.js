@@ -82,6 +82,7 @@ export default class Title extends Phaser.Scene {
           'KEYBOARD   ← →  move    SPACE  fire\n' +
             'GAMEPAD   stick / d-pad  move    A / RT  fire\n' +
             'TOUCH   hold and drag to move and fire\n' +
+            'PAUSE   ESC / P  /  START  /  pause icon\n' +
             'SOUND   M  /  BACK  /  speaker icon',
           {
             fontFamily: 'arial',

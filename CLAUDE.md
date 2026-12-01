@@ -14,7 +14,7 @@ The Title screen shows the version from `package.json` (`src/util/version.js`), 
 
 ## Architecture
 
-- `src/main.js`: game config (Arcade physics, `pixelArt: false`), scene registration, inline `Boot` → `Preload` → `Title` → `Game` (+ `HUD` overlay) → `GameOver`.
+- `src/main.js`: game config (Arcade physics, `pixelArt: false`), scene registration, inline `Boot` → `Preload` → `Title` → `Game` (+ `HUD` overlay, + `Pause` over both) → `GameOver`.
 - `src/config.js`: every tunable constant (sizes, player speed, shot cap, lives, high-score key). Tune here.
 - The scenes in `src/scenes/` are **hand-written**, not Scene Editor compiled, so there are no `.scene` files and no user-region rules. If you later make a scene in the Scene Editor, follow the compiled-code rules in `../Basic Template/CLAUDE.md`.
 - `src/systems/`: `Controls`, `Player`, `Starfield`, `Placeholders` (runtime canvas textures), `Enemy`, `Formation`, `WaveManager`, `DiveController`, `Boss`, `Explosions` and `PowerUps`.
@@ -29,12 +29,13 @@ The Title screen shows the version from `package.json` (`src/util/version.js`), 
   - `Explosions`: `play("s"|"m"|"l"|"spark", x, y)` and `chain()`. These are particle bursts for now. IS-10 art takes over automatically when animations named `explosion-s/m/l` or `hit-spark` exist.
   - **Debug (dev only):** in `npm run dev` (`DEBUG.enabled`, from `import.meta.env.DEV`), `?wave=N` in the URL starts at wave N (`?wave=6` goes straight to the Hive Queen; junk values are ignored) and **K** kills the player. Production builds ignore both. Dev builds also expose `window.__GAME__` (the `Phaser.Game`), which the dev e2e specs and `scripts/` use; `e2e/production.spec.js` checks that none of these exist in a production build. The kill key goes through `Controls.onDebugKill` and is keyboard-only, the one exception to the all-three-devices rule.
 - **Input:** all input goes through `Controls` (one per scene). Never read keys, pointers or pads directly in scenes or systems. ESLint enforces this: `this.input.keyboard`, `.gamepad`, `.activePointer`, `.on(…)` and the like fail lint outside `Controls.js`.
-  - Keyboard: **← / → arrow keys** to move, Space to fire, Space/Enter to confirm. ↑/↓ are reserved. WASD was tried and dropped after the user tested it.
+  - Keyboard: **← / → arrow keys** to move, Space to fire, Space/Enter to confirm, Esc or P to pause. ↑/↓ only move the pause menu selection. WASD was tried and dropped after the user tested it.
   - Touch is hold and drag (also auto-fires). Touches that start in the top UI band (`CONTROLS.uiBand`, 80 px) are ignored for steering and confirm, so UI buttons there (the speaker) don't also steer or start the game.
   - Gamepad: stick or d-pad to move, A/RB/RT to fire, A/Start to confirm. It's enabled with `input.gamepad` in `main.js`.
-  - Mute: M, pad Back/Select, or the speaker button (`addMuteButton`) on Title, HUD and GameOver.
+  - Mute: M, pad Back/Select, or the speaker button (`addMuteButton`) on Title, HUD, Pause and GameOver.
+  - Pause (IS-39): Esc or P, pad Start (`controls.onPause`), or the HUD pause button (`addPauseButton` in `Controls.js`, left of the speaker in the UI band). The pause menu navigates with `controls.onMenu` (↑/↓, d-pad or stick; Space/Enter/A pick; pad B resumes). `controls.release()` drops held keys and drags whose up-event was missed, and `controls.pauseLabel()` is the resume prompt for the last device.
   - Use `controls.confirmLabel()` for prompts so they match the last device used.
-  - New actions (pause, menus) go in `Controls`, wired up for all three devices.
+  - New actions (options, more menus) go in `Controls`, wired up for all three devices.
   - Full mapping: `docs/design.md`.
 - **Audio** (`src/systems/Audio.js`, IS-16): one `GameAudio` per scene.
   - `play(role)` plays a one-shot from `AUDIO.sfx`, with volume, a `gap` rate limit and random `detune`.
@@ -42,6 +43,7 @@ The Title screen shows the version from `package.json` (`src/util/version.js`), 
   - Mute is global, saved in `localStorage` (`ironswarm.muted`) and mirrored to the registry key `muted`.
   - Game wires sounds to scene events: `player-fired`, `enemy-fired`, `enemy-dive`, `wave-start`, `boss-*` and so on.
   - Files are in `public/assets/audio/` (ogg + m4a fallback), all from the user's 8-bit pack; `public/assets/audio/README.md` lists each file's source and trim.
+- **Pause (IS-39):** `Game.openPause()` pauses the Game and HUD scenes and launches `Pause` (`src/scenes/Pause.js`); RESUME calls `Game.closePause()`, QUIT TO TITLE stops Game and HUD and starts Title. Scene pause freezes physics, timers, tweens and every system's update, so new systems need no pause code. Game also opens it on Phaser's `HIDDEN` and `BLUR` game events. It's refused while `gameOverPending` (set when the last ship is lost) or when Game isn't running (the Game Over screen pauses it). A hit-stop that ends under the menu is harmless, since nothing steps while the scene is paused. Music ducks with `duckMusic(on)` (`PAUSE.musicDuck`); `stopMusic()` clears it. Menu input waits `PAUSE.inputDelay` (150 ms). Tunables: `PAUSE` in config. Note for tests: `scene.time.now` follows the game loop even while paused, so measure freezes with a timer's elapsed time.
 - **Juice** (`JUICE` in config): `Game.hitStop(ms)` freezes physics, tweens and the scene clock (particles and sound keep going) on a beetle crack, player death, boss phase 2 and boss death. It adds camera shake and flash, plus score pop-ups for kills worth ≥100.
 - **Extra ships (IS-17):** you start with 4. You get one at `PLAYER.extraLifeFirst`, then every `extraLifeEvery` (both 10k), capped at `maxLives` (6). Everything goes through `Game.gainLife(cappedBonus)`, which emits `extra-life` (or a `bonus` at the cap).
 - **Power-ups (**`src/systems/PowerUps.js`**, IS-17; rapid fire and shield removed after the 2026-11-29 playtest):**

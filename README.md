@@ -3,7 +3,7 @@
 An original vertical arcade shooter (formation flying, dive attacks, waves and a boss) built with Phaser 4 and Vite, based on `../Basic Template`. The enemies are a clockwork insect armada (riveted brass war machines).
 
 - Code: this folder. Art work files: `../IronSwarm Art/HB-NN/`.
-- Controls: ← / → to move, Space to fire, or touch: hold and drag. Gamepad: stick or d-pad, A / RT to fire.
+- Controls: ← / → to move, Space to fire, Esc or P to pause, or touch: hold and drag (pause icon at the top). Gamepad: stick or d-pad, A / RT to fire, Start to pause.
 
 ## Running
 

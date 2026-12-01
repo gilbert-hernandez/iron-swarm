@@ -18,10 +18,10 @@
 
 ## 3. Docs and full suite
 
-- [ ] 3.1 Add a PAUSE line to the Title controls panel (`ESC / P   START   pause icon`) and keep the panel inside its slot. Update the controls table in `docs/design.md` (Pause row; ↑/↓ and B used in the pause menu; drop "pause, later"). Update `CLAUDE.md`: Pause in the scene list, the new `Controls` actions and `addPauseButton`, `duckMusic`, and the `gameOverPending` rule. Verify `npm run format:check` passes and the HUD/Title e2e specs still pass
-- [ ] 3.2 Run the whole suite: `npm run check && npm run build && npm run e2e`. Fix any existing spec whose taps now land on the pause button's hit area (design Risks, last item). Verify every step exits 0
+- [x] 3.1 Add a PAUSE line to the Title controls panel (`ESC / P   START   pause icon`) and keep the panel inside its slot. Update the controls table in `docs/design.md` (Pause row; ↑/↓ and B used in the pause menu; drop "pause, later"). Update `CLAUDE.md`: Pause in the scene list, the new `Controls` actions and `addPauseButton`, `duckMusic`, and the `gameOverPending` rule. Verify `npm run format:check` passes and the HUD/Title e2e specs still pass. Done: also updated the README's controls line and the "↑/↓ are reserved" line in CLAUDE.md. A screenshot showed the five-line Title panel fits above the prompt; `hud` and `controls` specs 8/8
+- [x] 3.2 Run the whole suite: `npm run check && npm run build && npm run e2e`. Fix any existing spec whose taps now land on the pause button's hit area (design Risks, last item). Verify every step exits 0. Result: `check` and `build` pass, and `npm run e2e` passed 47/47 in 6.5 min (39 existing + 8 pause). No existing spec taps the pause button's area, so none needed changes
 - [ ] 3.3 Manual browser check in `npm run dev` (http://localhost:5180): pause and resume with Esc, P, pad Start and the touch button (mobile emulation); move the selection with ↑/↓ and the d-pad, choose RESUME and QUIT TO TITLE; switch tabs mid-wave and come back to an open menu; drag the ship, alt-tab, lift the finger, resume and confirm the ship doesn't steer or fire; music ducks and comes back; mute works in the menu; losing the last ship and pressing Esc gives Game Over with no menu; prompts match the last device; no console errors. Record the result here
-- [ ] 3.4 Commit as `IS-39: Docs for pause`
+- [x] 3.4 Commit as `IS-39: Docs for pause`
 
 ## 4. Release
 

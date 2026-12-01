@@ -8,15 +8,17 @@ A clockwork insect armada of brass and gunmetal war machines flies into formatio
 
 ## Controls
 
-| Input           | Keyboard                      | Gamepad (standard mapping)     | Touch / mouse                               |
-| --------------- | ----------------------------- | ------------------------------ | ------------------------------------------- |
-| Move            | ← / → arrow keys              | Left stick (analog) or d-pad   | Hold and drag: the ship follows your finger |
-| Fire            | Space (hold)                  | A, RB or RT (hold)             | Holding fires automatically                 |
-| Start / confirm | Space or Enter                | A or Start                     | Tap                                         |
-| Mute sound      | M                             | Back / Select                  | Speaker icon (top right)                    |
-| Reserved        | ↑ / ↓ (menus, later features) | B (back), Start (pause, later) | —                                           |
+| Input           | Keyboard                    | Gamepad (standard mapping)                | Touch / mouse                               |
+| --------------- | --------------------------- | ----------------------------------------- | ------------------------------------------- |
+| Move            | ← / → arrow keys            | Left stick (analog) or d-pad              | Hold and drag: the ship follows your finger |
+| Fire            | Space (hold)                | A, RB or RT (hold)                        | Holding fires automatically                 |
+| Start / confirm | Space or Enter              | A or Start                                | Tap                                         |
+| Mute sound      | M                           | Back / Select                             | Speaker icon (top right)                    |
+| Pause / resume  | Esc or P                    | Start                                     | Pause icon (top right, left of the speaker) |
+| Pause menu      | ↑ / ↓ select, Space / Enter | D-pad or stick select, A picks, B resumes | Tap RESUME or QUIT TO TITLE                 |
 
 - At most **2 player shots** on screen, with a 180 ms cooldown.
+- The game also pauses by itself when the tab is hidden or the window loses focus, and stays paused when you come back. Pause isn't available once the last ship is lost. While paused everything freezes and the music drops to a low volume.
 - Every input goes through `src/systems/Controls.js`. Prompts follow the last device used ("PRESS SPACE / PRESS A / TAP TO START").
 - WASD was tried on 2026-11-28 and dropped; the arrow keys tested better.
 
