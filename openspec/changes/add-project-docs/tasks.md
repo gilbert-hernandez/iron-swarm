@@ -2,9 +2,9 @@
 
 ## 1. Version and changelog tests
 
-- [ ] 1.1 Add `scripts/changelog.js` with `newestChangelogVersion(markdown)` (first dated `## [x.y.z] - YYYY-MM-DD` heading, skipping `[Unreleased]`, `null` if none; design §4) and add the file to `jsconfig.json`'s `include`. Verify `npm run typecheck` and `npm run lint` pass
-- [ ] 1.2 Add `tests/version.test.js` (Saddle Shot's, verbatim) and `tests/changelog.test.js` (newest dated section equals `package.json`, plus parser cases: Unreleased skipped, no dated section → `null`). Verify `npm test` passes, and that temporarily setting `package.json` to 0.1.9 makes the changelog test fail showing both versions (then revert)
-- [ ] 1.3 Commit as `IS-40: Version and changelog tests`
+- [x] 1.1 Add `scripts/changelog.js` with `newestChangelogVersion(markdown)` (first dated `## [x.y.z] - YYYY-MM-DD` heading, skipping `[Unreleased]`, `null` if none; design §4) and add the file to `jsconfig.json`'s `include`. Verify `npm run typecheck` and `npm run lint` pass
+- [x] 1.2 Add `tests/version.test.js` (Saddle Shot's, verbatim) and `tests/changelog.test.js` (newest dated section equals `package.json`, plus parser cases: Unreleased skipped, no dated section → `null`). Verify `npm test` passes, and that temporarily setting `package.json` to 0.1.9 makes the changelog test fail showing both versions (then revert)
+- [x] 1.3 Commit as `IS-40: Version and changelog tests`
 
 ## 2. ASSETS.md and its test
 
