@@ -1,6 +1,6 @@
 # Iron Swarm: Game Design One-Pager (IS-1)
 
-_Draft by Claude, 2026-11-28. Waiting for approval. Every number here is a starting value; IS-16 rebalances them._
+_Approved (IS-1). Numbers are tuned in `src/config.js`._
 
 ## Pitch
 

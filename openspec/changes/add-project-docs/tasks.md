@@ -21,9 +21,9 @@
 
 ## 4. CLAUDE.md and design.md
 
-- [ ] 4.1 Slim `CLAUDE.md` per design §5: a short overview pointing to README, `ASSETS.md`, `docs/design.md` and `openspec/config.yaml`; keep the condensed architecture notes, art direction and art pipeline rules; drop the how-to and per-asset size lists now in README/ASSETS.md; replace `pixelKeys` with `PIXEL_KEYS`; label the `../IronSwarm Art`, `../Shared Assets` references "not in this repo (IS-33)". Verify every file and path CLAUDE.md names exists (or is labelled IS-33) with a quick grep, and that nothing removed is absent from README, `ASSETS.md` or `docs/design.md`
-- [ ] 4.2 In `docs/design.md`, replace the "Draft… waiting for approval" line with "Approved (IS-1). Numbers are tuned in `src/config.js`." Verify `npm run format:check` passes
-- [ ] 4.3 Commit as `IS-40: Slim CLAUDE.md; design.md approved`
+- [x] 4.1 Slim `CLAUDE.md` per design §5: a short overview pointing to README, `ASSETS.md`, `docs/design.md` and `openspec/config.yaml`; keep the condensed architecture notes, art direction and art pipeline rules; drop the how-to and per-asset size lists now in README/ASSETS.md; replace `pixelKeys` with `PIXEL_KEYS`; label the `../IronSwarm Art`, `../Shared Assets` references "not in this repo (IS-33)". Verify every file and path CLAUDE.md names exists (or is labelled IS-33) with a quick grep, and that nothing removed is absent from README, `ASSETS.md` or `docs/design.md`. Done: CLAUDE.md is 97 → about 60 lines; every function, event and registry key it names was grepped in `src/`. The HUD/Title/GameOver layout notes aren't in the README or design.md, so they stay as a Screens bullet until IS-44. The `../Basic Template` and `../Shared Assets` references were dropped (only origin notes); the art source paths are labelled IS-33
+- [x] 4.2 In `docs/design.md`, replace the "Draft… waiting for approval" line with "Approved (IS-1). Numbers are tuned in `src/config.js`." Verify `npm run format:check` passes
+- [x] 4.3 Commit as `IS-40: Slim CLAUDE.md; design.md approved`
 
 ## 5. Integration and release
 
