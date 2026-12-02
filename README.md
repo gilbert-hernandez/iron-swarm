@@ -2,7 +2,7 @@
 
 An original vertical arcade shooter: a clockwork insect armada of riveted brass war machines flies into formation, peels off and dives at your olive gunship. Clear five waves, break the Hive Queen's furnace core, and the swarm comes back faster. Built with **Phaser 4** and **Vite**, in plain JavaScript (ES modules). Code by Gilbert; art by david.
 
-The game rules and numbers are in [`docs/design.md`](docs/design.md); the art spec is in [`ASSETS.md`](ASSETS.md).
+The game's behaviour is specified in [`openspec/specs/`](openspec/specs/); the one-page design with the numbers is [`docs/design.md`](docs/design.md); the art spec is in [`ASSETS.md`](ASSETS.md).
 
 ## Requirements
 

@@ -4,6 +4,20 @@ All notable changes to Iron Swarm are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/). The version's only source is `package.json`.
 
+## [0.2.1] - 2026-12-01
+
+Baseline behaviour specs, the first ticket of the M2 Baseline milestone (IS-44). No gameplay changes.
+
+### Added
+
+- OpenSpec specs for the game as it plays today: `controls`, `waves`, `dives`, `boss`, `powerups`, `lives`, `audio`, `hud`, `game-feel`, `game-flow` and `background`, plus placeholder-texture and art-animation requirements in `assets`. Each was checked against the code and the e2e tests (IS-44).
+
+### Changed
+
+- `docs/design.md` now matches the game: formation sway ±30 px and breathe ±5 %, the Hive Queen's core hit area (48 × 48 px, 70 px below her centre), wave 1's entry paths and entry groups of 2–10. It points to `openspec/specs/` as the behaviour contract (IS-44).
+- CLAUDE.md's architecture notes keep the code map and point to the specs for rules and numbers. The README points to the specs (IS-44).
+- The `JUICE.popupMinPoints` comment no longer says bonuses get pop-ups (comment only) (IS-44).
+
 ## [0.2.0] - 2026-12-01
 
 The release workflow, which ends the M1 MVP milestone (IS-43). No gameplay changes.

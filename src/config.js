@@ -255,7 +255,7 @@ export const JUICE = {
     playerDeath: [260, 0.012],
     bossPhase: [250, 0.008],
   },
-  popupMinPoints: 100, // score pop-ups for kills worth at least this (divers, beetles, bonuses)
+  popupMinPoints: 100, // score pop-ups for kills worth at least this (divers, docked beetles); bonuses use HUD banners
 };
 
 // Debug helpers. Turn them off before release (IS-16).
