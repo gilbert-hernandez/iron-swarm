@@ -114,4 +114,4 @@ Revised after a playtest on 2026-11-29: rapid fire and the shield were removed f
 
 ## Game over
 
-When the last ship is lost: GAME OVER panel with score vs. high score, a NEW HIGH SCORE banner if beaten, and a prompt to return to Title. The high score is saved to `localStorage` (`ironswarm.highScore`).
+When the last ship is lost: GAME OVER panel with score vs. high score, a NEW HIGH SCORE banner if beaten, and a prompt to return to Title. The run is saved when it ends (Game Over or quitting to Title) under Arcade Scores v1 (`localStorage` key `arcade.scores.v1.iron-swarm`), and handed to the Arcade page's leaderboard when the game is played there. Before 0.4.0 it was `ironswarm.highScore`, which is migrated once.

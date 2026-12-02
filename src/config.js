@@ -287,4 +287,9 @@ export const PAUSE = {
   promptY: 790,
 };
 
+// High scores use Arcade Scores v1 (IS-46): slug `iron-swarm` (the Arcade catalog key), one mode.
+// They're stored under `arcade.scores.v1.iron-swarm`, written only through src/rules/score.js.
+export const ARCADE_SCORES = { game: 'iron-swarm', mode: 'default' };
+
+// The high-score key before 0.4.0. Only read, once, to migrate an old best (migrateLegacyHighScore).
 export const HIGH_SCORE_KEY = 'ironswarm.highScore';

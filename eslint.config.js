@@ -54,7 +54,7 @@ export default [
   // ESLint keeps one no-restricted-syntax list per file, so each block below repeats the rules that apply to it.
   {
     files: ['src/**/*.js'],
-    ignores: ['src/systems/Controls.js', 'src/util/rng.js'],
+    ignores: ['src/systems/Controls.js', 'src/util/rng.js', 'src/util/arcadeScores.js'],
     rules: { 'no-restricted-syntax': ['error', INPUT_RULE, ...RANDOM_RULES] },
   },
   {
@@ -63,6 +63,12 @@ export default [
   },
   {
     files: ['src/util/rng.js'],
+    rules: { 'no-restricted-syntax': ['error', INPUT_RULE] },
+  },
+  // The Arcade Scores v1 client (IS-46) is a verbatim copy from the Arcade repo and is never edited.
+  // Its Math.random() is only an id fallback where crypto.randomUUID is missing, not gameplay randomness.
+  {
+    files: ['src/util/arcadeScores.js'],
     rules: { 'no-restricted-syntax': ['error', INPUT_RULE] },
   },
   // Unit tests run in Node (Vitest).

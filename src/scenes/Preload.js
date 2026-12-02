@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { GAME_WIDTH, GAME_HEIGHT, PIXEL_KEYS, UI } from '../config.js';
 import { createPlaceholders } from '../systems/Placeholders.js';
 import { registerUiFont } from '../systems/UiText.js';
+import { migrateLegacyHighScore } from '../rules/score.js';
 
 // Hand-written (not Scene Editor compiled): shows a progress bar while
 // assets/asset-pack.json loads, then fills in any missing art with placeholders.
@@ -32,6 +33,8 @@ export default class Preload extends Phaser.Scene {
   }
 
   create() {
+    // Once per page load: copy a pre-0.4.0 high score into the Arcade Scores key (IS-46).
+    migrateLegacyHighScore();
     createPlaceholders(this);
 
     for (const key of PIXEL_KEYS) {

@@ -144,7 +144,7 @@ src/systems/               Controls (all input), Player, Enemy, Formation, WaveM
                            PowerUps, Explosions, Starfield, Audio, UiText, Placeholders
 src/rules/                 Phaser-free game rules (waves, lives, power-ups, dives, boss, high score), unit-tested
 src/util/                  storage (never throws), rng (the only random source, seedable), version label, debug flags,
-                           menu input helpers
+                           menu input helpers, arcadeScores.js (Arcade's high-score client, copied unchanged)
 public/assets/             art, audio and data, served as assets/ (asset-pack.json lists them all)
 public/assets/data/        waves.json: entry paths and wave groups
 tests/                     Vitest unit tests (rules, rng, waves.json, storage, assets, release tooling)

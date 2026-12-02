@@ -4,6 +4,24 @@ All notable changes to Iron Swarm are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/). The version's only source is `package.json`.
 
+## [0.4.0] - 2026-12-02
+
+High scores on the Arcade leaderboard through Arcade Scores v1 (IS-46).
+
+### Added
+
+- `src/util/arcadeScores.js`: Arcade's Arcade Scores v1 client, copied unchanged from the Arcade repo (prettier-ignored, with an ESLint exemption for its id fallback) (IS-46).
+- Each run is recorded once when it ends, at Game Over or by QUIT TO TITLE, under `arcade.scores.v1.iron-swarm` (slug `iron-swarm`, mode `default`). The entry has the score, play time without pauses, the version and `stats: { stage, loop, kills }`. Played inside Arcade, the run is posted to the game page for the leaderboard; standalone it's only stored (IS-46).
+- A pre-0.4.0 high score (`ironswarm.highScore`) is copied in once as the best, without being sent to Arcade. The old key is kept (IS-46).
+- Dev builds don't record runs that used `?wave=N` or the K kill key (IS-46).
+- Unit tests for recording and the migration, and `e2e/highscore.spec.js` (best on Title, quit, migration, the framed post, debug runs, blocked storage) (IS-46).
+
+### Changed
+
+- The high score is saved at the end of a run instead of the moment it's passed; the HUD's HI still follows the score live. A run left by closing the tab isn't saved (IS-46).
+- NEW HIGH SCORE! shows only when the new best was actually saved, so not when storage is blocked (IS-46).
+- CLAUDE.md, the README and `docs/design.md` describe the high-score storage (IS-46).
+
 ## [0.3.0] - 2026-12-02
 
 Pure game rules with unit tests, the last ticket of the M2 Baseline milestone (IS-45). No gameplay changes.

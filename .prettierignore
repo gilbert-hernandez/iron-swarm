@@ -11,3 +11,5 @@ openspec/
 package-lock.json
 # Aseprite exports, the asset pack and hand-laid wave data: never reflow generated files.
 public/
+# Arcade Scores v1 client (IS-46), copied unchanged from the Arcade repo; never reformat it.
+src/util/arcadeScores.js

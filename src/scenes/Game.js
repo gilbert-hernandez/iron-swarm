@@ -13,7 +13,7 @@ import PowerUps from '../systems/PowerUps.js';
 import { startWaveFrom } from '../util/debug.js';
 import { defaultRng } from '../util/rng.js';
 import { addShip, extraShipsEarned } from '../rules/lives.js';
-import { loadHighScore, saveHighScore, updateHighScore } from '../rules/score.js';
+import { loadHighScore, recordRun, updateHighScore } from '../rules/score.js';
 
 /** @typedef {import('../systems/Enemy.js').default} Enemy */
 /** @typedef {Phaser.Physics.Arcade.Sprite} ArcadeSprite */
@@ -37,6 +37,12 @@ export default class Game extends Phaser.Scene {
     this.frozen = false;
     this.pauseOpen = false;
     this.gameOverPending = false; // the last ship is lost: no pausing from here on
+    // The run as Arcade Scores records it (IS-46): play time (update isn't called while paused),
+    // enemies destroyed, and whether a dev shortcut was used. endRun() records it once.
+    this.playMs = 0;
+    this.kills = 0;
+    this.debugUsed = false;
+    this.runEnded = false;
     // Gameplay randomness (dives, carriers, drops). One line to change for a seeded run (IS-45).
     this.rng = defaultRng;
 
@@ -64,9 +70,14 @@ export default class Game extends Phaser.Scene {
     this.setupPause();
 
     // Dev-only shortcuts (DEBUG in config): the kill key, and ?wave=N to start at wave N.
-    this.controls.onDebugKill(() => this.hitPlayer());
+    // Either one marks the run, so it isn't recorded as a score.
+    this.controls.onDebugKill(() => {
+      this.debugUsed = true;
+      this.hitPlayer();
+    });
     const startWave = startWaveFrom(location.search, DEBUG.enabled);
     if (startWave) {
+      this.debugUsed = true;
       this.waves.skipTo(startWave);
     }
 
@@ -232,6 +243,7 @@ export default class Game extends Phaser.Scene {
   /** @param {import("../systems/Enemy.js").default} enemy */
   killEnemy(enemy) {
     const pts = enemy.points;
+    this.kills++;
     this.events.emit('enemy-killed', enemy); // PowerUps: carriers drop a capsule
     this.addScore(pts);
     this.explosions.play('s', enemy.x, enemy.y);
@@ -269,12 +281,9 @@ export default class Game extends Phaser.Scene {
     const score = r.get('score') + points;
     r.set('score', score);
 
+    // HI follows the score live; it's saved once, when the run ends (endRun).
     const high = updateHighScore(score, r.get('highScore'));
-    if (high.isNew) {
-      r.set('highScore', high.high);
-      r.set('newHigh', true);
-      saveHighScore(high.high);
-    }
+    if (high.isNew) r.set('highScore', high.high);
 
     // Extra ship at PLAYER.extraLifeFirst, then every extraLifeEvery (the `lives` spec).
     const earned = extraShipsEarned(score, this.nextExtraLife);
@@ -317,6 +326,7 @@ export default class Game extends Phaser.Scene {
     if (lives <= 0) {
       this.gameOverPending = true;
       this.time.delayedCall(1000, () => {
+        this.endRun();
         this.scene.pause();
         this.scene.launch('GameOver');
       });
@@ -345,7 +355,32 @@ export default class Game extends Phaser.Scene {
     }, ms);
   }
 
+  /**
+   * Ends the run: records it under Arcade Scores v1, once (Game Over or QUIT TO TITLE), and puts the
+   * result in the registry for GameOver: `newHigh` is true only when a new best was saved, and
+   * `highScore` is the saved best (the live value when nothing could be read or saved).
+   * @returns {{ best: import('../rules/score.js').Best | null, isNew: boolean } | null} null if
+   *   already ended, a debug run, or not recordable
+   */
+  endRun() {
+    if (this.runEnded) return null;
+    this.runEnded = true;
+    const r = this.registry;
+    const result = recordRun({
+      score: r.get('score'),
+      timeMs: this.playMs,
+      stage: r.get('stage'),
+      loop: r.get('loop'),
+      kills: this.kills,
+      debugUsed: this.debugUsed,
+    });
+    r.set('newHigh', result?.isNew ?? false);
+    if (result?.best) r.set('highScore', result.best.score);
+    return result;
+  }
+
   update(time, delta) {
+    this.playMs += delta;
     this.stars.update(delta);
     if (this.frozen) return;
 

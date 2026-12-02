@@ -88,6 +88,7 @@ export default class Pause extends Phaser.Scene {
     if (this.left) return;
     this.left = true;
     this.audio.play('confirm');
+    /** @type {import('./Game.js').default} */ (this.scene.get('Game')).endRun(); // a quit run is recorded too
     this.scene.stop('HUD');
     this.scene.stop('Game');
     this.scene.start('Title');
