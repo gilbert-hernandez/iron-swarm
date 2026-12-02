@@ -2,7 +2,7 @@
 
 ## 1. Random source
 
-- [ ] 1.1 Add `src/util/rng.js` per design.md decision 3 (`Rng` typedef, `seeded` mulberry32 from GH, `defaultRng`, `between`, `floatBetween`, `chance`, `pickWeighted` with `< 0` and the last-positive-weight fallback, `shuffle` on a copy) and `tests/rng.test.js`: same seed gives the same sequence, values stay in [0, 1), `between` is inclusive at both ends, `pickWeighted` frequencies over 10,000 seeded draws match the weights within ±2 %, zero-weight items are never picked, `shuffle` doesn't mutate its input. Verify `npm test` and `npm run typecheck` pass
+- [x] 1.1 Add `src/util/rng.js` per design.md decision 3 (`Rng` typedef, `seeded` mulberry32 from GH, `defaultRng`, `between`, `floatBetween`, `chance`, `pickWeighted` with `< 0` and the last-positive-weight fallback, `shuffle` on a copy) and `tests/rng.test.js`: same seed gives the same sequence, values stay in [0, 1), `between` is inclusive at both ends, `pickWeighted` frequencies over 10,000 seeded draws match the weights within ±2 %, zero-weight items are never picked, `shuffle` doesn't mutate its input. Verify `npm test` and `npm run typecheck` pass
 
 ## 2. Waves
 
