@@ -22,5 +22,5 @@
 
 ## 5. Release and Arcade (after merge)
 
-- [ ] 5.1 Measure limits: `npm run balance` (at least 5 runs); record the best score and the highest score per second in the IS-46 ticket, and pick `max_score` / `max_per_second` with headroom (design "Migration Plan" 2).
+- [x] 5.1 Measure limits: `npm run balance` (at least 5 runs); record the best score and the highest score per second in the IS-46 ticket, and pick `max_score` / `max_per_second` with headroom (design "Migration Plan" 2).
 - [ ] 5.2 Tag `v0.4.0` (message `v0.4.0: IS-46 Arcade Scores v1`), let `release.yml` publish the archive, then update `~/Arcade/config/games.php` (`iron-swarm` 0.4.0, `download_url`, `sha256`, `scores` block), commit in Arcade, and deploy with `deploy/deploy.sh` after Gilbert confirms. Smoke test on prod: a run reaches the Iron Swarm board and `/scores`, and Title shows the browser's best.
