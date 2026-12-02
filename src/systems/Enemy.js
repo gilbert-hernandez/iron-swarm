@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { ENEMIES, FORMATION } from '../config.js';
+import { between, defaultRng } from '../util/rng.js';
 
 // One clockwork bug. WaveManager moves it; the state decides the score value.
 //   "entering": flying its entry path, then homing to its slot
@@ -10,11 +11,13 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
    * @param {Phaser.Scene} scene
    * @param {"drone"|"wasp"|"beetle"} type
    * @param {number} slot index into Formation slots
+   * @param {{ rng?: import('../util/rng.js').Rng }} [opts]  only picks the idle animation's start frame
    */
-  constructor(scene, type, slot) {
+  constructor(scene, type, slot, { rng = defaultRng } = {}) {
     const def = ENEMIES[type];
     super(scene, -200, -200, def.key);
 
+    this.rng = rng;
     this.type = type;
     this.def = def;
     this.slot = slot;
@@ -46,7 +49,7 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
   playIdle(key) {
     this.anims.stop();
     if (this.scene.anims.exists(key))
-      this.play({ key, startFrame: Phaser.Math.Between(0, this.scene.anims.get(key).frames.length - 1) });
+      this.play({ key, startFrame: between(this.rng, 0, this.scene.anims.get(key).frames.length - 1) });
   }
 
   /** Points for killing it now: more while it's out of formation. */

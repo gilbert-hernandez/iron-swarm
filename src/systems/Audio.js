@@ -1,6 +1,6 @@
-import Phaser from 'phaser';
 import { AUDIO, PAUSE, UI } from '../config.js';
 import { loadString, saveString } from '../util/storage.js';
+import { between, defaultRng } from '../util/rng.js';
 
 // Sound effects and music (IS-16). Create one per scene: `this.audio = new GameAudio(this)`.
 // - play(role): a one-shot SFX from AUDIO.sfx, with volume, a rate limit and random detune.
@@ -58,9 +58,10 @@ export function toggleMute(game) {
 }
 
 export default class GameAudio {
-  /** @param {Phaser.Scene} scene */
-  constructor(scene) {
+  /** @param {Phaser.Scene} scene @param {{ rng?: import('../util/rng.js').Rng }} [opts]  only for the random detune */
+  constructor(scene, { rng = defaultRng } = {}) {
     this.scene = scene;
+    this.rng = rng;
     this.last = {};
 
     const muted = loadString(AUDIO.muteKey) === '1';
@@ -81,7 +82,7 @@ export default class GameAudio {
 
     this.scene.sound.play(key, {
       volume: def.vol * AUDIO.sfxVolume,
-      detune: def.detune ? Phaser.Math.Between(-def.detune, def.detune) : 0,
+      detune: def.detune ? between(this.rng, -def.detune, def.detune) : 0,
     });
   }
 

@@ -1,5 +1,5 @@
-import Phaser from 'phaser';
 import { COLORS } from '../config.js';
+import { between, defaultRng } from '../util/rng.js';
 
 // Explosions and hit sparks.
 // They play the IS-10 Aseprite animations (loaded in Preload). The particle bursts below
@@ -13,9 +13,10 @@ const SIZES = {
 };
 
 export default class Explosions {
-  /** @param {Phaser.Scene} scene */
-  constructor(scene) {
+  /** @param {Phaser.Scene} scene @param {{ rng?: import('../util/rng.js').Rng }} [opts] */
+  constructor(scene, { rng = defaultRng } = {}) {
     this.scene = scene;
+    this.rng = rng;
     this.emitters = {};
 
     for (const [size, s] of Object.entries(SIZES)) {
@@ -56,8 +57,8 @@ export default class Explosions {
       this.scene.time.delayedCall(i * gap, () => {
         this.play(
           i % 3 === 2 ? 'l' : 'm',
-          x + Phaser.Math.Between(-radius, radius),
-          y + Phaser.Math.Between(-radius, radius),
+          x + between(this.rng, -radius, radius),
+          y + between(this.rng, -radius, radius),
         );
       });
     }

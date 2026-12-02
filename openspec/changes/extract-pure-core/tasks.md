@@ -31,8 +31,8 @@
 
 ## 7. Effects randomness and the lint rule
 
-- [ ] 7.1 Switch `Starfield`, `Explosions`, `Enemy` (idle start frame) and `Audio` (detune) to `{ rng = defaultRng }` and the `rng.js` helpers. Verify `grep -rnE "Math\.random\(|Phaser\.Math\.(Between|FloatBetween|RND)|Array\.Shuffle" src` finds only `src/util/rng.js`
-- [ ] 7.2 Add the random-source selectors to `eslint.config.js` per design.md decision 7, sharing one `no-restricted-syntax` list with the input rule. Verify `npm run lint` passes, then temporarily add `Math.random()` to `src/systems/Player.js` and `Phaser.Math.Between(0, 1)` to `src/systems/Controls.js`, confirm both are reported with the rng message and the input rule still reports a test `this.input.keyboard` in `Player.js`, and revert
+- [x] 7.1 Switch `Starfield`, `Explosions`, `Enemy` (idle start frame) and `Audio` (detune) to `{ rng = defaultRng }` and the `rng.js` helpers. Verify `grep -rnE "Math\.random\(|Phaser\.Math\.(Between|FloatBetween|RND)|Array\.Shuffle" src` finds only `src/util/rng.js`
+- [x] 7.2 Add the random-source selectors to `eslint.config.js` per design.md decision 7, sharing one `no-restricted-syntax` list with the input rule. Verify `npm run lint` passes, then temporarily add `Math.random()` to `src/systems/Player.js` and `Phaser.Math.Between(0, 1)` to `src/systems/Controls.js`, confirm both are reported with the rng message and the input rule still reports a test `this.input.keyboard` in `Player.js`, and revert
 
 ## 8. Docs
 
