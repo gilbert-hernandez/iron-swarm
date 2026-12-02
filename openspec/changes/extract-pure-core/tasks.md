@@ -26,8 +26,8 @@
 
 ## 6. Boss
 
-- [ ] 6.1 Add `src/rules/boss.js` (`bossMaxHp`, `entersPhase2`, `defeatBonus`) and use them in `Boss.start`, `Boss.hit` and the defeat event. Verify `npm run typecheck` passes
-- [ ] 6.2 Add `tests/boss.test.js`: 60 HP in loop 1, 75 in loop 2, 90 in loop 3 (rounded); phase 2 at exactly half (30 of 60) and not at 31, and only once; defeat bonus 5,000 × loop; config values match the `boss` spec. Verify `npm test` passes
+- [x] 6.1 Add `src/rules/boss.js` (`bossMaxHp`, `entersPhase2`, `defeatBonus`) and use them in `Boss.start`, `Boss.hit` and the defeat event. Verify `npm run typecheck` passes
+- [x] 6.2 Add `tests/boss.test.js`: 60 HP in loop 1, 75 in loop 2, 90 in loop 3 (rounded); phase 2 at exactly half (30 of 60) and not at 31, and only once; defeat bonus 5,000 × loop; config values match the `boss` spec. Verify `npm test` passes
 
 ## 7. Effects randomness and the lint rule
 

@@ -1,5 +1,7 @@
 import Phaser from 'phaser';
-import { GAME_WIDTH, GAME_HEIGHT, PLAYER, WAVES, BOSS } from '../config.js';
+import { GAME_WIDTH, GAME_HEIGHT, PLAYER, BOSS } from '../config.js';
+import { bossMaxHp, defeatBonus, entersPhase2 } from '../rules/boss.js';
+import { loopSpeedMul } from '../rules/waves.js';
 import Enemy from './Enemy.js';
 
 // The Hive Queen (IS-13). Started by Game on WaveManager's "boss-start".
@@ -81,8 +83,8 @@ export default class Boss {
   /** @param {number} loop */
   start(loop) {
     this.loop = loop;
-    this.speedMul = Math.pow(WAVES.loopSpeedMul, loop - 1);
-    this.maxHp = Math.round(BOSS.hp * (1 + BOSS.hpLoopMul * (loop - 1)));
+    this.speedMul = loopSpeedMul(loop);
+    this.maxHp = bossMaxHp(loop);
     this.hp = this.maxHp;
     this.phase = 1;
     this.driftT = 0;
@@ -281,7 +283,7 @@ export default class Boss {
 
     if (this.hp <= 0) {
       this.die();
-    } else if (this.phase === 1 && this.hp <= this.maxHp / 2) {
+    } else if (entersPhase2(this.hp, this.maxHp, this.phase)) {
       this.enterPhase2();
     }
   }
@@ -331,7 +333,7 @@ export default class Boss {
       s.setVisible(false).setPosition(GAME_WIDTH / 2, -200);
       this.mode = 'off';
       this.scene.registry.set('bossMax', 0);
-      this.scene.events.emit('boss-defeated', BOSS.defeatBonus * this.loop);
+      this.scene.events.emit('boss-defeated', defeatBonus(this.loop));
     });
   }
 
