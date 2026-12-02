@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
-import { WAVES, GAME_WIDTH } from '../config.js';
+import { WAVES, DEBUG } from '../config.js';
+import { loopSpeedMul, resolvePaths, validateWaves } from '../rules/waves.js';
 import Enemy from './Enemy.js';
 
 // Runs the waves defined in assets/data/waves.json (pack key "waves").
@@ -29,6 +30,9 @@ export default class WaveManager {
     this.enemies = enemies;
 
     const data = scene.cache.json.get('waves');
+    if (DEBUG.enabled) {
+      for (const problem of validateWaves(data)) console.warn(`waves.json: ${problem}`);
+    }
     this.waves = data.waves;
     this.paths = this.buildPaths(data.paths);
 
@@ -42,24 +46,15 @@ export default class WaveManager {
 
   /** @returns {Record<string, Phaser.Curves.Spline>} */
   buildPaths(defs) {
-    const toSpline = (pts) => new Phaser.Curves.Spline(pts.map(([x, y]) => new Phaser.Math.Vector2(x, y)));
     const out = {};
-
-    for (const [name, def] of Object.entries(defs)) {
-      if (Array.isArray(def)) {
-        out[name] = toSpline(def);
-      }
-    }
-    for (const [name, def] of Object.entries(defs)) {
-      if (!Array.isArray(def) && def.mirror) {
-        out[name] = toSpline(defs[def.mirror].map(([x, y]) => [GAME_WIDTH - x, y]));
-      }
+    for (const [name, pts] of Object.entries(resolvePaths(defs))) {
+      out[name] = new Phaser.Curves.Spline(pts.map(([x, y]) => new Phaser.Math.Vector2(x, y)));
     }
     return out;
   }
 
   get speed() {
-    return WAVES.entrySpeed * Math.pow(WAVES.loopSpeedMul, this.loop - 1);
+    return WAVES.entrySpeed * loopSpeedMul(this.loop);
   }
 
   /** The current wave's data (diveRate, maxDivers… for IS-9). */

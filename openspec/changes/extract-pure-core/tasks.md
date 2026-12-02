@@ -6,8 +6,8 @@
 
 ## 2. Waves
 
-- [ ] 2.1 Add `src/rules/waves.js` (`resolvePaths`, `slotsByType` from `FORMATION`, `validateWaves`) per design.md decision 6, and switch `WaveManager.buildPaths` to build splines from `resolvePaths`; call `validateWaves` in dev builds with `console.warn`. Verify `npm run dev` loads wave 1 with no warnings
-- [ ] 2.2 Add `tests/waves.test.js`: the committed `waves.json` validates clean; mirrors flip x around 720; fixtures for a missing path, a mirror of a missing path, a mirror of a mirror, an unknown type, a count of 0, and too many beetles each produce one problem naming the wave and the detail. Verify `npm test` passes
+- [ ] 2.1 Add `src/rules/waves.js` (`loopSpeedMul`, `resolvePaths`, `slotsByType` from `FORMATION`, `validateWaves`) per design.md decision 6, and switch `WaveManager.buildPaths` to build splines from `resolvePaths` and its entry speed to `loopSpeedMul`; call `validateWaves` in dev builds with `console.warn`. Verify `npm run dev` loads wave 1 with no warnings
+- [ ] 2.2 Add `tests/waves.test.js`: the committed `waves.json` validates clean; speed × 1.15 per loop; mirrors flip x around 720; fixtures for a missing path, a mirror of a missing path, a mirror of a mirror, an unknown type, a count of 0, and too many beetles each produce one problem naming the wave and the detail. Verify `npm test` passes
 
 ## 3. Lives and high score
 
@@ -21,8 +21,8 @@
 
 ## 5. Dives
 
-- [ ] 5.1 Add `src/rules/dives.js` (`diveRate`, `maxDivers`, `loopSpeedMul`, `pickDiver`, `nextDiveGap`) and use them in `DiveController` (constructor takes `{ rng }`, `Game` passes its rng), with the path offsets in `startDive` switched to `between(this.rng, …)` / `chance(this.rng, 0.5)`. Verify `npm run typecheck` passes
-- [ ] 5.2 Add `tests/dives.test.js`: rate × 1.25 per loop; `maxDivers` + (loop − 1) capped at 5; speed × `WAVES.loopSpeedMul` per loop; wasps (weight 2.5) picked ≈ 2.5× as often as drones over seeded draws; an empty docked list picks nothing; gaps stay within 0.6–1.4 × 1000 / rate. Verify `npm test` passes
+- [ ] 5.1 Add `src/rules/dives.js` (`diveRate`, `maxDivers`, `pickDiver`, `nextDiveGap`; speed from `loopSpeedMul` in `rules/waves.js`) and use them in `DiveController` (constructor takes `{ rng }`, `Game` passes its rng), with the path offsets in `startDive` switched to `between(this.rng, …)` / `chance(this.rng, 0.5)`. Verify `npm run typecheck` passes
+- [ ] 5.2 Add `tests/dives.test.js`: rate × 1.25 per loop; `maxDivers` + (loop − 1) capped at 5; wasps (weight 2.5) picked ≈ 2.5× as often as drones over seeded draws; an empty docked list picks nothing; gaps stay within 0.6–1.4 × 1000 / rate. Verify `npm test` passes
 
 ## 6. Boss
 
