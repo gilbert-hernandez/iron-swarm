@@ -34,6 +34,9 @@ npm run check     # format check → lint → typecheck → unit tests
 npm run e2e       # Playwright browser tests (dev + production build)
 npm run balance   # autopilot balance runs (needs npm run dev)
 npm run record    # autopilot gameplay video (needs npm run dev)
+npm run package   # build + release/iron-swarm-<version>.tar.gz and .sha256 (see Releasing)
+npm run release:check    # is this commit ready to tag? (changes nothing)
+npm run release:archive  # release:check, then npm run package
 ```
 
 ### Ports
@@ -52,7 +55,7 @@ Both Vite servers use `strictPort`: they refuse to start if their port is taken 
 npm run check       # format check → lint → typecheck → unit tests (stops at the first failure)
 npm run format      # rewrite files in the project style (Prettier)
 npm run lint        # ESLint
-npm run typecheck   # tsc over the JSDoc in src/ and tests/, using Phaser's npm types
+npm run typecheck   # tsc over the JSDoc in src/, tests/ and the release scripts, using Phaser's npm types
 npm test            # Vitest unit tests in tests/
 npm run coverage    # tests plus a coverage table and coverage/index.html (report only)
 ```
@@ -107,16 +110,27 @@ Only in `npm run dev`; production builds ignore all of them (`e2e/production.spe
 
 ### Version
 
-The version lives in `package.json` (`version`) and nowhere else. Vite injects it at build time, and the Title screen shows it in a corner: `v0.1.5` in production builds, `v0.1.5-DEV` plus the short commit in `npm run dev`. Versions follow SemVer 0.x: each Dev ticket bumps the patch, and the last ticket of a milestone bumps the minor. Every version has a dated section in [CHANGELOG.md](CHANGELOG.md); `npm test` fails if the two disagree.
+The version lives in `package.json` (`version`) and nowhere else. Vite injects it at build time, and the Title screen shows it in a corner: `v0.2.0` in production builds, `v0.2.0-DEV` plus the short commit in `npm run dev`. Versions follow SemVer 0.x: each Dev ticket bumps the patch, and the last ticket of a milestone bumps the minor. Every version has a dated section in [CHANGELOG.md](CHANGELOG.md); `npm test` fails if the two disagree.
 
 ### Releasing
 
-1. On the ticket's branch (`is-<n>-<slug>`), bump `version` in `package.json` and add a `## [x.y.z] - YYYY-MM-DD` section to `CHANGELOG.md` naming the IS ticket.
-2. Push the branch and wait for CI to go green.
-3. Fast-forward `master` to the branch and push it.
-4. Tag and push: `git tag -a vX.Y.Z -m "Release vX.Y.Z" && git push origin vX.Y.Z`.
+Every version tag becomes a GitHub pre-release (while 0.x) carrying the archive Arcade installs: `iron-swarm-<version>.tar.gz`, with the contents of `dist/` at its root, and its `.sha256`. `.github/workflows/release.yml` does it. The rules are in `scripts/release.js`, and the workflow calls them through `scripts/release-ci.js`. Iron Swarm is hosted on Arcade at [arcade.hernandez.solutions/games/iron-swarm](https://arcade.hernandez.solutions/games/iron-swarm). It has no subdomain of its own.
 
-IS-43 adds a release workflow that packages the build as `iron-swarm-<version>.tar.gz` for deployment to ironswarm.hernandez.solutions and the Arcade.
+1. On the ticket's branch (`is-<n>-<slug>`), bump `version` in `package.json` and add a `## [x.y.z] - YYYY-MM-DD` section to `CHANGELOG.md` naming the IS ticket.
+2. Merge to `master` with `--ff-only`, push, and wait for CI on `master` to pass. The release workflow doesn't rerun the browser tests.
+3. Run `npm run release:check`. It lists everything stopping this commit from being tagged, or says it's ready.
+4. For a milestone (the minor bump), first create the release by hand with its title, such as `gh release create v0.2.0 --prerelease --title "v0.2.0: M1 MVP" --notes-file <notes>`. The workflow keeps an existing release's title and notes.
+5. Push the annotated tag: `git tag -a vX.Y.Z -m "vX.Y.Z: IS-n …"`, then `git push origin vX.Y.Z`.
+6. The workflow checks the tag against `package.json` and the CHANGELOG (and stops, changing nothing, if they disagree). It then runs `npm run check`, builds and packages the game, creates the pre-release titled `vX.Y.Z` with the CHANGELOG section as notes if none exists yet, and attaches both files. The notes end with an **Install on Arcade** block.
+7. In Arcade (`~/Arcade`), copy that block's `version`, `download_url` and `sha256` into the `iron-swarm` entry of `config/games.php` (portrait: `'aspect_ratio' => '9:16'`). Commit, push, then run `/var/www/arcade/deploy/deploy.sh` on the server as `deploy`. It downloads the archive, checks the hash and installs it in `public/builds/iron-swarm/<version>/`.
+
+Arcade's server downloads the archive without logging in, so the GitHub repository must be public.
+
+**Dry run:** `gh workflow run release.yml --ref <branch>` (or **Run workflow** on the Actions tab) runs the same checks and packaging and keeps the archive as the run's artifact (`gh run download`) without touching any release.
+
+**Local archive:** `npm run package` builds and writes `release/iron-swarm-<version>.tar.gz` and its `.sha256` (git-ignored) on any branch, with the same packaging the workflow uses. `npm run release:archive` does the same after the `release:check` checks (or on the commit its tag points to). Archives are repeatable: the same commit built with the same tools gives the same SHA-256. Verify one with `cd release && sha256sum -c *.sha256`.
+
+**A published archive is never replaced.** If the attached archive's hash differs from a new build's, the run fails and leaves the release alone, so a hash Arcade already pins keeps verifying. Re-running for an existing release is safe: the same archive changes nothing. Fix a bad release with a new patch version. Only for a release Arcade doesn't use yet, delete the archive from the release (`gh release delete-asset vX.Y.Z iron-swarm-X.Y.Z.tar.gz`) and re-run the job.
 
 ## Project layout
 
@@ -133,7 +147,8 @@ public/assets/             art, audio and data, served as assets/ (asset-pack.js
 public/assets/data/        waves.json: entry paths and wave groups
 tests/                     Vitest unit tests
 e2e/                       Playwright browser tests
-scripts/                   autopilot (bot, balance, record) and the CHANGELOG parser
+scripts/                   autopilot (bot, balance, record), the CHANGELOG parser, release rules and packaging
+.github/workflows/         ci.yml (every push) and release.yml (version tags, dry runs)
 docs/design.md             game design: rules, controls and numbers
 ASSETS.md                  the art spec david's tickets point to
 openspec/                  OpenSpec specs and changes

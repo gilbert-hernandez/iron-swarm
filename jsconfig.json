@@ -14,5 +14,16 @@
     "skipLibCheck": true,
     "maxNodeModuleJsDepth": 0
   },
-  "include": ["src/**/*.js", "src/types/*.d.ts", "tests/**/*.js", "scripts/changelog.js"]
+  "include": [
+    "src/**/*.js",
+    "src/types/*.d.ts",
+    "tests/**/*.js",
+    "scripts/changelog.js",
+    "scripts/release.js",
+    "scripts/release-ci.js",
+    "scripts/releaseState.js",
+    "scripts/release-check.js",
+    "scripts/release-archive.js",
+    "scripts/package.js"
+  ]
 }

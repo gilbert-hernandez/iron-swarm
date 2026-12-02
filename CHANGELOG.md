@@ -4,6 +4,20 @@ All notable changes to Iron Swarm are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/). The version's only source is `package.json`.
 
+## [0.2.0] - 2026-12-01
+
+The release workflow, which ends the M1 MVP milestone (IS-43). No gameplay changes.
+
+### Added
+
+- `.github/workflows/release.yml`: pushing a `vX.Y.Z` tag checks it against `package.json` and the CHANGELOG, runs `npm run check`, builds and packages `iron-swarm-<version>.tar.gz` (the contents of `dist/` at its root) with a `.sha256`, and attaches both to a GitHub pre-release. It creates the release with the CHANGELOG section as notes if none exists, and ends the notes with an Install on Arcade block (`version`, `download_url`, `sha256` for Arcade's `config/games.php`). An attached archive is never replaced with different contents. Started by hand, it's a dry run that keeps the archive as a workflow artifact (IS-43).
+- `npm run package` (build and package, repeatable: the same commit gives the same SHA-256), `npm run release:check` (is this commit ready to tag?) and `npm run release:archive` (the checks, then the same packaging) (IS-43).
+- `scripts/release.js` (pure release rules) with `tests/release.test.js`, and `changelogSection` in `scripts/changelog.js` for the release notes (IS-43).
+
+### Changed
+
+- README "Releasing" covers the tag-to-Arcade steps. Iron Swarm is hosted on Arcade at arcade.hernandez.solutions/games/iron-swarm, with no subdomain of its own (IS-43).
+
 ## [0.1.5] - 2026-11-30
 
 Project docs in the house layout (IS-40). No gameplay changes.
