@@ -1,7 +1,7 @@
 {
   "name": "iron-swarm",
   "private": true,
-  "version": "0.2.1",
+  "version": "0.3.0",
   "type": "module",
   "description": "Iron Swarm: an original vertical arcade space shooter against a clockwork insect armada (Phaser 4 + Vite).",
   "license": "MIT",

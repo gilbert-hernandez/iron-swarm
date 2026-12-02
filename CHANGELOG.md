@@ -4,6 +4,22 @@ All notable changes to Iron Swarm are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/). The version's only source is `package.json`.
 
+## [0.3.0] - 2026-12-02
+
+Pure game rules with unit tests, the last ticket of the M2 Baseline milestone (IS-45). No gameplay changes.
+
+### Added
+
+- `src/util/rng.js`: the game's only source of randomness. `seeded(seed)` (mulberry32, as in Gun Hands), `defaultRng` (`Math.random`) and `between`, `floatBetween`, `chance`, `pickWeighted`, `shuffle`. Systems take it as an `rng` option; `Game.rng` drives dives, carriers and drops (IS-45).
+- `src/rules/`: Phaser-free rule modules the game now calls: `waves` (loop speed-up, mirror paths, `waves.json` validation), `lives` (extra ships and the cap), `powerups` (carrier chance and pick, drop table, spread and MAX POWER), `dives` (loop scaling, weighted diver, dive gap), `boss` (HP per loop, phase 2, defeat bonus) and `score` (high score and its storage) (IS-45).
+- Unit tests for each rule module and for `rng.js`, including a check of the shipped `waves.json` (paths exist, mirrors resolve, groups fit the formation). The dev build also warns about `waves.json` problems in the console (IS-45).
+- ESLint fails a direct `Math.random()`, `Phaser.Math.Between` / `FloatBetween` / `RND` or `Phaser.Utils.Array.Shuffle` anywhere in `src/` except `rng.js` (IS-45).
+
+### Changed
+
+- The carrier is picked with one roll and one random index instead of a shuffle, and dive and drop picks share one weighted helper. The odds are the same (IS-45).
+- CLAUDE.md documents `src/rules/` and the randomness rule; the README's project layout lists them (IS-45).
+
 ## [0.2.1] - 2026-12-01
 
 Baseline behaviour specs, the first ticket of the M2 Baseline milestone (IS-44). No gameplay changes.

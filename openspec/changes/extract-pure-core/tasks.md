@@ -6,7 +6,7 @@
 
 ## 2. Waves
 
-- [ ] 2.1 Add `src/rules/waves.js` (`loopSpeedMul`, `resolvePaths`, `slotsByType` from `FORMATION`, `validateWaves`) per design.md decision 6, and switch `WaveManager.buildPaths` to build splines from `resolvePaths` and its entry speed to `loopSpeedMul`; call `validateWaves` in dev builds with `console.warn`. Verify `npm run dev` loads wave 1 with no warnings
+- [x] 2.1 Add `src/rules/waves.js` (`loopSpeedMul`, `resolvePaths`, `slotsByType` from `FORMATION`, `validateWaves`) per design.md decision 6, and switch `WaveManager.buildPaths` to build splines from `resolvePaths` and its entry speed to `loopSpeedMul`; call `validateWaves` in dev builds with `console.warn`. Verify `npm run dev` loads wave 1 with no warnings
 - [x] 2.2 Add `tests/waves.test.js`: the committed `waves.json` validates clean; speed × 1.15 per loop; mirrors flip x around 720; fixtures for a missing path, a mirror of a missing path, a mirror of a mirror, an unknown type, a count of 0, and too many beetles each produce one problem naming the wave and the detail. Verify `npm test` passes
 
 ## 3. Lives and high score
@@ -40,9 +40,10 @@
 
 ## 9. Verification
 
-- [ ] 9.1 Run `npm run check`, `npm run coverage` and `npm run e2e`. All pass with no e2e changes, and the coverage report lists `src/rules/*.js` and `src/util/rng.js` with line coverage of 90 % or more
+- [x] 9.1 Run `npm run check`, `npm run coverage` and `npm run e2e`. All pass with no e2e changes, and the coverage report lists `src/rules/*.js` and `src/util/rng.js` with line coverage of 90 % or more
+  - Done 2026-12-02: `npm run check` (232 unit tests, up from 148), `npm run e2e` (47 passed, 6.5 min, no e2e files touched). Coverage: `src/rules/*` and `src/util/rng.js` 100 % lines, 83–100 % branches. A headless dev load of wave 1 logged no `waves.json` warnings
 - [ ] 9.2 Manual check: run `npm run dev`, open http://localhost:5180 and play wave 1 to 2 (dives start after docking, a carrier halo appears on some waves, its capsule drops), collect spread to MAX POWER (+1000), lose a ship (spread resets), then `?wave=6`: the Queen's bar, CORE BREACHED at half with a dropped capsule, QUEEN DESTROYED +5000, STAGE 7. Stars, explosions and sound detune look and sound as before. No console warnings or errors
 
 ## 10. Finish
 
-- [ ] 10.1 Bump `package.json` to 0.3.0 and add the dated `CHANGELOG.md` section for IS-45 (closes the M2 Baseline milestone: seeded injectable random source, Phaser-free rule modules with unit tests, `waves.json` checked by a test, lint rule against direct randomness; no gameplay changes). Verify `npm test` passes
+- [x] 10.1 Bump `package.json` to 0.3.0 and add the dated `CHANGELOG.md` section for IS-45 (closes the M2 Baseline milestone: seeded injectable random source, Phaser-free rule modules with unit tests, `waves.json` checked by a test, lint rule against direct randomness; no gameplay changes). Verify `npm test` passes
