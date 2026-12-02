@@ -1,5 +1,7 @@
 import Phaser from 'phaser';
 import { GAME_WIDTH, GAME_HEIGHT, POWERUPS } from '../config.js';
+import { carrierChance, pickCarriers, rollDrop } from '../rules/powerups.js';
+import { defaultRng } from '../util/rng.js';
 
 // Power-ups (IS-17).
 // - A wave has a carrier with chance POWERUPS.carrierChance[loop] (a pulsing halo, "fx-carrier").
@@ -8,15 +10,14 @@ import { GAME_WIDTH, GAME_HEIGHT, POWERUPS } from '../config.js';
 // - When the Queen's hull breaks (phase 2) she drops a capsule from her mouth: a risky grab mid-fight.
 // - Kinds: spread (one more spread level, POWERUPS.spread) and life.
 // Events on the scene: "powerup" (kind, label) when collected; Game listens for the effects it owns.
-export const KINDS = ['spread', 'life'];
-
 export default class PowerUps {
   /**
    * @param {import("../scenes/Game.js").default} scene  PowerUps calls back into Game (boss, gainLife, addScore)
-   * @param {{ player: import("./Player.js").default, waves: import("./WaveManager.js").default }} deps
+   * @param {{ player: import("./Player.js").default, waves: import("./WaveManager.js").default, rng?: import("../util/rng.js").Rng }} deps
    */
-  constructor(scene, { player, waves }) {
+  constructor(scene, { player, waves, rng = defaultRng }) {
     this.scene = scene;
+    this.rng = rng;
     this.player = player;
     this.waves = waves;
     this.halos = new Map(); // carrier enemy → halo sprite
@@ -47,10 +48,7 @@ export default class PowerUps {
 
   /** Picks which spawn indices of this wave become carriers. WaveManager has scheduled them all by now. */
   onWaveStart() {
-    const total = this.waves.pending;
-    const chance = POWERUPS.carrierChance[Math.min(this.waves.loop, POWERUPS.carrierChance.length) - 1];
-    const n = total > 0 && Math.random() < chance ? 1 : 0;
-    this.carrierAt = new Set(Phaser.Utils.Array.Shuffle([...Array(total).keys()]).slice(0, n));
+    this.carrierAt = pickCarriers(this.waves.pending, carrierChance(this.waves.loop), this.rng);
     this.spawned = 0;
   }
 
@@ -98,13 +96,7 @@ export default class PowerUps {
   }
 
   rollKind() {
-    const w = POWERUPS.drops;
-    let r = Math.random() * KINDS.reduce((s, k) => s + (w[k] ?? 0), 0);
-    for (const k of KINDS) {
-      r -= w[k] ?? 0;
-      if (r < 0) return k;
-    }
-    return KINDS[0];
+    return rollDrop(this.rng);
   }
 
   /** Spawns a falling capsule. Debug/tests can call it directly. */

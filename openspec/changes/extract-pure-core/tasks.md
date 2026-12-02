@@ -16,8 +16,8 @@
 
 ## 4. Power-ups
 
-- [ ] 4.1 Add `src/rules/powerups.js` (`carrierChance`, `pickCarriers`, `rollDrop`, `addSpread`, `collectSpread`, `SPREAD_AFTER_DEATH`) and use them in `PowerUps` (constructor takes `{ rng }`) and `Player.addSpread` / `die`; `Game` passes its `this.rng`. Verify `npm run typecheck` passes
-- [ ] 4.2 Add `tests/powerups.test.js`: chance 0.4 / 0.5 / 0.6 for loops 1 / 2 / 3, and 0.6 for loop 7; 0 or 1 carrier, never with 0 enemies, index always in range; seeded carrier rate ≈ chance over 10,000 waves; drops ≈ 50/50; spread climbs 0→4 then reports maxed with +1,000; death resets to 0; config values match the `powerups` spec. Verify `npm test` passes
+- [x] 4.1 Add `src/rules/powerups.js` (`KINDS`, `carrierChance`, `pickCarriers`, `rollDrop`, `collectSpread`, `SPREAD_AFTER_DEATH`) and use them in `PowerUps` (constructor takes `{ rng }`) and `Player.addSpread` / `die`; `Game` passes its `this.rng`. Verify `npm run typecheck` passes
+- [x] 4.2 Add `tests/powerups.test.js`: chance 0.4 / 0.5 / 0.6 for loops 1 / 2 / 3, and 0.6 for loop 7; 0 or 1 carrier, never with 0 enemies, index always in range; seeded carrier rate ≈ chance over 10,000 waves; drops ≈ 50/50; spread climbs 0→4 then reports maxed with +1,000; death resets to 0; config values match the `powerups` spec. Verify `npm test` passes
 
 ## 5. Dives
 

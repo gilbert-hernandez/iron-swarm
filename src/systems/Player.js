@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { GAME_WIDTH, PLAYER, CONTROLS, POWERUPS } from '../config.js';
+import { SPREAD_AFTER_DEATH, collectSpread } from '../rules/powerups.js';
 
 // Player fighter: horizontal movement, capped shots, respawn invulnerability.
 // Power-ups (IS-17): spread level 0-4 (POWERUPS.spread volley patterns), lost when the ship dies.
@@ -100,8 +101,9 @@ export default class Player {
 
   /** Adds a spread level. Returns false if already at max. */
   addSpread() {
-    if (this.spread >= POWERUPS.spread.length - 1) return false;
-    this.spread++;
+    const next = collectSpread(this.spread);
+    if (next.bonus) return false;
+    this.spread = next.level;
     this.syncPowers();
     return true;
   }
@@ -157,7 +159,7 @@ export default class Player {
     this.sprite.setVelocity(0, 0);
     this.sprite.setVisible(false);
     this.sprite.body.enable = false;
-    this.spread = 0;
+    this.spread = SPREAD_AFTER_DEATH;
     this.syncPowers();
   }
 

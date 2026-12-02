@@ -11,6 +11,7 @@ import Boss from '../systems/Boss.js';
 import GameAudio, { duckMusic } from '../systems/Audio.js';
 import PowerUps from '../systems/PowerUps.js';
 import { startWaveFrom } from '../util/debug.js';
+import { defaultRng } from '../util/rng.js';
 import { addShip, extraShipsEarned } from '../rules/lives.js';
 import { loadHighScore, saveHighScore, updateHighScore } from '../rules/score.js';
 
@@ -36,6 +37,8 @@ export default class Game extends Phaser.Scene {
     this.frozen = false;
     this.pauseOpen = false;
     this.gameOverPending = false; // the last ship is lost: no pausing from here on
+    // Gameplay randomness (dives, carriers, drops). One line to change for a seeded run (IS-45).
+    this.rng = defaultRng;
 
     this.stars = new Starfield(this);
     this.controls = new Controls(this);
@@ -54,7 +57,7 @@ export default class Game extends Phaser.Scene {
       explosions: this.explosions,
     });
 
-    this.powerUps = new PowerUps(this, { player: this.player, waves: this.waves });
+    this.powerUps = new PowerUps(this, { player: this.player, waves: this.waves, rng: this.rng });
 
     this.setupCollisions();
     this.setupEvents();
