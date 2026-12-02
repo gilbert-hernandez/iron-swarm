@@ -1,5 +1,8 @@
 import Phaser from 'phaser';
-import { GAME_WIDTH, GAME_HEIGHT, WAVES, DIVES } from '../config.js';
+import { GAME_WIDTH, GAME_HEIGHT, DIVES } from '../config.js';
+import { diveRate, maxDivers, nextDiveGap, pickDiver } from '../rules/dives.js';
+import { loopSpeedMul } from '../rules/waves.js';
+import { between, chance, defaultRng } from '../util/rng.js';
 
 /** @typedef {import('./Enemy.js').default} Enemy */
 /** @typedef {Phaser.Physics.Arcade.Sprite} ArcadeSprite */
@@ -18,9 +21,11 @@ export default class DiveController {
    * @param {import("./WaveManager.js").default} waves
    * @param {Phaser.Physics.Arcade.Group} enemies
    * @param {import("./Player.js").default} player
+   * @param {{ rng?: import("../util/rng.js").Rng }} [opts]
    */
-  constructor(scene, waves, enemies, player) {
+  constructor(scene, waves, enemies, player, { rng = defaultRng } = {}) {
     this.scene = scene;
+    this.rng = rng;
     this.waves = waves;
     this.enemies = enemies;
     this.player = player;
@@ -47,15 +52,15 @@ export default class DiveController {
   }
 
   get rate() {
-    return (this.waves.wave?.diveRate ?? 0) * Math.pow(DIVES.rateLoopMul, this.loop - 1);
+    return diveRate(this.waves.wave?.diveRate ?? 0, this.loop);
   }
 
   get maxDivers() {
-    return Math.min(DIVES.maxDiversCap, (this.waves.wave?.maxDivers ?? 0) + this.loop - 1);
+    return maxDivers(this.waves.wave?.maxDivers ?? 0, this.loop);
   }
 
   get speedMul() {
-    return Math.pow(WAVES.loopSpeedMul, this.loop - 1);
+    return loopSpeedMul(this.loop);
   }
 
   /** @returns {Enemy[]} */
@@ -80,34 +85,21 @@ export default class DiveController {
     if (this.divers().length < this.maxDivers) {
       this.launch();
     }
-    // Randomised gap around 1/rate so dives don't feel metronomic.
-    this.nextDive = (1000 / this.rate) * Phaser.Math.FloatBetween(0.6, 1.4);
+    this.nextDive = nextDiveGap(this.rate, this.rng);
   }
 
   /** Picks a docked enemy (weighted by type) and sends it diving. */
   launch() {
     const docked = /** @type {Enemy[]} */ (this.enemies.getChildren()).filter((e) => e.active && e.state === 'docked');
-    if (!docked.length) return;
-
-    const total = docked.reduce((s, e) => s + e.def.weight, 0);
-    let roll = Math.random() * total;
-    let pick = docked[0];
-    for (const e of docked) {
-      roll -= e.def.weight;
-      if (roll <= 0) {
-        pick = e;
-        break;
-      }
-    }
-
-    this.startDive(pick);
+    const pick = pickDiver(docked, this.rng);
+    if (pick) this.startDive(pick);
   }
 
   /** @param {Enemy} e */
   startDive(e) {
     const side = e.x < GAME_WIDTH / 2 ? -1 : 1; // loop outward first
     const px = Phaser.Math.Clamp(this.player.sprite.x, 80, GAME_WIDTH - 80);
-    const r = (n) => Phaser.Math.Between(-n, n);
+    const r = (n) => between(this.rng, -n, n);
     const bottom = GAME_HEIGHT + 80;
     const clampX = (x) => Phaser.Math.Clamp(x, 40, GAME_WIDTH - 40);
 
@@ -123,7 +115,7 @@ export default class DiveController {
       const swing = 150 * -side;
       // Its last pass crosses the player's row just to one side, so it threatens the
       // space you might move into rather than guaranteeing a hit if you hold still.
-      const near = Phaser.Math.Between(DIVES.waspPass[0], DIVES.waspPass[1]) * (Math.random() < 0.5 ? -1 : 1);
+      const near = between(this.rng, DIVES.waspPass[0], DIVES.waspPass[1]) * (chance(this.rng, 0.5) ? -1 : 1);
       pts.push(
         [clampX(px + swing), 620],
         [clampX(px - swing * 0.8), 900],

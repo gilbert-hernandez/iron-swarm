@@ -21,8 +21,8 @@
 
 ## 5. Dives
 
-- [ ] 5.1 Add `src/rules/dives.js` (`diveRate`, `maxDivers`, `pickDiver`, `nextDiveGap`; speed from `loopSpeedMul` in `rules/waves.js`) and use them in `DiveController` (constructor takes `{ rng }`, `Game` passes its rng), with the path offsets in `startDive` switched to `between(this.rng, …)` / `chance(this.rng, 0.5)`. Verify `npm run typecheck` passes
-- [ ] 5.2 Add `tests/dives.test.js`: rate × 1.25 per loop; `maxDivers` + (loop − 1) capped at 5; wasps (weight 2.5) picked ≈ 2.5× as often as drones over seeded draws; an empty docked list picks nothing; gaps stay within 0.6–1.4 × 1000 / rate. Verify `npm test` passes
+- [x] 5.1 Add `src/rules/dives.js` (`diveRate`, `maxDivers`, `pickDiver`, `nextDiveGap`; speed from `loopSpeedMul` in `rules/waves.js`) and use them in `DiveController` (constructor takes `{ rng }`, `Game` passes its rng), with the path offsets in `startDive` switched to `between(this.rng, …)` / `chance(this.rng, 0.5)`. Verify `npm run typecheck` passes
+- [x] 5.2 Add `tests/dives.test.js`: rate × 1.25 per loop; `maxDivers` + (loop − 1) capped at 5; wasps (weight 2.5) picked ≈ 2.5× as often as drones over seeded draws; an empty docked list picks nothing; gaps stay within 0.6–1.4 × 1000 / rate. Verify `npm test` passes
 
 ## 6. Boss
 

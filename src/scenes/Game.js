@@ -48,7 +48,7 @@ export default class Game extends Phaser.Scene {
     this.enemies = this.physics.add.group({ allowGravity: false });
     this.formation = new Formation();
     this.waves = new WaveManager(this, this.formation, this.enemies);
-    this.dives = new DiveController(this, this.waves, this.enemies, this.player);
+    this.dives = new DiveController(this, this.waves, this.enemies, this.player, { rng: this.rng });
     this.explosions = new Explosions(this);
     this.boss = new Boss(this, {
       player: this.player,
