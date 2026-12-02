@@ -17,7 +17,7 @@
 ## 4. Docs and version
 
 - [x] 4.1 CLAUDE.md: storage keys (`arcade.scores.v1.iron-swarm`, legacy `ironswarm.highScore`), the `score` rules list, `newHigh` set by `endRun()`, the copied client and its "don't edit" rule. README: saved data, if it lists storage. Verify the docs name the real functions (`grep`).
-- [ ] 4.2 Manual check: `npm run dev`; play a run to Game Over → NEW HIGH SCORE!, Title shows HIGH SCORE n; reload → still shown; a lower run → no banner; score, pause, QUIT TO TITLE → kept; open `?wave=6` and press K → not recorded. In DevTools, inspect `localStorage['arcade.scores.v1.iron-swarm']` (`best.default`, `pending` with stage, loop, kills and a sensible `timeMs`). Set `localStorage['ironswarm.highScore']='99999'` and remove the Arcade key, reload → Title shows 99999.
+- [x] 4.2 Manual check: `npm run dev`; play a run to Game Over → NEW HIGH SCORE!, Title shows HIGH SCORE n; reload → still shown; a lower run → no banner; score, pause, QUIT TO TITLE → kept; open `?wave=6` and press K → not recorded. In DevTools, inspect `localStorage['arcade.scores.v1.iron-swarm']` (`best.default`, `pending` with stage, loop, kills and a sensible `timeMs`). Set `localStorage['ironswarm.highScore']='99999'` and remove the Arcade key, reload → Title shows 99999.
 - [x] 4.3 Bump `package.json` to 0.4.0 and add the dated CHANGELOG `0.4.0` section naming IS-46. Run `npm run check`, `npm run build`, `npm run e2e` and `openspec validate adopt-arcade-scores --strict`; all pass.
 
 ## 5. Release and Arcade (after merge)
