@@ -142,10 +142,12 @@ src/config.js              every tunable: sizes, speeds, waves, dives, boss, pow
 src/scenes/                Preload → Title → Game (+ HUD overlay, + Pause) → GameOver
 src/systems/               Controls (all input), Player, Enemy, Formation, WaveManager, DiveController, Boss,
                            PowerUps, Explosions, Starfield, Audio, UiText, Placeholders
-src/util/                  storage (never throws), version label, debug flags, menu input helpers
+src/rules/                 Phaser-free game rules (waves, lives, power-ups, dives, boss, high score), unit-tested
+src/util/                  storage (never throws), rng (the only random source, seedable), version label, debug flags,
+                           menu input helpers
 public/assets/             art, audio and data, served as assets/ (asset-pack.json lists them all)
 public/assets/data/        waves.json: entry paths and wave groups
-tests/                     Vitest unit tests
+tests/                     Vitest unit tests (rules, rng, waves.json, storage, assets, release tooling)
 e2e/                       Playwright browser tests
 scripts/                   autopilot (bot, balance, record), the CHANGELOG parser, release rules and packaging
 .github/workflows/         ci.yml (every push) and release.yml (version tags, dry runs)

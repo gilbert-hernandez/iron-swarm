@@ -14,7 +14,8 @@ Plain JavaScript ES modules, Vite, Phaser 4.2.1 imported from npm in each file t
 - **Scenes:** inline `Boot` (`src/main.js`) → `Preload` → `Title` → `Game` (+ `HUD` overlay, + `Pause` over both) → `GameOver`.
 - **Screens** (layout in the `hud` and `game-flow` specs): HUD reads everything from the registry and listens to Game's `bonus`, `powerup`, `extra-life`, `boss-start` and `boss-phase2` for banners; the boss bar crops `hud-boss-fill` to `bossHp / bossMax`. Title's score table is built from `ENEMIES` points and `BOSS.defeatBonus`.
 - **Registry keys:** `score`, `lives`, `highScore`, `newHigh`, `stage` (counts up forever), `loop`, `bossHp`, `bossMax`, `pwrSpread`, `muted`, `inputDevice`.
-- **Storage:** only through `src/util/storage.js` (`loadString`, `saveString`, `loadNumber`), which never throws. Keys: `ironswarm.highScore`, `ironswarm.muted`.
+- **Storage:** only through `src/util/storage.js` (`loadString`, `saveString`, `loadNumber`), which never throws. Keys: `ironswarm.highScore` (read and written through `loadHighScore` / `saveHighScore` in `src/rules/score.js`), `ironswarm.muted`.
+- **Rules (`src/rules/`):** Phaser-free pure functions for the game's rule decisions, each with a Vitest file in `tests/`: `waves` (`loopSpeedMul`, `resolvePaths`, `validateWaves`; `npm test` checks `waves.json`), `lives` (`extraShipsEarned`, `addShip`), `powerups` (`carrierChance`, `pickCarriers`, `rollDrop`, `collectSpread`), `dives` (`diveRate`, `maxDivers`, `pickDiver`, `nextDiveGap`), `boss` (`bossMaxHp`, `entersPhase2`, `defeatBonus`), `score` (`updateHighScore`, load/save). Systems and scenes call them; numbers default to `src/config.js`. A new rule or a rule change goes here with a test, never inline in a Phaser class.
 - **Enemies:** `Enemy` is an Arcade sprite with `type`, `hp`, `slot` and `state` (`entering` → `docked` → `diving` → `entering` → `docked`). `points` is the formation value when docked, the diving value otherwise. `hit()` returns true on a kill; beetles switch to `enemy-beetle-damaged` on the first hit.
 - **Formation:** the slot grid (`FORMATION`). `takeSlots()` assigns slots centre-first; `slotPos(i)` is a slot's live position with sway and breathe.
 - **WaveManager:** reads `waves.json` (`paths`: spline points or `{ "mirror": name }`; `waves[].groups`: `type`, `count`, `paths`). Events: `enemy-spawned`, `wave-start`, `wave-arrived`, `wave-cleared` (wave, noMiss), `boss-start` after the last wave. When the Queen dies Game calls `waves.nextLoop()`.
@@ -37,6 +38,14 @@ All input goes through `Controls` (one per scene). Never read keys, pointers or 
 - Use `controls.confirmLabel()` / `pauseLabel()` for prompts so they match the last device.
 - Touches starting in the top band (`CONTROLS.uiBand`, 80 px) are for UI buttons (`addMuteButton`, `addPauseButton`) and never steer or confirm.
 - `controls.onMenu`, `onPause` and `release()` serve the pause menu. ↑/↓ only move menu selections. Movement is ← / → only (WASD was tried and dropped after the user tested it).
+
+## Randomness rule
+
+All randomness goes through `src/util/rng.js`: an `Rng` is `() => number` in [0, 1), with `between`, `floatBetween`, `chance`, `pickWeighted` and `shuffle` helpers, `seeded(seed)` for tests and `defaultRng` (`Math.random`) for play. ESLint fails `Math.random()`, `Phaser.Math.Between`/`FloatBetween`/`RND` and `Phaser.Utils.Array.Shuffle` anywhere else in `src/`.
+
+- A system that needs randomness takes `{ rng = defaultRng }` in its constructor and keeps `this.rng`.
+- `Game.rng` is the gameplay source, passed to `DiveController` and `PowerUps`. Effects (`Starfield`, `Explosions`, `Enemy` idle frames, `Audio` detune) keep their own default, so a seeded run isn't shifted by particle counts.
+- Rule functions take the rng as an argument; tests pass `seeded(n)`.
 
 ## Art pipeline
 

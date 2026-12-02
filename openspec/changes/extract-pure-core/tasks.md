@@ -36,7 +36,7 @@
 
 ## 8. Docs
 
-- [ ] 8.1 CLAUDE.md: add a "Rules" line to Architecture (`src/rules/` is Phaser-free and unit-tested; the game calls it for the listed decisions; new rules go there with a test), add the random-source rule beside the Input rule (all randomness through `src/util/rng.js`, injected as `rng`; lint enforces it), and mention `score.js` under Storage. README: add `src/rules/` and `rng` to Project layout. Verify `npm run format:check` passes
+- [x] 8.1 CLAUDE.md: add a "Rules" line to Architecture (`src/rules/` is Phaser-free and unit-tested; the game calls it for the listed decisions; new rules go there with a test), add the random-source rule beside the Input rule (all randomness through `src/util/rng.js`, injected as `rng`; lint enforces it), and mention `score.js` under Storage. README: add `src/rules/` and `rng` to Project layout. Verify `npm run format:check` passes
 
 ## 9. Verification
 
