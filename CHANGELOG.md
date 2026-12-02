@@ -17,6 +17,7 @@ The release workflow, which ends the M1 MVP milestone (IS-43). No gameplay chang
 ### Changed
 
 - README "Releasing" covers the tag-to-Arcade steps. Iron Swarm is hosted on Arcade at arcade.hernandez.solutions/games/iron-swarm, with no subdomain of its own (IS-43).
+- The audio licence is recorded in `public/assets/audio/README.md`, `ART-LICENSE.md` and the README: the pack is licensed to david and covers a free, publicly hosted web game (IS-42).
 
 ## [0.1.5] - 2026-11-30
 

@@ -6,4 +6,4 @@ The [MIT License](LICENSE) in this repository applies to the **source code only*
 
 Placeholder graphics generated at runtime by the source code (`src/systems/Placeholders.js`) are covered by the MIT License like the rest of the code.
 
-**Audio** in `public/assets/audio/` is from a third-party 8-bit music and SFX pack, used under that pack's licence, and is covered by neither licence above. Its source is listed in [`public/assets/audio/README.md`](public/assets/audio/README.md); confirming the licence terms for web publishing is tracked in IS-42.
+**Audio** in `public/assets/audio/` is from the 8-Bit Music & SFX pack by Joel Steudler, licensed to david and used in Iron Swarm under that licence, which covers a free, publicly hosted web game (confirmed in IS-42). It is covered by neither licence above and may not be reused outside Iron Swarm. Each file's source is listed in [`public/assets/audio/README.md`](public/assets/audio/README.md).

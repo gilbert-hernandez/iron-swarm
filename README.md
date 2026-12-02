@@ -177,4 +177,4 @@ Art tickets don't use OpenSpec: david attaches the files to the ticket and moves
 
 ## License
 
-The code is under the [MIT License](LICENSE). The artwork in `public/assets/` is not: it is copyright its artist, david, all rights reserved. The audio is a third-party pack under its own licence. See [ART-LICENSE.md](ART-LICENSE.md) for details.
+The code is under the [MIT License](LICENSE). The artwork in `public/assets/` is not: it is copyright its artist, david, all rights reserved. The audio is from a third-party pack licensed to david (IS-42). See [ART-LICENSE.md](ART-LICENSE.md) for details.

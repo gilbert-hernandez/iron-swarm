@@ -1,10 +1,12 @@
 # Iron Swarm audio
 
-Everything here comes from the purchased **8-Bit Music & SFX** pack by Joel Steudler
+Everything here comes from the **8-Bit Music & SFX** pack by Joel Steudler
 (`8-bitmusicandsfx.zip`).
 
-> **Licence:** the zip only ships a thank-you PDF. Before any commercial release, confirm
-> the store's licence terms for this pack (IS-42).
+> **Licence:** the pack was bought by david, Iron Swarm's artist, who holds its licence.
+> He confirmed it covers using these sounds in Iron Swarm as a free, publicly hosted web
+> game (IS-42, 2026-12-01). The sounds aren't covered by the repository's MIT License and
+> may not be reused outside Iron Swarm.
 
 Each sound comes in two formats: `.ogg`, which loops seamlessly and is used by most
 browsers, and `.m4a`, a fallback for older Safari/iOS. Phaser picks the first format the
