@@ -66,7 +66,7 @@ Today: one roll `rng() < chance` decides 0 or 1 carriers, then `Shuffle` of all 
 ### 6. What each module exports
 
 - `waves.js`: `loopSpeedMul(loop)` (the `waves` spec's entry speed per loop; dives and the Queen use the same multiplier), `resolvePaths(defs, width)` → `{ name: [x, y][] }` (mirrors flipped; `WaveManager.buildPaths` turns these into splines) and `validateWaves(data, { slotsByType, types })` → `string[]` of problems (empty = valid). The formation's slots per type come from a small Phaser-free helper over `FORMATION.rowTypes` / `rowCols`. `WaveManager` calls `validateWaves` in dev builds and logs problems with `console.warn`, like `Formation.takeSlots` already does.
-- `lives.js`: `extraShipsEarned(score, next, every)` → `{ count, next }`; `gainLife(lives, maxLives, cappedBonus)` → `{ lives, bonus }`.
+- `lives.js`: `extraShipsEarned(score, next, every)` → `{ count, next }`; `addShip(lives, cappedBonus, maxLives)` → `{ lives, bonus }` (named so it doesn't shadow `Game.gainLife`).
 - `powerups.js`: `carrierChance(loop, table)`, `pickCarriers(total, chance, rng)`, `rollDrop(weights, rng, kinds)`, `addSpread(level, maxLevel)` → `{ level, maxed }`, `collectSpread(level, maxLevel, maxBonus)` → `{ level, bonus }`, `SPREAD_AFTER_DEATH` (0, used by `Player.die`).
 - `dives.js`: `diveRate(base, loop)`, `maxDivers(base, loop)`, `pickDiver(docked, rng)` (weights from each enemy's `def.weight`), `nextDiveGap(rate, rng)` (1000 / rate × 0.6–1.4).
 - `boss.js`: `bossMaxHp(loop)`, `entersPhase2(hp, maxHp, phase)`, `defeatBonus(loop)`.

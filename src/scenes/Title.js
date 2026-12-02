@@ -1,11 +1,11 @@
 import Phaser from 'phaser';
-import { GAME_WIDTH, GAME_HEIGHT, HIGH_SCORE_KEY, ENEMIES, BOSS, UI } from '../config.js';
+import { GAME_WIDTH, GAME_HEIGHT, ENEMIES, BOSS, UI } from '../config.js';
 import Starfield from '../systems/Starfield.js';
 import Controls from '../systems/Controls.js';
 import GameAudio, { addMuteButton } from '../systems/Audio.js';
 import { uiText, setUiText } from '../systems/UiText.js';
 import { versionLabel } from '../util/version.js';
-import { loadNumber } from '../util/storage.js';
+import { loadHighScore } from '../rules/score.js';
 
 // Attract loop: the logo and START prompt stay put, and the middle panel
 // alternates every ATTRACT_MS between the high score + controls and the score table.
@@ -69,7 +69,7 @@ export default class Title extends Phaser.Scene {
   }
 
   makeHighScorePanel(cx) {
-    const high = loadNumber(HIGH_SCORE_KEY);
+    const high = loadHighScore();
     const panel = this.add.container(0, 0);
     panel.add([
       uiText(this, cx, 540, 'HIGH SCORE', { color: UI.pearl }).setOrigin(0.5),

@@ -7,12 +7,12 @@
 ## 2. Waves
 
 - [ ] 2.1 Add `src/rules/waves.js` (`loopSpeedMul`, `resolvePaths`, `slotsByType` from `FORMATION`, `validateWaves`) per design.md decision 6, and switch `WaveManager.buildPaths` to build splines from `resolvePaths` and its entry speed to `loopSpeedMul`; call `validateWaves` in dev builds with `console.warn`. Verify `npm run dev` loads wave 1 with no warnings
-- [ ] 2.2 Add `tests/waves.test.js`: the committed `waves.json` validates clean; speed × 1.15 per loop; mirrors flip x around 720; fixtures for a missing path, a mirror of a missing path, a mirror of a mirror, an unknown type, a count of 0, and too many beetles each produce one problem naming the wave and the detail. Verify `npm test` passes
+- [x] 2.2 Add `tests/waves.test.js`: the committed `waves.json` validates clean; speed × 1.15 per loop; mirrors flip x around 720; fixtures for a missing path, a mirror of a missing path, a mirror of a mirror, an unknown type, a count of 0, and too many beetles each produce one problem naming the wave and the detail. Verify `npm test` passes
 
 ## 3. Lives and high score
 
-- [ ] 3.1 Add `src/rules/lives.js` (`extraShipsEarned`, `gainLife`) and `src/rules/score.js` (`updateHighScore`, `loadHighScore`, `saveHighScore`), and use them in `Game.addScore`, `Game.gainLife`, `Game` create and `Title`. Verify `npm run typecheck` passes and no scene calls `loadNumber`/`saveString` with `HIGH_SCORE_KEY` any more
-- [ ] 3.2 Add `tests/lives.test.js` (ships at 10k, 20k, 30k; a jump from 9,990 to 30,500 earns three; nothing past the cap from thresholds; the 1UP at 6 ships gives +2,000; config values match the `lives` spec) and `tests/score.test.js` (new high only when strictly higher; save/load round-trip and blocked-storage fallback with a stubbed `localStorage`, as `storage.test.js` does). Verify `npm test` passes
+- [x] 3.1 Add `src/rules/lives.js` (`extraShipsEarned`, `addShip`) and `src/rules/score.js` (`updateHighScore`, `loadHighScore`, `saveHighScore`), and use them in `Game.addScore`, `Game.gainLife`, `Game` create and `Title`. Verify `npm run typecheck` passes and no scene calls `loadNumber`/`saveString` with `HIGH_SCORE_KEY` any more
+- [x] 3.2 Add `tests/lives.test.js` (ships at 10k, 20k, 30k; a jump from 9,990 to 30,500 earns three; nothing past the cap from thresholds; the 1UP at 6 ships gives +2,000; config values match the `lives` spec) and `tests/score.test.js` (new high only when strictly higher; save/load round-trip and blocked-storage fallback with a stubbed `localStorage`, as `storage.test.js` does). Verify `npm test` passes
 
 ## 4. Power-ups
 

@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { PLAYER, WAVES, JUICE, DEBUG, HIGH_SCORE_KEY, UI } from '../config.js';
+import { PLAYER, WAVES, JUICE, DEBUG, UI } from '../config.js';
 import Starfield from '../systems/Starfield.js';
 import Player from '../systems/Player.js';
 import Controls from '../systems/Controls.js';
@@ -11,7 +11,8 @@ import Boss from '../systems/Boss.js';
 import GameAudio, { duckMusic } from '../systems/Audio.js';
 import PowerUps from '../systems/PowerUps.js';
 import { startWaveFrom } from '../util/debug.js';
-import { loadNumber, saveString } from '../util/storage.js';
+import { addShip, extraShipsEarned } from '../rules/lives.js';
+import { loadHighScore, saveHighScore, updateHighScore } from '../rules/score.js';
 
 /** @typedef {import('../systems/Enemy.js').default} Enemy */
 /** @typedef {Phaser.Physics.Arcade.Sprite} ArcadeSprite */
@@ -25,7 +26,7 @@ export default class Game extends Phaser.Scene {
     const r = this.registry;
     r.set('score', 0);
     r.set('lives', PLAYER.startLives);
-    r.set('highScore', loadNumber(HIGH_SCORE_KEY));
+    r.set('highScore', loadHighScore());
     r.set('newHigh', false);
     r.set('stage', 0);
     r.set('loop', 1);
@@ -265,17 +266,17 @@ export default class Game extends Phaser.Scene {
     const score = r.get('score') + points;
     r.set('score', score);
 
-    if (score > r.get('highScore')) {
-      r.set('highScore', score);
+    const high = updateHighScore(score, r.get('highScore'));
+    if (high.isNew) {
+      r.set('highScore', high.high);
       r.set('newHigh', true);
-      saveString(HIGH_SCORE_KEY, String(score));
+      saveHighScore(high.high);
     }
 
-    // Extra ship at PLAYER.extraLifeFirst, then every extraLifeEvery (docs/design.md).
-    while (score >= this.nextExtraLife) {
-      this.nextExtraLife += PLAYER.extraLifeEvery;
-      this.gainLife();
-    }
+    // Extra ship at PLAYER.extraLifeFirst, then every extraLifeEvery (the `lives` spec).
+    const earned = extraShipsEarned(score, this.nextExtraLife);
+    this.nextExtraLife = earned.next;
+    for (let i = 0; i < earned.count; i++) this.gainLife();
   }
 
   /**
@@ -284,13 +285,14 @@ export default class Game extends Phaser.Scene {
    */
   gainLife(cappedBonus = 0) {
     const r = this.registry;
-    if (r.get('lives') < PLAYER.maxLives) {
-      r.set('lives', r.get('lives') + 1);
+    const ship = addShip(r.get('lives'), cappedBonus);
+    if (ship.lives > r.get('lives')) {
+      r.set('lives', ship.lives);
       this.audio.play('extra-life');
       this.events.emit('extra-life');
-    } else if (cappedBonus) {
-      this.addScore(cappedBonus);
-      this.events.emit('bonus', cappedBonus, 'SHIPS FULL');
+    } else if (ship.bonus) {
+      this.addScore(ship.bonus);
+      this.events.emit('bonus', ship.bonus, 'SHIPS FULL');
     }
   }
 
