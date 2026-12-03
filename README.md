@@ -164,7 +164,7 @@ Scene flow: **Boot** → **Preload** (loads the asset pack, draws placeholders f
 2. Reload the browser. The real image replaces the placeholder under the same key; no code changes.
 3. For a **new** key: add it to `public/assets/asset-pack.json` **and** to the table in `ASSETS.md`; for pixel art, also add it to `PIXEL_KEYS` in `src/config.js`. `npm test` fails if the three disagree or a file's size doesn't match its row.
 
-Pixel art is scaled by whole numbers only. The art source files and build scripts (`../IronSwarm Art/HB-NN/_source/`) are not in this repo yet (IS-33).
+Pixel art is scaled by whole numbers only. The art source files and build scripts (`IronSwarm Art/HB-NN/_source/`) are kept out of the repo as zips attached to IS-33 in Vikunja (`IronSwarm Art.zip` and `IronSwarm Art - HB-12.zip`; unzip both into one `IronSwarm Art/` folder).
 
 ## Workflow: OpenSpec ↔ Vikunja
 

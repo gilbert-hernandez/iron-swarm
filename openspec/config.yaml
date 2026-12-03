@@ -7,7 +7,7 @@ context: |
   Team: Gilbert (all code) and david (all graphics, made in Adobe tools and Aseprite). Tracked in Vikunja project "Iron Swarm"
   (identifier IS, project 12) at https://tasks.hernandez.solutions. Every code change maps to exactly one IS ticket; proposal.md
   must link it (e.g. "Vikunja: IS-35") and the ticket must name the change and its branch (is-<n>-<slug>). The prefix was HB
-  until 2026-11-29: HB-n in old notes and in art folder names (../IronSwarm Art/HB-NN/) is the same ticket as IS-n.
+  until 2026-11-29: HB-n in old notes and in art folder names (IronSwarm Art/HB-NN/, attached to IS-33) is the same ticket as IS-n.
   docs/conventions-audit.md has the setup plan; docs/design.md has the game rules and numbers.
 
   Originality: Galaga-style mechanics only (formation, entry paths, dives, a boss). Never use Galaga's or Namco's names,

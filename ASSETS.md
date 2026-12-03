@@ -32,7 +32,7 @@ The technical spec for every graphic the game loads. If a ticket and this file d
 2. Attach the PNGs (and JSON for Aseprite sheets) plus a zip of the sources to the ticket in Vikunja, and move it to **Review**.
 3. Gilbert copies them into the folder above. A new key also needs an `asset-pack.json` entry, a row here, and (for pixel art) an entry in `PIXEL_KEYS`.
 
-The art sources and build scripts (`../IronSwarm Art/HB-NN/_source/`) are not in this repo yet (IS-33). `HB-n` there is the same ticket as `IS-n`.
+The art sources and build scripts (`IronSwarm Art/HB-NN/_source/`) are kept out of the repo as zips attached to IS-33 in Vikunja (`IronSwarm Art.zip` and `IronSwarm Art - HB-12.zip`; unzip both into one `IronSwarm Art/` folder). `HB-n` there is the same ticket as `IS-n`.
 
 ## Asset list
 

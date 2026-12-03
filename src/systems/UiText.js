@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { UI } from '../config.js';
 
 // IS-14 bitmap font. The chars must match FONT_CHARS in
-// ../IronSwarm Art/HB-14/_source/hud.mjs (the sheet is 16 glyphs per row).
+// IronSwarm Art/HB-14/_source/hud.mjs, attached to IS-33 (the sheet is 16 glyphs per row).
 export const FONT = {
   key: 'font-score',
   chars: ' !+-.:?/x0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ',
